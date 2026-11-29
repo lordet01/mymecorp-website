@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-key="meta.title">myme studio — See a look. Make it you.</title>
-    <meta name="description" data-i18n-content-key="meta.desc" content="See a look you love? Make it you. Don’t prompt—pick a look, then Try on me.">
+    <title data-i18n-key="meta.title">myme studio — Try a new look on your photo</title>
+    <meta name="description" data-i18n-content-key="meta.desc" content="Preview hair, outfits, makeup and portrait concepts on one photo. Compare edits, refine details and keep the versions you like.">
 
     <!-- KakaoTalk / social link preview. Crawlers do not run JS, so this must be a static absolute URL. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="myme studio">
-    <meta property="og:title" content="myme studio — See a look. Make it you.">
-    <meta property="og:description" content="See a look you love? Make it you. Don’t prompt—pick a look, then Try on me.">
+    <meta property="og:title" data-i18n-content-key="meta.title" content="myme studio — Try a new look on your photo">
+    <meta property="og:description" data-i18n-content-key="meta.desc" content="Preview hair, outfits, makeup and portrait concepts on one photo. Compare edits, refine details and keep the versions you like.">
     <meta property="og:url" content="https://mymecorp.xyz/">
     <meta property="og:image" content="https://mymecorp.xyz/myme_Design%20Asset/studio/before_after/hero_after.jpg?v=20260919f">
     <meta property="og:image:secure_url" content="https://mymecorp.xyz/myme_Design%20Asset/studio/before_after/hero_after.jpg?v=20260919f">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="768">
     <meta property="og:image:height" content="1024">
-    <meta property="og:image:alt" content="Profile A-cut">
+    <meta property="og:image:alt" content="Example of a finished studio portrait">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="myme studio — See a look. Make it you.">
-    <meta name="twitter:description" content="See a look you love? Make it you. Don’t prompt—pick a look, then Try on me.">
+    <meta name="twitter:title" data-i18n-content-key="meta.title" content="myme studio — Try a new look on your photo">
+    <meta name="twitter:description" data-i18n-content-key="meta.desc" content="Preview hair, outfits, makeup and portrait concepts on one photo. Compare edits, refine details and keep the versions you like.">
     <meta name="twitter:image" content="https://mymecorp.xyz/myme_Design%20Asset/studio/before_after/hero_after.jpg?v=20260919f">
 
     <!-- Favicon and Icons -->
@@ -256,7 +256,61 @@
             margin: 0;
         }
 
-        /* Features section (Studio / Gallery / My Album) */
+        .hero .release-notice {
+            margin: 12px auto 26px;
+            color: var(--text-regular);
+            font-size: 0.82rem;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .mode-card {
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid var(--border-chrome);
+            border-radius: 20px;
+            background: linear-gradient(150deg, #252025, #151518);
+        }
+
+        .mode-card img {
+            display: block;
+            width: min(100%, 150px);
+            height: auto;
+            margin: 0 auto 8px;
+        }
+
+        .mode-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+        }
+
+        .mode-card p {
+            margin: 0;
+            color: var(--text-regular);
+            font-size: 0.92rem;
+        }
+
+        .shot-disclaimer {
+            margin: 0;
+            color: var(--text-regular);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 425px) {
+            .modes-grid { gap: 10px; }
+            .mode-card { padding: 12px; }
+        }
+
+        /* Editing features */
         .features-section {
             background:
                 radial-gradient(ellipse 70% 80% at 50% 50%, rgba(243, 199, 190, 0.08) 0%, transparent 60%),
@@ -284,24 +338,6 @@
             background-color: #1A1A1E;
             box-shadow: 0 20px 40px -24px rgba(243, 199, 190, 0.28);
             border-color: rgba(243, 199, 190, 0.38);
-        }
-
-        .feature-shot {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
-            object-fit: contain;
-            object-position: center;
-            margin-bottom: 20px;
-            display: block;
-            border-radius: 18px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 8px 24px -4px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(243, 199, 190, 0.22);
-            background: #0A0A0C;
-        }
-
-        .feature-card:hover .feature-shot {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 12px 28px -4px rgba(243, 199, 190, 0.2);
         }
 
         .feature-title {
@@ -702,7 +738,7 @@
         }
 
         @media (max-width: 768px) {
-            .lang-switcher { top: 16px; right: 16px; }
+            .lang-switcher { position: absolute; top: 16px; right: 16px; }
             .lang-switcher select { font-size: 10px; border-radius: 9px; padding: 5px 20px 5px 7px; }
             .container { padding: 0 16px; }
             .hero { padding: 48px 0 44px; }
@@ -738,7 +774,6 @@
             .usecase-title { font-size: 0.98rem; margin-bottom: 6px; }
             .usecase-desc { font-size: 0.85rem; }
             .feature-card { padding: 26px 20px; border-radius: 18px; }
-            .feature-shot { margin-bottom: 14px; border-radius: 14px; }
             .feature-title { font-size: 1.05rem; margin-bottom: 10px; }
             .feature-desc { font-size: 0.95rem; }
             .screenshot-card { width: min(180px, 58vw); }
@@ -903,6 +938,8 @@
             <option value="de">DE</option>
             <option value="fr">FR</option>
             <option value="et">EE</option>
+            <option value="es">ES</option>
+            <option value="pt">PT</option>
         </select>
     </div>
 
@@ -911,44 +948,43 @@
         <section class="hero">
             <div class="container">
                 <img class="hero-logo" src="./myme_Design Asset/studio/myme_studio_header.png" alt="myme studio logo" data-i18n-alt-key="hero.logo.alt">
-                <div class="hero-badge" data-i18n-key="hero.badge">Find your look. Make it you.</div>
-                <h1 data-i18n-key="hero.title">See a look you love?<br><span class="highlight">Make it you.</span></h1>
+                <div class="hero-badge" data-i18n-key="hero.badge">Your look, in your own photo</div>
+                <h1 data-i18n-key="hero.title">See yourself in<br><span class="highlight">a different look.</span></h1>
                 <div class="hero-ba" aria-hidden="false">
                     <div class="hero-ba__card">
-                        <img src="./myme_Design Asset/studio/before_after/hero_before.jpg?v=20260919f" alt="Selfie before" data-i18n-alt-key="hero.ba.before.alt" width="768" height="1024" loading="eager">
-                        <span class="hero-ba__label" data-i18n-key="hero.ba.before">Selfie</span>
+                        <img src="./myme_Design Asset/studio/before_after/hero_before.jpg?v=20260919f" alt="Original portrait before editing" data-i18n-alt-key="hero.ba.before.alt" width="768" height="1024" loading="eager">
+                        <span class="hero-ba__label" data-i18n-key="hero.ba.before">Original photo</span>
                     </div>
                     <div class="hero-ba__arrow" aria-hidden="true">→</div>
                     <div class="hero-ba__card">
-                        <img src="./myme_Design Asset/studio/before_after/hero_after.jpg?v=20260919f" alt="Profile A-cut after" data-i18n-alt-key="hero.ba.after.alt" width="768" height="1024" loading="eager">
-                        <span class="hero-ba__label" data-i18n-key="hero.ba.after">A-cut</span>
+                        <img src="./myme_Design Asset/studio/before_after/hero_after.jpg?v=20260919f" alt="Example of a finished studio portrait" data-i18n-alt-key="hero.ba.after.alt" width="768" height="1024" loading="eager">
+                        <span class="hero-ba__label" data-i18n-key="hero.ba.after">Portrait example</span>
                     </div>
                 </div>
-                <p data-i18n-key="hero.desc" class="hero-desc">
-                    Don’t prompt. Pick a look. Try on me. JUN, your Look Finder, keeps your face yours.
-                </p>
+                <p data-i18n-key="hero.desc" class="hero-desc">Wondering how a new haircut, a suit or a softer lip color would look on you? Start with one photo and see the change before you decide.</p>
                 <div class="store-links hero-store-links">
                     <a class="store-btn" href="https://apps.apple.com/app/id6759363960" target="_blank" rel="noopener noreferrer" aria-label="Go to App Store" data-i18n-aria-key="store.app.aria">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/App_Store_%28iOS%29.svg" alt="" aria-hidden="true">
                         <span class="store-text">
-                            <span class="store-label" data-i18n-key="store.download">Try my first look free</span>
+                            <span class="store-label" data-i18n-key="store.download">Get the app</span>
                             <span class="store-name" data-i18n-key="store.app.name">App Store</span>
                         </span>
                     </a>
                     <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.mymecorp.myme" target="_blank" rel="noopener noreferrer" aria-label="Go to Google Play" data-i18n-aria-key="store.google.aria">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Google_Play_Arrow_logo.svg" alt="" aria-hidden="true">
                         <span class="store-text">
-                            <span class="store-label" data-i18n-key="store.download">Try my first look free</span>
+                            <span class="store-label" data-i18n-key="store.download">Get the app</span>
                             <span class="store-name" data-i18n-key="store.google.name">Google Play</span>
                         </span>
                     </a>
                 </div>
-                <p class="store-subline" data-i18n-key="store.sub">Start without a subscription · One selfie is enough</p>
+                <p class="store-subline" data-i18n-key="store.sub">Start with a photo · No subscription</p>
+                <p class="release-notice" data-i18n-key="release.notice">Preview of the next update. Features and offers depend on the app version and region.</p>
                 <section class="promo-rotation-section">
                     <div class="promo-rotation-card">
                         <div class="promo-showcase" style="--promo-fade-ms: 600ms; --promo-grid-size: 3;" aria-hidden="true">
                             <div class="promo-showcase__layer promo-showcase__logo-layer promo-showcase__layer--visible" data-promo-layer="logo">
-                                <img class="promo-showcase__logo" src="./myme_Design Asset/studio/myme_symbol_transparent_1024.png" alt="myme symbol" data-i18n-alt-key="hero.logo.alt">
+                                <img class="promo-showcase__logo" src="./myme_Design Asset/studio/myme_symbol_transparent_1024.png" alt="myme studio logo" data-i18n-alt-key="hero.logo.alt">
                             </div>
                             <div class="promo-showcase__layer promo-showcase__grid-layer" data-promo-layer="grid">
                                 <div class="promo-showcase__grid" data-promo-grid></div>
@@ -959,58 +995,85 @@
             </div>
         </section>
 
-        <!-- 2. Use cases: Profile / Career / Dating & brand -->
+        <!-- Four ways to edit a photo -->
+        <section class="features-section" aria-labelledby="mode-heading">
+            <div class="container">
+                <h2 id="mode-heading" data-i18n-key="modes.heading">Four ways to change your look</h2>
+                <p class="section-sub" data-i18n-key="modes.sub">Choose what to edit, then try a ready-made look on your photo.</p>
+                <div class="modes-grid">
+                    <article class="mode-card">
+                        <img src="./assets/studio-release/hair.webp" alt="" width="384" height="384" loading="lazy">
+                        <h3 data-i18n-key="modes.hair.title">Hair</h3>
+                        <p data-i18n-key="modes.hair.desc">Preview a different cut, fringe or color. Compare it with your original photo.</p>
+                    </article>
+                    <article class="mode-card">
+                        <img src="./assets/studio-release/outfit.webp" alt="" width="384" height="384" loading="lazy">
+                        <h3 data-i18n-key="modes.outfit.title">Outfit</h3>
+                        <p data-i18n-key="modes.outfit.desc">Try everyday layers and formal looks for work, interviews or weddings.</p>
+                    </article>
+                    <article class="mode-card">
+                        <img src="./assets/studio-release/makeup.webp" alt="" width="384" height="384" loading="lazy">
+                        <h3 data-i18n-key="modes.makeup.title">Makeup</h3>
+                        <p data-i18n-key="modes.makeup.desc">Explore lip, cheek and eye looks. Adjust the color or intensity of selected details.</p>
+                    </article>
+                    <article class="mode-card">
+                        <img src="./assets/studio-release/concept.webp" alt="" width="384" height="384" loading="lazy">
+                        <h3 data-i18n-key="modes.concept.title">Concept</h3>
+                        <p data-i18n-key="modes.concept.desc">Choose a whole portrait direction, from a clean profile photo to an editorial look.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portrait examples -->
         <section class="usecase-section">
             <div class="container">
-                <h2 data-i18n-key="use.heading">Discover · Try on me · Relay</h2>
-                <p class="section-sub" data-i18n-key="use.sub">Browse looks. Tap Try on me. Share the style—not the prompt.</p>
+                <h2 data-i18n-key="use.heading">A photo for the occasion</h2>
+                <p class="section-sub" data-i18n-key="use.sub">Explore portrait examples for your profile, your work and your own projects.</p>
                 <div class="usecase-grid">
                     <div class="usecase-card">
-                        <img src="./myme_Design Asset/studio/usecases/profile.jpg?v=20260919f" alt="Profile photo example" data-i18n-alt-key="use.profile.alt" loading="lazy" width="900" height="1200">
+                        <img src="./myme_Design Asset/studio/usecases/profile.jpg?v=20260919f" alt="Example of an everyday profile portrait" data-i18n-alt-key="use.profile.alt" loading="lazy" width="900" height="1200">
                         <div class="usecase-body">
-                            <div class="usecase-title" data-i18n-key="use.profile.title">Profile</div>
-                            <p class="usecase-desc" data-i18n-key="use.profile.desc">Warm, natural profile photos for apps and communities.</p>
+                            <div class="usecase-title" data-i18n-key="use.profile.title">Everyday profile</div>
+                            <p class="usecase-desc" data-i18n-key="use.profile.desc">A relaxed portrait for a profile, community or personal page.</p>
                         </div>
                     </div>
                     <div class="usecase-card">
-                        <img src="./myme_Design Asset/studio/usecases/linkedin.jpg?v=20260919f" alt="Career portrait example" data-i18n-alt-key="use.career.alt" loading="lazy" width="900" height="1200">
+                        <img src="./myme_Design Asset/studio/usecases/linkedin.jpg?v=20260919f" alt="Example of a career portrait in a suit" data-i18n-alt-key="use.career.alt" loading="lazy" width="900" height="1200">
                         <div class="usecase-body">
                             <div class="usecase-title" data-i18n-key="use.career.title">Career</div>
-                            <p class="usecase-desc" data-i18n-key="use.career.desc">LinkedIn-ready portraits that earn trust at a glance.</p>
+                            <p class="usecase-desc" data-i18n-key="use.career.desc">Try a composed portrait for a work profile, résumé or portfolio.</p>
                         </div>
                     </div>
                     <div class="usecase-card">
-                        <img src="./myme_Design Asset/studio/usecases/fashion.jpg?v=20260919f" alt="Fashion A-cut example" data-i18n-alt-key="use.fashion.alt" loading="lazy" width="900" height="1200">
+                        <img src="./myme_Design Asset/studio/usecases/fashion.jpg?v=20260919f" alt="Example of a creative portrait" data-i18n-alt-key="use.fashion.alt" loading="lazy" width="900" height="1200">
                         <div class="usecase-body">
-                            <div class="usecase-title" data-i18n-key="use.fashion.title">Dating & brand</div>
-                            <p class="usecase-desc" data-i18n-key="use.fashion.desc">Polished fashion and personal-brand A-cuts for your feed.</p>
+                            <div class="usecase-title" data-i18n-key="use.fashion.title">Creative portrait</div>
+                            <p class="usecase-desc" data-i18n-key="use.fashion.desc">Try a stronger mood for a personal project or a portrait you want to share.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Features: Studio / Gallery / My Album -->
-        <section class="features-section">
+        <!-- Editing and guidance -->
+        <section class="features-section" aria-labelledby="feature-heading">
             <div class="container">
-                <h2 data-i18n-key="feat.heading">Three spaces in one studio</h2>
-                <p class="section-sub" data-i18n-key="feat.sub">Discover looks, try them on you, keep the A-cuts worth saving.</p>
+                <h2 id="feature-heading" data-i18n-key="feat.heading">Keep editing from the result you like</h2>
+                <p class="section-sub" data-i18n-key="feat.sub">Start with a broad change, refine the details and return to the versions you made.</p>
                 <div class="features-grid">
-                    <div class="feature-card">
-                        <img class="feature-shot" data-app-shot="01_home" src="./assets/app-20261028/en/01_home.webp" alt="Studio" data-i18n-alt-key="feat.studio.alt" loading="lazy" width="1280" height="720">
-                        <div class="feature-title" data-i18n-key="feat.studio.title">Studio</div>
-                        <p class="feature-desc" data-i18n-key="feat.studio.desc">JUN is your Look Finder. Vague taste becomes real Gallery looks you can try on yourself.</p>
-                    </div>
-                    <div class="feature-card">
-                        <img class="feature-shot" data-app-shot="02_purpose" src="./assets/app-20261028/en/02_purpose.webp" alt="Gallery" data-i18n-alt-key="feat.gallery.alt" loading="lazy" width="1280" height="720">
-                        <div class="feature-title" data-i18n-key="feat.gallery.title">Gallery</div>
-                        <p class="feature-desc" data-i18n-key="feat.gallery.desc">Gallery is Look Discovery. See a look you love, tap Try on me, and it becomes you.</p>
-                    </div>
-                    <div class="feature-card">
-                        <img class="feature-shot" data-app-shot="05_beauty" src="./assets/app-20261028/en/05_beauty.webp" alt="My Album" data-i18n-alt-key="feat.album.alt" loading="lazy" width="1280" height="720">
-                        <div class="feature-title" data-i18n-key="feat.album.title">My Album</div>
-                        <p class="feature-desc" data-i18n-key="feat.album.desc">Keep finished A-cuts and saved styles in one portfolio—ready to revisit, polish, or share.</p>
-                    </div>
+                    <article class="feature-card">
+                        <h3 class="feature-title" data-i18n-key="feat.detail.title">Fine-tune one detail</h3>
+                        <p class="feature-desc" data-i18n-key="feat.detail.desc">Use the controls offered for your photo to change details such as hair length, a garment or a lip shade.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3 class="feature-title" data-i18n-key="feat.continue.title">One photo, several edits</h3>
+                        <p class="feature-desc" data-i18n-key="feat.continue.desc">Use a result as the starting point for another mode. See the linked versions in your editing history.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3 class="feature-title" data-i18n-key="feat.guide.title">Get oriented as you go</h3>
+                        <p class="feature-desc" data-i18n-key="feat.guide.desc">Illustrated guides point out the controls when you first visit a screen. Replay the guide any time from Settings.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1018,35 +1081,35 @@
         <!-- 4. How it works -->
         <section class="how-to">
             <div class="container">
-                <h2 data-i18n-key="how.heading">How the studio works</h2>
-                <p class="section-sub" data-i18n-key="how.sub">From one selfie to a finished A-cut, in four guided steps.</p>
+                <h2 data-i18n-key="how.heading">From photo to finished look</h2>
+                <p class="section-sub" data-i18n-key="how.sub">Try a change, compare it and decide whether to save it or keep editing.</p>
                 <div class="step-container">
                     <div class="step">
                         <div class="step-number">1</div>
                         <div class="step-content">
-                            <div class="step-title" data-i18n-key="how.step1.title">Start with a selfie</div>
-                            <div class="step-desc" data-i18n-key="how.step1.desc">Capture or upload one clear front-facing photo—that’s all the studio needs.</div>
+                            <div class="step-title" data-i18n-key="how.step1.title">Add a photo</div>
+                            <div class="step-desc" data-i18n-key="how.step1.desc">Take a clear photo or choose one from your device.</div>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-number">2</div>
                         <div class="step-content">
-                            <div class="step-title" data-i18n-key="how.step2.title">Talk through the brief</div>
-                            <div class="step-desc" data-i18n-key="how.step2.desc">Tell JUN the vibe you want—JUN shows a few real looks from Gallery. No long interview.</div>
+                            <div class="step-title" data-i18n-key="how.step2.title">Choose what to change</div>
+                            <div class="step-desc" data-i18n-key="how.step2.desc">Pick Hair, Outfit, Makeup or Concept, then select a look.</div>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-number">3</div>
                         <div class="step-content">
-                            <div class="step-title" data-i18n-key="how.step3.title">Choose a direction</div>
-                            <div class="step-desc" data-i18n-key="how.step3.desc">Review curated shooting concepts, pick a favorite, and develop it together.</div>
+                            <div class="step-title" data-i18n-key="how.step3.title">Compare and refine</div>
+                            <div class="step-desc" data-i18n-key="how.step3.desc">Check the original against your result. See ongoing edits in the job list and reopen finished versions from history.</div>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-number">4</div>
                         <div class="step-content">
-                            <div class="step-title" data-i18n-key="how.step4.title">Save your A-cuts</div>
-                            <div class="step-desc" data-i18n-key="how.step4.desc">Refine the finish or save as-is—then download polished A-cuts, ready to use.</div>
+                            <div class="step-title" data-i18n-key="how.step4.title">Save, share or continue</div>
+                            <div class="step-desc" data-i18n-key="how.step4.desc">Save to your photo library, share a finished image or carry it into another edit.</div>
                         </div>
                     </div>
                 </div>
@@ -1056,65 +1119,65 @@
         <!-- 5. App screenshots -->
         <section class="screenshots-section">
             <div class="container">
-                <h2 data-i18n-key="shots.heading">Inside the app</h2>
-                <p class="section-sub" data-i18n-key="shots.sub">From studio home to Gallery discover—see the full myme studio flow.</p>
+                <h2 data-i18n-key="shots.heading">A look inside the app</h2>
+                <p class="section-sub" data-i18n-key="shots.sub">See how to add a photo, select a style and return to saved versions.</p>
                 <div class="screenshots-scroller" role="list">
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="01_home" src="./assets/app-20261028/en/01_home.webp" alt="Selfie" data-i18n-alt-key="shots.home.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.home.cap">Selfie</figcaption></figure>
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="02_purpose" src="./assets/app-20261028/en/02_purpose.webp" alt="Choose a style" data-i18n-alt-key="shots.purpose.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.purpose.cap">Choose a style</figcaption></figure>
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="05_beauty" src="./assets/app-20261028/en/05_beauty.webp" alt="My photos" data-i18n-alt-key="shots.album.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.album.cap">My photos</figcaption></figure>
+                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="01_home" src="./assets/app-20261028/en/01_home.webp" alt="App screen for taking or choosing a photo" data-i18n-alt-key="shots.home.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.home.cap">Add a photo</figcaption></figure>
+                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="02_purpose" src="./assets/app-20261028/en/02_purpose.webp" alt="App screen for selecting a style" data-i18n-alt-key="shots.purpose.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.purpose.cap">Choose a style</figcaption></figure>
+                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="05_beauty" src="./assets/app-20261028/en/05_beauty.webp" alt="App screen for viewing your photo collection" data-i18n-alt-key="shots.finish.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.finish.cap">See saved photos</figcaption></figure>
                 </div>
-                <p class="section-sub" data-i18n-key="shots.languageNote"></p>
+                <p class="shot-disclaimer" data-i18n-key="shots.languageNote">Screenshots show an earlier version of the app.</p>
             </div>
         </section>
 
         <!-- 6. Honest notes / trust (secondary) -->
         <section class="notes-section">
             <div class="container">
-                <h2 data-i18n-key="note.heading">Why people trust myme studio</h2>
-                <p class="section-sub" data-i18n-key="note.sub">After the first A-cut, these are the details that matter.</p>
+                <h2 data-i18n-key="note.heading">Good to know before you start</h2>
+                <p class="section-sub" data-i18n-key="note.sub">How photo previews, nearby suggestions and tokens work.</p>
                 <div class="note-grid note-grid--trust">
                     <div class="note-card">
-                        <span class="note-label" data-i18n-key="note.face.label">Likeness</span>
-                        <div class="note-title" data-i18n-key="note.face.title">Your face stays yours</div>
-                        <p class="note-desc" data-i18n-key="note.face.desc">A-cuts keep your identity—polished looks without turning you into someone else.</p>
+                        <span class="note-label" data-i18n-key="note.face.label">Preview</span>
+                        <div class="note-title" data-i18n-key="note.face.title">Compare with your own photo</div>
+                        <p class="note-desc" data-i18n-key="note.face.desc">The editor uses your photo as its starting point. AI results can vary, so check the comparison before saving.</p>
                     </div>
                     <div class="note-card">
-                        <span class="note-label" data-i18n-key="note.chat.label">Look Finder</span>
-                        <div class="note-title" data-i18n-key="note.chat.title">Your Look Finder</div>
-                        <p class="note-desc" data-i18n-key="note.chat.desc">JUN is not a chatbot. JUN is a Look Finder—your vague taste, mapped to looks you can try.</p>
+                        <span class="note-label" data-i18n-key="note.nearby.label">Explore</span>
+                        <div class="note-title" data-i18n-key="note.nearby.title">Take the look further</div>
+                        <p class="note-desc" data-i18n-key="note.nearby.desc">Some results show relevant shopping links or nearby places. Suggestions depend on your region and the look you choose.</p>
                     </div>
                     <div class="note-card">
-                        <span class="note-label" data-i18n-key="note.token.label">Pricing</span>
-                        <div class="note-title" data-i18n-key="note.token.title">Tokens, not a subscription</div>
-                        <p class="note-desc" data-i18n-key="note.token.desc">Generation uses consumable tokens. Buy only what you need—no recurring charges.</p>
+                        <span class="note-label" data-i18n-key="note.token.label">Tokens</span>
+                        <div class="note-title" data-i18n-key="note.token.title">See the cost before creating</div>
+                        <p class="note-desc" data-i18n-key="note.token.desc">The app shows the token cost before you create. Eligible accounts can see a welcome or first-share reward when offered. Reward terms appear in the app.</p>
                     </div>
                 </div>
-                <p class="note-footnote" data-i18n-key="note.id.footnote">ID- or passport-style looks are directed styles only—not a guarantee of official document compliance.</p>
+                <p class="note-footnote" data-i18n-key="note.id.footnote">ID and passport designs are visual styles. Check official photo requirements before using a result for an application.</p>
             </div>
         </section>
 
         <!-- 7. Download CTA -->
         <div class="container">
             <div class="cta-section">
-                <div class="cta-title" data-i18n-key="cta.title">맘에 들면, 나로 해봐.</div>
-                <div class="cta-desc" data-i18n-key="cta.desc">Don’t prompt. Pick a look. Try on me.</div>
+                <div class="cta-title" data-i18n-key="cta.title">Which look would you try?</div>
+                <div class="cta-desc" data-i18n-key="cta.desc">Use one photo to see what suits you.</div>
                 <div class="store-links">
                     <a class="store-btn" href="https://apps.apple.com/app/id6759363960" target="_blank" rel="noopener noreferrer" aria-label="Go to App Store" data-i18n-aria-key="store.app.aria">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/App_Store_%28iOS%29.svg" alt="" aria-hidden="true">
                         <span class="store-text">
-                            <span class="store-label" data-i18n-key="store.download">Try my first look free</span>
+                            <span class="store-label" data-i18n-key="store.download">Get the app</span>
                             <span class="store-name" data-i18n-key="store.app.name">App Store</span>
                         </span>
                     </a>
                     <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.mymecorp.myme" target="_blank" rel="noopener noreferrer" aria-label="Go to Google Play" data-i18n-aria-key="store.google.aria">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Google_Play_Arrow_logo.svg" alt="" aria-hidden="true">
                         <span class="store-text">
-                            <span class="store-label" data-i18n-key="store.download">Try my first look free</span>
+                            <span class="store-label" data-i18n-key="store.download">Get the app</span>
                             <span class="store-name" data-i18n-key="store.google.name">Google Play</span>
                         </span>
                     </a>
                 </div>
-                <p class="store-subline" data-i18n-key="store.sub">Start without a subscription · One selfie is enough</p>
+                <p class="store-subline" data-i18n-key="store.sub">Start with a photo · No subscription</p>
             </div>
         </div>
 
@@ -1123,10 +1186,7 @@
     <footer>
         <div class="container">
             <img src="./myme_Design Asset/studio/myme_landscape_primary.png" alt="myme studio logo" class="footer-logo" data-i18n-alt-key="footer.logo.alt">
-            <div class="contact-info" data-i18n-key="footer.contact">
-                Need help or have a suggestion?<br>
-                Email: <a href="mailto:myme@mymecorp.xyz">myme@mymecorp.xyz</a>
-            </div>
+            <div class="contact-info" data-i18n-key="footer.contact">Need help or have a suggestion?<br>Email: <a href="mailto:myme@mymecorp.xyz">myme@mymecorp.xyz</a></div>
             <div class="footer-links">
                 <a href="./privacy/" target="_blank" rel="noopener noreferrer" data-i18n-key="footer.privacy">Privacy Policy</a>
                 <a href="./legal/" target="_blank" rel="noopener noreferrer" data-i18n-key="footer.terms">Terms of Service</a>
@@ -1134,751 +1194,24 @@
             </div>
             <div class="footer-meta" data-i18n-key="footer.meta">© 2026 myme studio. All rights reserved.</div>
             <div class="company-note">myme Corp. OÜ</div>
-            <div class="business-info" data-i18n-key="footer.business">
-                Business name: myme Corp. OÜ | Country of registration: Estonia | Legal structure: Limited company | Registry code: 17506092<br>
-                Address: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia
-            </div>
+            <div class="business-info" data-i18n-key="footer.business">Business name: myme Corp. OÜ | Country of registration: Estonia | Legal structure: Limited company | Registry code: 17506092<br>Address: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia</div>
         </div>
     </footer>
 
+    <script src="./assets/studio-landing-copy.js"></script>
     <script>
         (function () {
-            var copy = {
-                en: {
-                    "meta.title": "myme studio — See a look. Make it you.",
-                    "meta.desc": "See a look you love? Make it you. Don’t prompt—pick a look, then Try on me.",
-                    "lang.select.label": "Language",
-                    "hero.badge": "Find your look. Make it you.",
-                    "hero.title": "See a look you love?<br><span class=\"highlight\">Make it you.</span>",
-                    "hero.logo.alt": "myme studio logo",
-                    "hero.desc": "Don’t prompt. Pick a look. Try on me. JUN, your Look Finder, keeps your face yours.",
-                    "hero.ba.before": "Selfie",
-                    "hero.ba.after": "A-cut",
-                    "hero.ba.before.alt": "Everyday selfie before myme studio",
-                    "hero.ba.after.alt": "Finished profile A-cut after myme studio",
-                    "use.heading": "Discover · Try on me · Relay",
-                    "use.sub": "Browse looks. Tap Try on me. Share the style—not the prompt.",
-                    "use.profile.title": "Profile",
-                    "use.profile.desc": "Warm, natural profile photos for apps and communities.",
-                    "use.profile.alt": "Profile A-cut example",
-                    "use.career.title": "Career",
-                    "use.career.desc": "LinkedIn-ready portraits that earn trust at a glance.",
-                    "use.career.alt": "Career portrait example",
-                    "use.fashion.title": "Dating & brand",
-                    "use.fashion.desc": "Natural dating profiles and personal-brand looks—without waiting on who takes the photo.",
-                    "use.fashion.alt": "Fashion A-cut example",
-                    "feat.heading": "Three spaces in one studio",
-                    "feat.sub": "Discover looks, try them on you, keep the A-cuts worth saving.",
-                    "feat.studio.title": "Studio",
-                    "feat.studio.desc": "JUN is your Look Finder. Vague taste becomes real Gallery looks you can try on yourself.",
-                    "feat.studio.alt": "Studio home — start shooting with JUN",
-                    "feat.gallery.title": "Gallery",
-                    "feat.gallery.desc": "Gallery is Look Discovery. See a look you love, tap Try on me, and it becomes you.",
-                    "feat.gallery.alt": "Gallery discover — browse public styles",
-                    "feat.album.title": "My Album",
-                    "feat.album.desc": "Keep finished A-cuts and saved styles in one portfolio—ready to revisit, polish, or share.",
-                    "feat.album.alt": "My Album — A-cut portfolio",
-                    "how.heading": "How the studio works",
-                    "how.sub": "From one selfie to a finished A-cut, in four guided steps.",
-                    "how.step1.title": "Start with a selfie",
-                    "how.step1.desc": "Capture or upload one clear front-facing photo—that’s all the studio needs.",
-                    "how.step2.title": "Talk through the brief",
-                    "how.step2.desc": "Tell JUN the vibe you want—JUN shows a few real looks from Gallery. No long interview.",
-                    "how.step3.title": "Choose a direction",
-                    "how.step3.desc": "Review curated shooting concepts, pick a favorite, and develop it together.",
-                    "how.step4.title": "Save your A-cuts",
-                    "how.step4.desc": "Refine the finish or save as-is—then download polished A-cuts, ready to use.",
-                    "shots.heading": "Inside the app",
-                    "shots.sub": "From studio home to Gallery discover—see the full myme studio flow.",
-                    "shots.home.cap": "Home",
-                    "shots.home.alt": "Studio home",
-                    "shots.purpose.cap": "Purpose",
-                    "shots.purpose.alt": "Purpose consult",
-                    "shots.concepts.cap": "Concepts",
-                    "shots.concepts.alt": "Concept directions",
-                    "shots.finals.cap": "Finals",
-                    "shots.finals.alt": "A-cut finals",
-                    "shots.beauty.cap": "Beauty",
-                    "shots.beauty.alt": "Beauty retouch",
-                    "shots.album.cap": "My Album",
-                    "shots.album.alt": "My Album",
-                    "shots.discover.cap": "Discover",
-                    "shots.discover.alt": "Gallery discover",
-                    "note.heading": "Why people trust myme studio",
-                    "note.sub": "After the first A-cut, these are the details that matter.",
-                    "note.face.label": "Likeness",
-                    "note.face.title": "Your face stays yours",
-                    "note.face.desc": "Random AI often makes someone else. myme keeps you—so you can actually post it.",
-                    "note.chat.label": "Look Finder",
-                    "note.chat.title": "Your Look Finder",
-                    "note.chat.desc": "JUN is not a chatbot. JUN is a Look Finder—your vague taste, mapped to looks you can try.",
-                    "note.token.label": "Pricing",
-                    "note.token.title": "Tokens, not a subscription",
-                    "note.token.desc": "Generation uses consumable tokens. Buy only what you need—no recurring charges.",
-                    "note.id.footnote": "ID- or passport-style looks are directed styles only—not a guarantee of official document compliance.",
-                    "cta.title": "See a look you love? Make it you.",
-                    "cta.desc": "Don’t prompt. Pick a look. Try on me.",
-                    "store.download": "Try my first look free",
-                    "store.sub": "Start without a subscription · One selfie is enough",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "Language selector",
-                    "store.app.aria": "Go to App Store",
-                    "store.google.aria": "Go to Google Play",
-                    "footer.contact": "Need help or have a suggestion?<br>Email: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. All rights reserved.",
-                    "footer.business": "Business name: myme Corp. OÜ | Country of registration: Estonia | Legal structure: Limited company | Registry code: 17506092<br>Address: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio logo",
-                    "footer.privacy": "Privacy Policy",
-                    "footer.terms": "Terms of Service",
-                    "footer.deletion": "Account Deletion"
-                },
-                ko: {
-                    "meta.title": "myme studio — 맘에 들면, 나로 해봐",
-                    "meta.desc": "맘에 들면, 나로 해봐. 설명하지 말고 룩을 고르세요. 나로 해보기.",
-                    "lang.select.label": "언어",
-                    "hero.badge": "Find your look. Make it you.",
-                    "hero.title": "맘에 들면,<br><span class=\"highlight\">나로 해봐.</span>",
-                    "hero.logo.alt": "myme studio 로고",
-                    "hero.desc": "설명하지 말고, 마음에 드는 룩을 고르세요. JUN은 룩 파인더입니다.",
-                    "hero.ba.before": "셀카",
-                    "hero.ba.after": "A-cut",
-                    "hero.ba.before.alt": "myme studio 전 일상 셀카",
-                    "hero.ba.after.alt": "myme studio 후 프로필 A-cut",
-                    "use.heading": "발견 · 나로 해보기 · 릴레이",
-                    "use.sub": "룩을 보고, 나로 해보기, 스타일을 공유하세요.",
-                    "use.profile.title": "프로필",
-                    "use.profile.desc": "앱과 커뮤니티에 어울리는 따뜻하고 자연스러운 프로필 사진.",
-                    "use.profile.alt": "프로필 A-cut 예시",
-                    "use.career.title": "커리어",
-                    "use.career.desc": "LinkedIn에 바로 올리는, 첫눈에 신뢰를 주는 인물사진.",
-                    "use.career.alt": "커리어 인물사진 예시",
-                    "use.fashion.title": "데이팅·브랜드",
-                    "use.fashion.desc": "누가 찍어줬느냐에 달리지 않는, 자연스러운 데이팅·퍼스널 브랜드 사진.",
-                    "use.fashion.alt": "패션 A-cut 예시",
-                    "feat.heading": "하나의 스튜디오, 세 공간",
-                    "feat.sub": "룩을 발견하고, 나로 적용하고, 남길 A컷을 보관하세요.",
-                    "feat.studio.title": "스튜디오",
-                    "feat.studio.desc": "JUN은 룩 파인더입니다. 막연한 취향을 Gallery의 실제 Look으로 연결합니다.",
-                    "feat.studio.alt": "스튜디오 홈 — JUN과 촬영 시작",
-                    "feat.gallery.title": "갤러리",
-                    "feat.gallery.desc": "갤러리가 Look Discovery입니다. 맘에 들면 「나로 해보기」로 바로 적용하세요.",
-                    "feat.gallery.alt": "갤러리 발견 — 공개 스타일 둘러보기",
-                    "feat.album.title": "내 앨범",
-                    "feat.album.desc": "완성 A-cut과 저장한 스타일을 포트폴리오처럼 모아 다시 보고, 다듬고, 공유할 수 있습니다.",
-                    "feat.album.alt": "내 앨범 — A-cut 포트폴리오",
-                    "how.heading": "스튜디오 이용 방법",
-                    "how.sub": "셀카 한 장에서 완성된 A-cut까지, 네 단계로 안내합니다.",
-                    "how.step1.title": "셀카로 시작",
-                    "how.step1.desc": "정면이 선명한 사진 한 장을 촬영하거나 앨범에서 선택하세요. 그게 전부입니다.",
-                    "how.step2.title": "짧게 상담",
-                    "how.step2.desc": "느낌을 말하면 JUN이 Gallery Look 몇 개를 보여 줍니다. 긴 인터뷰는 없습니다.",
-                    "how.step3.title": "방향 선택",
-                    "how.step3.desc": "추천 촬영 콘셉트를 보고 마음에 드는 방향을 골라 함께 발전시킵니다.",
-                    "how.step4.title": "A-cut 저장",
-                    "how.step4.desc": "마무리 다듬기 또는 그대로 저장—바로 쓸 수 있는 A-cut을 다운로드하세요.",
-                    "shots.heading": "앱 미리보기",
-                    "shots.sub": "스튜디오 홈부터 Gallery Discover까지, myme studio 흐름을 한눈에.",
-                    "shots.home.cap": "홈",
-                    "shots.home.alt": "스튜디오 홈",
-                    "shots.purpose.cap": "용도",
-                    "shots.purpose.alt": "용도 상담",
-                    "shots.concepts.cap": "콘셉트",
-                    "shots.concepts.alt": "콘셉트 제안",
-                    "shots.finals.cap": "파이널",
-                    "shots.finals.alt": "A-cut 파이널",
-                    "shots.beauty.cap": "뷰티",
-                    "shots.beauty.alt": "뷰티 보정",
-                    "shots.album.cap": "내 앨범",
-                    "shots.album.alt": "내 앨범",
-                    "shots.discover.cap": "발견",
-                    "shots.discover.alt": "갤러리 Discover",
-                    "note.heading": "myme studio를 믿는 이유",
-                    "note.sub": "첫 A-cut 이후, 확인하면 좋은 신뢰의 근거입니다.",
-                    "note.face.label": "얼굴다움",
-                    "note.face.title": "얼굴은 그대로 유지됩니다",
-                    "note.face.desc": "일반 AI는 다른 사람이 되기 쉽습니다. myme는 당신을 유지해서, 실제로 올릴 수 있게 합니다.",
-                    "note.chat.label": "룩 파인더",
-                    "note.chat.title": "당신의 룩 파인더",
-                    "note.chat.desc": "JUN은 챗봇이 아닙니다. 취향을 실제 Look으로 연결하고, 나로 해보기로 이어집니다.",
-                    "note.token.label": "결제",
-                    "note.token.title": "구독이 아닌 소모성 토큰",
-                    "note.token.desc": "생성에는 토큰이 사용됩니다. 필요한 만큼만 구매하세요. 정기 결제는 없습니다.",
-                    "note.id.footnote": "증명·여권 연출 스타일은 연출용 룩이며, 공식 서류 규격 적합성을 보장하지 않습니다.",
-                    "cta.title": "맘에 들면, 나로 해봐.",
-                    "cta.desc": "설명하지 말고 룩을 고르세요. 나로 해보기.",
-                    "store.download": "첫 룩 무료로 해보기",
-                    "store.sub": "구독 없이 시작 · 셀카 한 장이면 충분",
-                    "store.app.name": "앱 스토어",
-                    "store.google.name": "구글 플레이",
-                    "lang.select.aria": "언어 선택",
-                    "store.app.aria": "앱 스토어로 이동",
-                    "store.google.aria": "구글 플레이로 이동",
-                    "footer.contact": "도움이 필요하신가요?<br>문의: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. All rights reserved.",
-                    "footer.business": "상호: myme Corp. OÜ | 등록 국가: 에스토니아 | 법인 형태: 유한회사 | 레지스트리 코드: 17506092<br>주소: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio 로고",
-                    "footer.privacy": "개인정보 처리방침",
-                    "footer.terms": "이용약관",
-                    "footer.deletion": "계정 삭제"
-                },
-                ja: {
-                    "meta.title": "myme studio — まだ撮ったことのない自分に会う",
-                    "meta.desc": "myme studio：セルフィー1枚とルックファインダーJUNとの短い会話で、顔はそのままにプロフィールAカットを完成。サブスクなしで始められます。",
-                    "lang.select.label": "言語",
-                    "hero.badge": "Find your look. Make it you.",
-                    "hero.title": "気に入ったら、<br><span class=\"highlight\">自分にしよう。</span>",
-                    "hero.logo.alt": "myme studio ロゴ",
-                    "hero.desc": "説明しなくていい。好きなルックを選んで、自分で試す。",
-                    "hero.ba.before": "セルフィー",
-                    "hero.ba.after": "Aカット",
-                    "hero.ba.before.alt": "myme studio前の日常セルフィー",
-                    "hero.ba.after.alt": "myme studio後のプロフィールAカット",
-                    "use.heading": "発見 · 試す · リレー",
-                    "use.sub": "使い道をJUNに伝えるだけ。目的に合わせてキュレーションします。",
-                    "use.profile.title": "プロフィール",
-                    "use.profile.desc": "アプリやコミュニティに馴染む、自然であたたかなプロフィール写真。",
-                    "use.profile.alt": "プロフィールAカットの例",
-                    "use.career.title": "キャリア",
-                    "use.career.desc": "LinkedInにすぐ使える、一目で信頼感のあるポートレート。",
-                    "use.career.alt": "キャリアポートレートの例",
-                    "use.fashion.title": "デート・ブランド",
-                    "use.fashion.desc": "フィードやパーソナルブランドに合う、洗練されたファッションAカット。",
-                    "use.fashion.alt": "ファッションAカットの例",
-                    "feat.heading": "ひとつのスタジオ、3つの空間",
-                    "feat.sub": "JUNと撮影し、ルックブックを見て、実際に使えるAカットをアルバムへ。",
-                    "feat.studio.title": "スタジオ",
-                    "feat.studio.desc": "ルックファインダーJUNと用途・雰囲気を短く話し、あなたらしいAカットまで仕上げます。",
-                    "feat.studio.alt": "スタジオホーム — JUNと撮影開始",
-                    "feat.gallery.title": "ギャラリー",
-                    "feat.gallery.desc": "ギャラリーはスタジオのルックブックです。ほしいルックを選び「このスタイルで作る」で自分の顔で撮影します。",
-                    "feat.gallery.alt": "ギャラリー発見 — 公開スタイルを見る",
-                    "feat.album.title": "マイアルバム",
-                    "feat.album.desc": "完成したAカットと保存スタイルをポートフォリオとしてまとめ、見直し・仕上げ・共有ができます。",
-                    "feat.album.alt": "マイアルバム — Aカットポートフォリオ",
-                    "how.heading": "スタジオの使い方",
-                    "how.sub": "セルフィー1枚から完成したAカットまで、4つのステップでご案内。",
-                    "how.step1.title": "セルフィーで開始",
-                    "how.step1.desc": "正面がはっきり写った写真を1枚撮るか、アルバムから選ぶだけ。",
-                    "how.step2.title": "短い相談",
-                    "how.step2.desc": "用途とほしい印象を伝えると、ルックファインダーJUNが耳を傾け、あとは導きます。",
-                    "how.step3.title": "方向を選ぶ",
-                    "how.step3.desc": "おすすめの撮影コンセプトを見て、お気に入りを選び一緒に発展させます。",
-                    "how.step4.title": "Aカットを保存",
-                    "how.step4.desc": "仕上げを調整するかそのまま保存—すぐに使えるAカットをダウンロード。",
-                    "shots.heading": "アプリの中身",
-                    "shots.sub": "スタジオホームからGallery Discoverまで、myme studioの流れを一目で。",
-                    "shots.home.cap": "ホーム",
-                    "shots.home.alt": "スタジオホーム",
-                    "shots.purpose.cap": "用途",
-                    "shots.purpose.alt": "用途相談",
-                    "shots.concepts.cap": "コンセプト",
-                    "shots.concepts.alt": "コンセプト提案",
-                    "shots.finals.cap": "ファイナル",
-                    "shots.finals.alt": "Aカット・ファイナル",
-                    "shots.beauty.cap": "ビューティー",
-                    "shots.beauty.alt": "ビューティー補正",
-                    "shots.album.cap": "マイアルバム",
-                    "shots.album.alt": "マイアルバム",
-                    "shots.discover.cap": "発見",
-                    "shots.discover.alt": "ギャラリーDiscover",
-                    "note.heading": "myme studioが信頼される理由",
-                    "note.sub": "最初のAカットのあと、確認したくなる安心の根拠です。",
-                    "note.face.label": "顔の一貫性",
-                    "note.face.title": "顔はそのまま",
-                    "note.face.desc": "Aカットはあなたらしさを守ります。別人にならずに、より完成度高く。",
-                    "note.chat.label": "キュレーション",
-                    "note.chat.title": "JUNとの短い会話",
-                    "note.chat.desc": "ルックファインダーJUNが用途と雰囲気を聞き、ルックをディレクションします。",
-                    "note.token.label": "料金",
-                    "note.token.title": "サブスクではなく消耗型トークン",
-                    "note.token.desc": "生成にはトークンを使用します。必要な分だけ購入でき、継続課金はありません。",
-                    "note.id.footnote": "証明・パスポート風スタイルは演出用ルックであり、公式書類の規格適合を保証するものではありません。",
-                    "cta.title": "気に入ったら、自分にしよう。",
-                    "cta.desc": "セルフィー1枚、JUNとの短い会話、顔を守ったプロフィールAカット。",
-                    "store.download": "最初のルックを無料で",
-                    "store.sub": "サブスクなしで開始 · セルフィー1枚で十分",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "言語を選択",
-                    "store.app.aria": "App Storeへ移動",
-                    "store.google.aria": "Google Playへ移動",
-                    "footer.contact": "お困りですか？<br>お問い合わせ: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. All rights reserved.",
-                    "footer.business": "事業者名: myme Corp. OÜ | 登録国: エストニア | 法人形態: 有限会社 | レジストリコード: 17506092<br>住所: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio ロゴ",
-                    "footer.privacy": "プライバシーポリシー",
-                    "footer.terms": "利用規約",
-                    "footer.deletion": "アカウント削除"
-                },
-                et: {
-                    "meta.title": "myme studio — Kohtu endast, keda sa pole veel pildistanud",
-                    "meta.desc": "myme studio: üks selfie, lühike jutt JUNiga—sinu AI Look Finderiga—ja profiili A-kaader, mis näeb ikka sinu moodi välja. Alusta ilma tellimuseta.",
-                    "lang.select.label": "Keel",
-                    "hero.badge": "Selfiest saab profifoto",
-                    "hero.title": "Kohtu endast,<br><span class=\"highlight\">keda sa pole veel pildistanud</span>",
-                    "hero.logo.alt": "myme studio logo",
-                    "hero.desc": "Ühe selfie ja lühikese vestlusega valmib profiili A-kaader, mis jääb sinu nägu.",
-                    "hero.ba.before": "Selfie",
-                    "hero.ba.after": "A-kaader",
-                    "hero.ba.before.alt": "Igapäevane selfie enne myme studiot",
-                    "hero.ba.after.alt": "Valmis profiili A-kaader pärast myme studiot",
-                    "use.heading": "Üks selfie. Profiili, karjääri ja moe A-kaadrid.",
-                    "use.sub": "Ütle JUNile, kuhu foto läheb—välimus kureeritakse vastavalt.",
-                    "use.profile.title": "Profiil",
-                    "use.profile.desc": "Soe ja loomulik profiilifoto rakendustesse ja kogukondadesse.",
-                    "use.profile.alt": "Profiili A-kaadri näide",
-                    "use.career.title": "Karjäär",
-                    "use.career.desc": "LinkedIni jaoks valmis portreed, mis jätavad usaldusväärse mulje.",
-                    "use.career.alt": "Karjääriportree näide",
-                    "use.fashion.title": "Tutvumine ja bränd",
-                    "use.fashion.desc": "Viimistletud moe- ja isikliku brändi A-kaadrid sinu voogu.",
-                    "use.fashion.alt": "Moe A-kaadri näide",
-                    "feat.heading": "Kolm ruumi ühes stuudios",
-                    "feat.sub": "Pildista JUNiga, sirvi look booki, hoia A-kaadreid, mida sa päriselt kasutad.",
-                    "feat.studio.title": "Stuudio",
-                    "feat.studio.desc": "Räägi JUNiga—sinu AI Look Finderiga—otstarbest ja meeleolust ning lõpeta A-kaadrid, mis jäävad sinu moodi.",
-                    "feat.studio.alt": "Stuudio avaekraan — pildistamine JUNiga",
-                    "feat.gallery.title": "Galerii",
-                    "feat.gallery.desc": "Galerii on stuudio look book. Vali look, vajuta „Make with this style“ ja JUN pildistab sinu näoga.",
-                    "feat.gallery.alt": "Galerii avastus — avalikud stiilid",
-                    "feat.album.title": "Minu album",
-                    "feat.album.desc": "Hoia valmis A-kaadrid ja salvestatud stiilid ühes portfoolios—ülevaatamiseks, viimistlemiseks või jagamiseks.",
-                    "feat.album.alt": "Minu album — A-kaadrite portfoolio",
-                    "how.heading": "Kuidas stuudio töötab",
-                    "how.sub": "Ühest selfiest valmis A-kaadrini nelja juhitud sammuga.",
-                    "how.step1.title": "Alusta selfiega",
-                    "how.step1.desc": "Pildista või laadi üles üks selge eestvaates foto—rohkem pole vaja.",
-                    "how.step2.title": "Lühike vestlus",
-                    "how.step2.desc": "Jaga otstarvet ja soovitud muljet—JUN, sinu AI Look Finder, kuulab ja juhib ülejäänut.",
-                    "how.step3.title": "Vali suund",
-                    "how.step3.desc": "Vaata kureeritud võttekontseptsioone, vali lemmik ja arenda seda koos edasi.",
-                    "how.step4.title": "Salvesta A-kaadrid",
-                    "how.step4.desc": "Viimistle või salvesta nii nagu on—laadi alla poleeritud A-kaadrid, kohe kasutatavad.",
-                    "shots.heading": "Rakenduse seest",
-                    "shots.sub": "Stuudio kodust Gallery Discoverini—vaata kogu myme studio voogu.",
-                    "shots.home.cap": "Avaleht",
-                    "shots.home.alt": "Stuudio avaleht",
-                    "shots.purpose.cap": "Eesmärk",
-                    "shots.purpose.alt": "Eesmärgi konsultatsioon",
-                    "shots.concepts.cap": "Kontseptsioonid",
-                    "shots.concepts.alt": "Kontseptsioonid",
-                    "shots.finals.cap": "Finaalid",
-                    "shots.finals.alt": "A-kaadrite finaalid",
-                    "shots.beauty.cap": "Iluretush",
-                    "shots.beauty.alt": "Iluretush",
-                    "shots.album.cap": "Minu album",
-                    "shots.album.alt": "Minu album",
-                    "shots.discover.cap": "Avasta",
-                    "shots.discover.alt": "Galerii Discover",
-                    "note.heading": "Miks myme studiot usaldatakse",
-                    "note.sub": "Pärast esimest A-kaadrit on need detailid, mis loevad.",
-                    "note.face.label": "Sarnasus",
-                    "note.face.title": "Sinu nägu jääb sinu omaks",
-                    "note.face.desc": "A-kaadrid säilitavad sinu identiteedi—viimistletud välimus ilma kellegi teiseks muutumata.",
-                    "note.chat.label": "Kureerimine",
-                    "note.chat.title": "Lühike jutt JUNiga",
-                    "note.chat.desc": "JUN, sinu AI Look Finder, kuulab otstarvet ja meeleolu ning suunab välimust.",
-                    "note.token.label": "Hinnakujundus",
-                    "note.token.title": "Žetoonid, mitte tellimus",
-                    "note.token.desc": "Genereerimine kasutab tarbitavaid žetoone. Osta ainult nii palju kui vajad—korduvaid makseid pole.",
-                    "note.id.footnote": "Dokumendi- või passistiilis välimused on suunatud stiilid—mitte garantii ametlikele nõuetele vastavusest.",
-                    "cta.title": "Kohtu endast, keda sa pole veel pildistanud",
-                    "cta.desc": "Üks selfie. Lühike jutt JUNiga. Profiili A-kaader, mis jääb sinu nägu.",
-                    "store.download": "Tee oma A-kaader tasuta",
-                    "store.sub": "Alusta ilma tellimuseta · Ühest selfiest piisab",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "Keelevalik",
-                    "store.app.aria": "Mine App Store'i",
-                    "store.google.aria": "Mine Google Play'sse",
-                    "footer.contact": "Vajad abi või soovid midagi soovitada?<br>E-post: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. Kõik õigused kaitstud.",
-                    "footer.business": "Ärinimi: myme Corp. OÜ | Registreerimisriik: Eesti | Õiguslik vorm: osaühing | Registrikood: 17506092<br>Aadress: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio logo",
-                    "footer.privacy": "Privaatsuspoliitika",
-                    "footer.terms": "Kasutustingimused",
-                    "footer.deletion": "Konto kustutamine"
-                },
-                "zh-cn": {
-                    "meta.title": "myme studio — 遇见从未被拍过的你",
-                    "meta.desc": "myme studio：一张自拍，与 造型发现 JUN 短暂对话，完成仍像你本人的个人资料 A裁。无需订阅即可开始。",
-                    "lang.select.label": "语言",
-                    "hero.badge": "自拍变成专业照片",
-                    "hero.title": "遇见从未被<br><span class=\"highlight\">拍过的你</span>",
-                    "hero.logo.alt": "myme studio 标志",
-                    "hero.desc": "只需一张自拍和短暂对话，就能完成仍像你本人的个人资料 A裁。",
-                    "hero.ba.before": "自拍",
-                    "hero.ba.after": "A裁",
-                    "hero.ba.before.alt": "使用 myme studio 前的日常自拍",
-                    "hero.ba.after.alt": "使用 myme studio 后的个人资料 A裁",
-                    "use.heading": "一张自拍。个人资料、职场、时尚 A裁。",
-                    "use.sub": "告诉 JUN 用途——外观会按场景精心策划。",
-                    "use.profile.title": "个人资料",
-                    "use.profile.desc": "适合应用与社区的温暖自然头像。",
-                    "use.profile.alt": "个人资料 A裁示例",
-                    "use.career.title": "职场",
-                    "use.career.desc": "可直接用于 LinkedIn、一眼建立信任的肖像。",
-                    "use.career.alt": "职场肖像示例",
-                    "use.fashion.title": "约会与品牌",
-                    "use.fashion.desc": "适合动态与个人品牌的精致时尚 A裁。",
-                    "use.fashion.alt": "时尚 A裁示例",
-                    "feat.heading": "一个工作室，三个空间",
-                    "feat.sub": "与 JUN 拍摄，浏览 Look Book，把真正会用的 A裁收进相册。",
-                    "feat.studio.title": "工作室",
-                    "feat.studio.desc": "与 造型发现 JUN 聊聊用途与氛围，再完成仍像你本人的精致 A裁。",
-                    "feat.studio.alt": "工作室首页 — 与 JUN 开始拍摄",
-                    "feat.gallery.title": "画廊",
-                    "feat.gallery.desc": "画廊是工作室 Look Book。看中造型就点「用这个风格制作」，JUN 用你的脸拍摄。",
-                    "feat.gallery.alt": "画廊发现 — 浏览公开风格",
-                    "feat.album.title": "我的相册",
-                    "feat.album.desc": "把完成的 A裁与收藏风格集中成作品集——随时回顾、精修或分享。",
-                    "feat.album.alt": "我的相册 — A裁作品集",
-                    "how.heading": "工作室如何运作",
-                    "how.sub": "从一张自拍到完成的 A裁，四步引导。",
-                    "how.step1.title": "从自拍开始",
-                    "how.step1.desc": "拍摄或上传一张清晰正脸照片——工作室只需要这一张。",
-                    "how.step2.title": "简短沟通",
-                    "how.step2.desc": "说出用途与想要的印象——造型发现 JUN 会倾听并引导其余步骤。",
-                    "how.step3.title": "选择方向",
-                    "how.step3.desc": "查看策划好的拍摄概念，挑选喜欢的方向，一起深化。",
-                    "how.step4.title": "保存你的 A裁",
-                    "how.step4.desc": "精修收尾或原样保存——然后下载即可使用的精致 A裁。",
-                    "shots.heading": "应用内一览",
-                    "shots.sub": "从工作室首页到画廊发现——看清 myme studio 全流程。",
-                    "shots.home.cap": "首页",
-                    "shots.home.alt": "工作室首页",
-                    "shots.purpose.cap": "用途",
-                    "shots.purpose.alt": "用途咨询",
-                    "shots.concepts.cap": "概念",
-                    "shots.concepts.alt": "概念方向",
-                    "shots.finals.cap": "成片",
-                    "shots.finals.alt": "A裁成片",
-                    "shots.beauty.cap": "美颜",
-                    "shots.beauty.alt": "美颜精修",
-                    "shots.album.cap": "我的相册",
-                    "shots.album.alt": "我的相册",
-                    "shots.discover.cap": "发现",
-                    "shots.discover.alt": "画廊发现",
-                    "note.heading": "人们信任 myme studio 的原因",
-                    "note.sub": "完成第一张 A裁后，这些细节最重要。",
-                    "note.face.label": "相似度",
-                    "note.face.title": "脸还是你的脸",
-                    "note.face.desc": "A裁保留你的身份——精致呈现，而不会变成别人。",
-                    "note.chat.label": "策划",
-                    "note.chat.title": "与 JUN 短暂对话",
-                    "note.chat.desc": "造型发现 JUN 倾听用途与氛围，再为你指导造型。",
-                    "note.token.label": "定价",
-                    "note.token.title": "代币，而非订阅",
-                    "note.token.desc": "生成使用消耗型代币。按需购买——无定期扣费。",
-                    "note.id.footnote": "证件/护照风造型仅为风格导向——不保证符合正式公文规格。",
-                    "cta.title": "遇见从未被拍过的你",
-                    "cta.desc": "一张自拍。与 JUN 短暂对话。仍像你本人的个人资料 A裁。",
-                    "store.download": "免费制作我的 A裁",
-                    "store.sub": "无需订阅即可开始 · 一张自拍就够",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "语言选择",
-                    "store.app.aria": "前往 App Store",
-                    "store.google.aria": "前往 Google Play",
-                    "footer.contact": "需要帮助或有建议？<br>邮箱：<a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. 保留所有权利。",
-                    "footer.business": "商号：myme Corp. OÜ | 注册国家：爱沙尼亚 | 法律形式：有限公司 | 注册号：17506092<br>地址：Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio 标志",
-                    "footer.privacy": "隐私政策",
-                    "footer.terms": "服务条款",
-                    "footer.deletion": "删除账户"
-                },
-                "zh-tw": {
-                    "meta.title": "myme studio — 遇見從未被拍過的你",
-                    "meta.desc": "myme studio：一張自拍，與 造型發現 JUN 短暫對話，完成仍像你本人的個人檔案 A裁。無需訂閱即可開始。",
-                    "lang.select.label": "語言",
-                    "hero.badge": "自拍變成專業照片",
-                    "hero.title": "遇見從未被<br><span class=\"highlight\">拍過的你</span>",
-                    "hero.logo.alt": "myme studio 標誌",
-                    "hero.desc": "只需一張自拍和短暫對話，就能完成仍像你本人的個人檔案 A裁。",
-                    "hero.ba.before": "自拍",
-                    "hero.ba.after": "A裁",
-                    "hero.ba.before.alt": "使用 myme studio 前的日常自拍",
-                    "hero.ba.after.alt": "使用 myme studio 後的個人檔案 A裁",
-                    "use.heading": "一張自拍。個人檔案、職涯、時尚 A裁。",
-                    "use.sub": "告訴 JUN 用途——外觀會依場景精心策畫。",
-                    "use.profile.title": "個人檔案",
-                    "use.profile.desc": "適合 App 與社群的溫暖自然大頭照。",
-                    "use.profile.alt": "個人檔案 A裁範例",
-                    "use.career.title": "職涯",
-                    "use.career.desc": "可直接用於 LinkedIn、一眼建立信任的肖像。",
-                    "use.career.alt": "職涯肖像範例",
-                    "use.fashion.title": "約會與品牌",
-                    "use.fashion.desc": "適合動態與個人品牌的精緻時尚 A裁。",
-                    "use.fashion.alt": "時尚 A裁範例",
-                    "feat.heading": "一個工作室，三個空間",
-                    "feat.sub": "與 JUN 拍攝，瀏覽 Look Book，把真正會用的 A裁收進相簿。",
-                    "feat.studio.title": "工作室",
-                    "feat.studio.desc": "與 造型發現 JUN 聊聊用途與氛圍，再完成仍像你本人的精緻 A裁。",
-                    "feat.studio.alt": "工作室首頁 — 與 JUN 開始拍攝",
-                    "feat.gallery.title": "藝廊",
-                    "feat.gallery.desc": "藝廊是工作室 Look Book。看中造型就點「用這個風格製作」，JUN 用你的臉拍攝。",
-                    "feat.gallery.alt": "藝廊探索 — 瀏覽公開風格",
-                    "feat.album.title": "我的相簿",
-                    "feat.album.desc": "把完成的 A裁與收藏風格集中成作品集——隨時回顧、精修或分享。",
-                    "feat.album.alt": "我的相簿 — A裁作品集",
-                    "how.heading": "工作室如何運作",
-                    "how.sub": "從一張自拍到完成的 A裁，四步引導。",
-                    "how.step1.title": "從自拍開始",
-                    "how.step1.desc": "拍攝或上傳一張清晰正臉照片——工作室只需要這一張。",
-                    "how.step2.title": "簡短溝通",
-                    "how.step2.desc": "說出用途與想要的印象——造型發現 JUN 會傾聽並引導其餘步驟。",
-                    "how.step3.title": "選擇方向",
-                    "how.step3.desc": "查看策畫好的拍攝概念，挑選喜歡的方向，一起深化。",
-                    "how.step4.title": "儲存你的 A裁",
-                    "how.step4.desc": "精修收尾或原樣儲存——然後下載即可使用的精緻 A裁。",
-                    "shots.heading": "應用內一覽",
-                    "shots.sub": "從工作室首頁到藝廊探索——看清 myme studio 全流程。",
-                    "shots.home.cap": "首頁",
-                    "shots.home.alt": "工作室首頁",
-                    "shots.purpose.cap": "用途",
-                    "shots.purpose.alt": "用途諮詢",
-                    "shots.concepts.cap": "概念",
-                    "shots.concepts.alt": "概念方向",
-                    "shots.finals.cap": "成片",
-                    "shots.finals.alt": "A裁成片",
-                    "shots.beauty.cap": "美顏",
-                    "shots.beauty.alt": "美顏精修",
-                    "shots.album.cap": "我的相簿",
-                    "shots.album.alt": "我的相簿",
-                    "shots.discover.cap": "探索",
-                    "shots.discover.alt": "藝廊探索",
-                    "note.heading": "人們信任 myme studio 的原因",
-                    "note.sub": "完成第一張 A裁後，這些細節最重要。",
-                    "note.face.label": "相似度",
-                    "note.face.title": "臉還是你的臉",
-                    "note.face.desc": "A裁保留你的身分——精緻呈現，而不會變成別人。",
-                    "note.chat.label": "策畫",
-                    "note.chat.title": "與 JUN 短暫對話",
-                    "note.chat.desc": "造型發現 JUN 傾聽用途與氛圍，再為你指導造型。",
-                    "note.token.label": "定價",
-                    "note.token.title": "代幣，而非訂閱",
-                    "note.token.desc": "生成使用消耗型代幣。按需購買——無定期扣款。",
-                    "note.id.footnote": "證件／護照風造型僅為風格導向——不保證符合正式公文規格。",
-                    "cta.title": "遇見從未被拍過的你",
-                    "cta.desc": "一張自拍。與 JUN 短暫對話。仍像你本人的個人檔案 A裁。",
-                    "store.download": "免費製作我的 A裁",
-                    "store.sub": "無需訂閱即可開始 · 一張自拍就夠",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "語言選擇",
-                    "store.app.aria": "前往 App Store",
-                    "store.google.aria": "前往 Google Play",
-                    "footer.contact": "需要幫助或有建議？<br>信箱：<a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. 保留所有權利。",
-                    "footer.business": "商號：myme Corp. OÜ | 註冊國家：愛沙尼亞 | 法律形式：有限公司 | 註冊號：17506092<br>地址：Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio 標誌",
-                    "footer.privacy": "隱私權政策",
-                    "footer.terms": "服務條款",
-                    "footer.deletion": "刪除帳號"
-                },
-                de: {
-                    "meta.title": "myme studio — Triff dich, wie du noch nie fotografiert wurdest",
-                    "meta.desc": "myme studio: ein Selfie, ein kurzes Gespräch mit JUN—deinem Look Finder—und ein Profil-A-cut, der immer noch wie du aussieht. Ohne Abo starten.",
-                    "lang.select.label": "Sprache",
-                    "hero.badge": "Aus dem Selfie wird ein Profifoto",
-                    "hero.title": "Triff dich,<br><span class=\"highlight\">wie du noch nie fotografiert wurdest</span>",
-                    "hero.logo.alt": "myme studio Logo",
-                    "hero.desc": "Mit einem Selfie und einem kurzen Chat entsteht ein Profil-A-cut, der immer noch wie du aussieht.",
-                    "hero.ba.before": "Selfie",
-                    "hero.ba.after": "A-cut",
-                    "hero.ba.before.alt": "Alltägliches Selfie vor myme studio",
-                    "hero.ba.after.alt": "Fertiger Profil-A-cut nach myme studio",
-                    "use.heading": "Ein Selfie. Profil-, Karriere- und Fashion-A-cuts.",
-                    "use.sub": "Sag JUN, wofür es ist—dein Look wird passend kuratiert.",
-                    "use.profile.title": "Profil",
-                    "use.profile.desc": "Warme, natürliche Profilfotos für Apps und Communities.",
-                    "use.profile.alt": "Profil-A-cut Beispiel",
-                    "use.career.title": "Karriere",
-                    "use.career.desc": "LinkedIn-taugliche Porträts, die auf einen Blick Vertrauen schaffen.",
-                    "use.career.alt": "Karriere-Porträt Beispiel",
-                    "use.fashion.title": "Dating & Marke",
-                    "use.fashion.desc": "Natürliche Dating-Profile und Personal-Brand-Looks—ohne darauf zu warten, wer das Foto macht.",
-                    "use.fashion.alt": "Fashion-A-cut Beispiel",
-                    "feat.heading": "Drei Räume in einem Studio",
-                    "feat.sub": "Mit JUN shooten, Lookbook durchstöbern, A-cuts behalten, die du wirklich nutzt.",
-                    "feat.studio.title": "Studio",
-                    "feat.studio.desc": "Chatte mit JUN, deinem Look Finder, über Zweck und Stimmung—dann fertige A-cuts, die zu dir passen.",
-                    "feat.studio.alt": "Studio-Start — mit JUN shooten",
-                    "feat.gallery.title": "Galerie",
-                    "feat.gallery.desc": "Die Galerie ist das Studio-Lookbook. Look wählen, „Mit diesem Style machen“, JUN fotografiert mit deinem Gesicht.",
-                    "feat.gallery.alt": "Galerie entdecken — öffentliche Styles",
-                    "feat.album.title": "Mein Album",
-                    "feat.album.desc": "Fertige A-cuts und gespeicherte Styles in einem Portfolio—zum Ansehen, Feinschliff oder Teilen.",
-                    "feat.album.alt": "Mein Album — A-cut Portfolio",
-                    "how.heading": "So funktioniert das Studio",
-                    "how.sub": "Vom Selfie zum fertigen A-cut in vier geführten Schritten.",
-                    "how.step1.title": "Mit einem Selfie starten",
-                    "how.step1.desc": "Ein klares Frontalfoto aufnehmen oder hochladen—mehr braucht das Studio nicht.",
-                    "how.step2.title": "Kurz das Briefing klären",
-                    "how.step2.desc": "Teile Zweck und gewünschten Eindruck—JUN, dein Look Finder, hört zu und führt weiter.",
-                    "how.step3.title": "Eine Richtung wählen",
-                    "how.step3.desc": "Kuratierte Shoot-Konzepte prüfen, Favoriten wählen und gemeinsam ausarbeiten.",
-                    "how.step4.title": "A-cuts speichern",
-                    "how.step4.desc": "Finish verfeinern oder so speichern—dann polierte A-cuts herunterladen, sofort nutzbar.",
-                    "shots.heading": "In der App",
-                    "shots.sub": "Vom Studio-Home bis Gallery Discover—der volle myme studio Flow.",
-                    "shots.home.cap": "Home",
-                    "shots.home.alt": "Studio-Home",
-                    "shots.purpose.cap": "Zweck",
-                    "shots.purpose.alt": "Zweck-Beratung",
-                    "shots.concepts.cap": "Konzepte",
-                    "shots.concepts.alt": "Konzept-Richtungen",
-                    "shots.finals.cap": "Finals",
-                    "shots.finals.alt": "A-cut Finals",
-                    "shots.beauty.cap": "Beauty",
-                    "shots.beauty.alt": "Beauty-Retusche",
-                    "shots.album.cap": "Mein Album",
-                    "shots.album.alt": "Mein Album",
-                    "shots.discover.cap": "Entdecken",
-                    "shots.discover.alt": "Galerie entdecken",
-                    "note.heading": "Warum Menschen myme studio vertrauen",
-                    "note.sub": "Nach dem ersten A-cut zählen diese Details.",
-                    "note.face.label": "Ähnlichkeit",
-                    "note.face.title": "Dein Gesicht bleibt deins",
-                    "note.face.desc": "A-cuts bewahren deine Identität—poliert, ohne jemand anderes zu werden.",
-                    "note.chat.label": "Kuratierung",
-                    "note.chat.title": "Ein kurzer Chat mit JUN",
-                    "note.chat.desc": "JUN, dein Look Finder, hört Zweck und Stimmung—und richtet den Look.",
-                    "note.token.label": "Preise",
-                    "note.token.title": "Tokens, kein Abo",
-                    "note.token.desc": "Generierung nutzt verbrauchbare Tokens. Kauf nur, was du brauchst—keine wiederkehrenden Kosten.",
-                    "note.id.footnote": "Ausweis- oder Pass-Looks sind nur gerichtete Styles—keine Garantie für amtliche Dokumentenkonformität.",
-                    "cta.title": "Triff dich, wie du noch nie fotografiert wurdest",
-                    "cta.desc": "Ein Selfie. Ein kurzer Chat mit JUN. Ein Profil-A-cut, der immer noch wie du aussieht.",
-                    "store.download": "Meinen A-cut kostenlos machen",
-                    "store.sub": "Ohne Abo starten · Ein Selfie reicht",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "Sprachauswahl",
-                    "store.app.aria": "Zum App Store",
-                    "store.google.aria": "Zu Google Play",
-                    "footer.contact": "Brauchst du Hilfe oder hast einen Vorschlag?<br>E-Mail: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. Alle Rechte vorbehalten.",
-                    "footer.business": "Firmenname: myme Corp. OÜ | Registrierungsland: Estland | Rechtsform: Limited company | Registercode: 17506092<br>Adresse: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "myme studio Logo",
-                    "footer.privacy": "Datenschutzrichtlinie",
-                    "footer.terms": "Nutzungsbedingungen",
-                    "footer.deletion": "Konto löschen"
-                },
-                fr: {
-                    "meta.title": "myme studio — Rencontrez le vous que vous n’avez jamais photographié",
-                    "meta.desc": "myme studio : un selfie, une courte discussion avec JUN—votre chercheur de looks—et un A-cut profil qui vous ressemble encore. Commencez sans abonnement.",
-                    "lang.select.label": "Langue",
-                    "hero.badge": "Le selfie devient une photo pro",
-                    "hero.title": "Rencontrez le vous<br><span class=\"highlight\">que vous n’avez jamais photographié</span>",
-                    "hero.logo.alt": "logo myme studio",
-                    "hero.desc": "Avec un selfie et une courte discussion, obtenez un A-cut profil qui vous ressemble encore.",
-                    "hero.ba.before": "Selfie",
-                    "hero.ba.after": "A-cut",
-                    "hero.ba.before.alt": "Selfie du quotidien avant myme studio",
-                    "hero.ba.after.alt": "A-cut profil terminé après myme studio",
-                    "use.heading": "Un selfie. A-cuts profil, carrière et mode.",
-                    "use.sub": "Dites à JUN l’usage—votre look est curaté pour s’y adapter.",
-                    "use.profile.title": "Profil",
-                    "use.profile.desc": "Photos de profil chaleureuses et naturelles pour apps et communautés.",
-                    "use.profile.alt": "Exemple d’A-cut profil",
-                    "use.career.title": "Carrière",
-                    "use.career.desc": "Portraits prêts pour LinkedIn, qui inspirent confiance au premier regard.",
-                    "use.career.alt": "Exemple de portrait carrière",
-                    "use.fashion.title": "Dating et marque",
-                    "use.fashion.desc": "A-cuts mode et personal brand soignés pour votre fil.",
-                    "use.fashion.alt": "Exemple d’A-cut mode",
-                    "feat.heading": "Trois espaces dans un studio",
-                    "feat.sub": "Shootez avec JUN, parcourez le look book, gardez les A-cuts que vous utiliserez vraiment.",
-                    "feat.studio.title": "Studio",
-                    "feat.studio.desc": "Discutez avec JUN, votre chercheur de looks, du but et de l’ambiance—puis terminez des A-cuts fidèles à vous.",
-                    "feat.studio.alt": "Accueil studio — commencer avec JUN",
-                    "feat.gallery.title": "Galerie",
-                    "feat.gallery.desc": "La galerie est le look book du studio. Choisissez un look, « Faire avec ce style », JUN le photographie avec votre visage.",
-                    "feat.gallery.alt": "Découvrir la galerie — styles publics",
-                    "feat.album.title": "Mon album",
-                    "feat.album.desc": "Gardez A-cuts terminés et styles enregistrés dans un portfolio—à revoir, peaufiner ou partager.",
-                    "feat.album.alt": "Mon album — portfolio d’A-cuts",
-                    "how.heading": "Comment fonctionne le studio",
-                    "how.sub": "D’un selfie à un A-cut terminé, en quatre étapes guidées.",
-                    "how.step1.title": "Commencer par un selfie",
-                    "how.step1.desc": "Prenez ou importez une photo frontale nette—c’est tout ce dont le studio a besoin.",
-                    "how.step2.title": "Parler du brief",
-                    "how.step2.desc": "Partagez l’usage et l’impression souhaitée—JUN, votre chercheur de looks, écoute et guide la suite.",
-                    "how.step3.title": "Choisir une direction",
-                    "how.step3.desc": "Parcourez des concepts de shooting curatés, choisissez un favori et développez-le ensemble.",
-                    "how.step4.title": "Enregistrer vos A-cuts",
-                    "how.step4.desc": "Affinez la finition ou enregistrez tel quel—puis téléchargez des A-cuts polis, prêts à l’emploi.",
-                    "shots.heading": "Dans l’app",
-                    "shots.sub": "De l’accueil studio à Gallery Discover—voyez tout le parcours myme studio.",
-                    "shots.home.cap": "Accueil",
-                    "shots.home.alt": "Accueil studio",
-                    "shots.purpose.cap": "Usage",
-                    "shots.purpose.alt": "Consultation d’usage",
-                    "shots.concepts.cap": "Concepts",
-                    "shots.concepts.alt": "Directions de concept",
-                    "shots.finals.cap": "Finales",
-                    "shots.finals.alt": "Finales A-cut",
-                    "shots.beauty.cap": "Beauté",
-                    "shots.beauty.alt": "Retouche beauté",
-                    "shots.album.cap": "Mon album",
-                    "shots.album.alt": "Mon album",
-                    "shots.discover.cap": "Découvrir",
-                    "shots.discover.alt": "Découvrir la galerie",
-                    "note.heading": "Pourquoi on fait confiance à myme studio",
-                    "note.sub": "Après le premier A-cut, ce sont ces détails qui comptent.",
-                    "note.face.label": "Ressemblance",
-                    "note.face.title": "Votre visage reste le vôtre",
-                    "note.face.desc": "Les A-cuts gardent votre identité—un look soigné sans devenir quelqu’un d’autre.",
-                    "note.chat.label": "Look Finder",
-                    "note.chat.title": "Une courte discussion avec JUN",
-                    "note.chat.desc": "JUN, votre chercheur de looks, écoute le but et l’ambiance—puis dirige le look.",
-                    "note.token.label": "Tarifs",
-                    "note.token.title": "Des jetons, pas un abonnement",
-                    "note.token.desc": "La génération utilise des jetons consommables. Achetez seulement ce qu’il vous faut—sans frais récurrents.",
-                    "note.id.footnote": "Les looks type pièce d’identité ou passeport sont des styles dirigés—pas une garantie de conformité aux documents officiels.",
-                    "cta.title": "Rencontrez le vous que vous n’avez jamais photographié",
-                    "cta.desc": "Un selfie. Une courte discussion avec JUN. Un A-cut profil qui vous ressemble encore.",
-                    "store.download": "Créer mon A-cut gratuitement",
-                    "store.sub": "Commencer sans abonnement · Un selfie suffit",
-                    "store.app.name": "App Store",
-                    "store.google.name": "Google Play",
-                    "lang.select.aria": "Sélecteur de langue",
-                    "store.app.aria": "Aller sur l’App Store",
-                    "store.google.aria": "Aller sur Google Play",
-                    "footer.contact": "Besoin d’aide ou une suggestion ?<br>E-mail : <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
-                    "footer.meta": "© 2026 myme studio. Tous droits réservés.",
-                    "footer.business": "Raison sociale : myme Corp. OÜ | Pays d’enregistrement : Estonie | Forme juridique : Limited company | Code registre : 17506092<br>Adresse : Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
-                    "footer.logo.alt": "logo myme studio",
-                    "footer.privacy": "Politique de confidentialité",
-                    "footer.terms": "Conditions d’utilisation",
-                    "footer.deletion": "Suppression du compte"
-                },
-
-            };
-
-
-            var latestCopy = {"en": {"hero.desc": "Upload one selfie, choose a style you love, and make an A-cut of you. JUN can help you find a look when you need inspiration.", "use.heading": "Discover looks · Make them yours", "use.sub": "Browse styles, make a photo with your selfie, then save and share the result.", "how.heading": "Your photo in three steps", "how.step1.title": "Choose a style", "how.step1.desc": "Find a look you love in the style collection.", "how.step2.title": "Add your selfie", "how.step2.desc": "Take or upload a clear photo of yourself.", "how.step3.title": "Make your A-cut", "how.step3.desc": "Create your photo and refine it if you like.", "how.step4.title": "Save and share", "how.step4.desc": "Keep your favorites and share them with others.", "shots.heading": "Inside myme studio", "shots.sub": "A glimpse of the app, from selfie to style and saved photos.", "shots.home.cap": "Selfie", "shots.purpose.cap": "Choose a style", "shots.album.cap": "My photos", "shots.languageNote": "", "note.token.desc": "Some edits, high-resolution saving, watermark removal and beauty retouching may require consumable tokens. No subscription.", "cta.title": "See a look you love? Make it you.", "cta.desc": "Pick a style and create a photo with your selfie.", "store.download": "Get the app", "hero.title": "See a look you love?<br><span class=\"highlight\">Make it you.</span>", "meta.desc": "Upload one selfie, choose a style you love, and make an A-cut of you. JUN can help you find a look when you need inspiration.", "shots.home.alt": "Selfie", "shots.purpose.alt": "Choose a style", "shots.album.alt": "My photos", "how.sub": "Browse styles, make a photo with your selfie, then save and share the result."}, "ko": {"hero.desc": "셀카 한 장을 올리고 마음에 드는 스타일을 골라 나만의 A컷을 만들어 보세요. 어떤 룩이 좋을지 모를 땐 JUN이 찾아드려요.", "use.heading": "스타일 발견부터 나만의 사진까지", "use.sub": "스타일을 둘러보고 셀카로 사진을 만든 뒤 저장하고 공유하세요.", "how.heading": "나만의 사진을 만드는 방법", "how.step1.title": "스타일 고르기", "how.step1.desc": "마음에 드는 스타일을 찾아보세요.", "how.step2.title": "셀카 준비하기", "how.step2.desc": "선명한 내 사진을 찍거나 업로드하세요.", "how.step3.title": "A컷 만들기", "how.step3.desc": "사진을 만들고 원하는 대로 다듬어 보세요.", "how.step4.title": "저장하고 공유하기", "how.step4.desc": "마음에 드는 사진을 보관하고 공유하세요.", "shots.heading": "앱 미리보기", "shots.sub": "셀카부터 스타일 선택, 내 사진까지 살펴보세요.", "shots.home.cap": "셀카", "shots.purpose.cap": "스타일 선택", "shots.album.cap": "내 사진", "shots.languageNote": "", "note.token.desc": "일부 편집, 고해상도 저장, 워터마크 제거와 뷰티 보정에는 소모성 토큰이 필요할 수 있습니다. 구독은 없습니다.", "cta.title": "맘에 들면, 나로 해봐요.", "cta.desc": "마음에 드는 스타일을 골라 셀카로 사진을 만들어 보세요.", "store.download": "앱 다운로드", "hero.title": "마음에 드는 사진,<br><span class=\"highlight\">나로 만들어봐요.</span>", "meta.desc": "셀카 한 장을 올리고 마음에 드는 스타일을 골라 나만의 A컷을 만들어 보세요. 어떤 룩이 좋을지 모를 땐 JUN이 찾아드려요.", "shots.home.alt": "셀카", "shots.purpose.alt": "스타일 선택", "shots.album.alt": "내 사진", "how.sub": "스타일을 둘러보고 셀카로 사진을 만든 뒤 저장하고 공유하세요."}, "ja": {"hero.desc": "自撮りを1枚アップロードして、好きなスタイルから自分だけのAカットを作りましょう。迷ったらJUNがスタイル探しをお手伝いします。", "use.heading": "スタイル探しから自分の写真まで", "use.sub": "スタイルを選び、自撮りで写真を作って、保存や共有ができます。", "how.heading": "写真を作る流れ", "how.step1.title": "スタイルを選ぶ", "how.step1.desc": "お気に入りのスタイルを見つけましょう。", "how.step2.title": "自撮りを用意", "how.step2.desc": "鮮明な写真を撮るかアップロードします。", "how.step3.title": "Aカットを作る", "how.step3.desc": "写真を作り、好みに合わせて調整します。", "how.step4.title": "保存して共有", "how.step4.desc": "お気に入りの写真を保存し、共有できます。", "shots.heading": "アプリを見てみよう", "shots.sub": "自撮りからスタイル選択、マイ写真まで。", "shots.home.cap": "自撮り", "shots.purpose.cap": "スタイル選択", "shots.album.cap": "マイ写真", "shots.languageNote": "", "note.token.desc": "一部の編集、高解像度保存、透かしの削除、美容補正には消耗型トークンが必要な場合があります。サブスクリプションはありません。", "cta.title": "好きな写真を、自分の一枚に。", "cta.desc": "スタイルを選んで、自撮りから写真を作りましょう。", "store.download": "アプリを入手", "hero.title": "好きな写真を、<br><span class=\"highlight\">自分の一枚に。</span>", "meta.desc": "自撮りを1枚アップロードして、好きなスタイルから自分だけのAカットを作りましょう。迷ったらJUNがスタイル探しをお手伝いします。", "shots.home.alt": "自撮り", "shots.purpose.alt": "スタイル選択", "shots.album.alt": "マイ写真", "how.sub": "スタイルを選び、自撮りで写真を作って、保存や共有ができます。"}, "de": {"hero.desc": "Lade ein Selfie hoch, wähle einen Stil und erstelle dein eigenes A-Cut. JUN hilft dir bei der Suche nach Inspiration.", "use.heading": "Looks entdecken und selbst ausprobieren", "use.sub": "Entdecke Stile, erstelle ein Foto mit deinem Selfie und speichere oder teile es.", "how.heading": "So entsteht dein Foto", "how.step1.title": "Stil wählen", "how.step1.desc": "Finde einen Look, der dir gefällt.", "how.step2.title": "Selfie hinzufügen", "how.step2.desc": "Fotografiere dich oder lade ein klares Foto hoch.", "how.step3.title": "A-Cut erstellen", "how.step3.desc": "Erstelle dein Foto und bearbeite es nach Wunsch.", "how.step4.title": "Speichern und teilen", "how.step4.desc": "Bewahre deine Favoriten auf und teile sie.", "shots.heading": "Einblick in die App", "shots.sub": "Vom Selfie über die Stilwahl bis zu deinen Fotos.", "shots.home.cap": "Selfie", "shots.purpose.cap": "Stil wählen", "shots.album.cap": "Meine Fotos", "shots.languageNote": "", "note.token.desc": "Für einige Bearbeitungen, hochauflösendes Speichern, das Entfernen von Wasserzeichen und Beauty-Retusche können verbrauchbare Tokens nötig sein. Kein Abo.", "cta.title": "Ein Look, der dir gefällt? Mach ihn zu deinem.", "cta.desc": "Wähle einen Stil und erstelle ein Foto mit deinem Selfie.", "store.download": "App laden", "hero.title": "Ein Look, der dir gefällt?<br><span class=\"highlight\">Mach ihn zu deinem.</span>", "meta.desc": "Lade ein Selfie hoch, wähle einen Stil und erstelle dein eigenes A-Cut. JUN hilft dir bei der Suche nach Inspiration.", "shots.home.alt": "Selfie", "shots.purpose.alt": "Stil wählen", "shots.album.alt": "Meine Fotos", "how.sub": "Entdecke Stile, erstelle ein Foto mit deinem Selfie und speichere oder teile es."}, "fr": {"hero.desc": "Ajoutez un selfie, choisissez un style et créez votre propre A-cut. JUN peut vous aider à trouver l’inspiration.", "use.heading": "Découvrez des styles et appropriez-les-vous", "use.sub": "Parcourez les styles, créez une photo avec votre selfie, puis enregistrez-la et partagez-la.", "how.heading": "Votre photo en quelques étapes", "how.step1.title": "Choisir un style", "how.step1.desc": "Trouvez un look qui vous plaît.", "how.step2.title": "Ajouter un selfie", "how.step2.desc": "Prenez ou importez une photo nette.", "how.step3.title": "Créer votre A-cut", "how.step3.desc": "Créez votre photo et retouchez-la si vous le souhaitez.", "how.step4.title": "Enregistrer et partager", "how.step4.desc": "Gardez vos favoris et partagez-les.", "shots.heading": "Dans l’application", "shots.sub": "Du selfie au choix du style et à vos photos.", "shots.home.cap": "Selfie", "shots.purpose.cap": "Choisir un style", "shots.album.cap": "Mes photos", "shots.languageNote": "Captures d’écran affichées en anglais.", "note.token.desc": "Certaines retouches, l’enregistrement en haute résolution et la suppression du filigrane peuvent nécessiter des jetons consommables. Aucun abonnement.", "cta.title": "Un look qui vous plaît ? Faites-en le vôtre.", "cta.desc": "Choisissez un style et créez une photo avec votre selfie.", "store.download": "Télécharger", "hero.title": "Un look qui vous plaît ?<br><span class=\"highlight\">Faites-en le vôtre.</span>", "meta.desc": "Ajoutez un selfie, choisissez un style et créez votre propre A-cut. JUN peut vous aider à trouver l’inspiration.", "shots.home.alt": "Selfie", "shots.purpose.alt": "Choisir un style", "shots.album.alt": "Mes photos", "how.sub": "Parcourez les styles, créez une photo avec votre selfie, puis enregistrez-la et partagez-la."}, "et": {"hero.desc": "Laadi üles üks selfie, vali meeldiv stiil ja loo endast A-cut. JUN aitab sul inspiratsiooni leida.", "use.heading": "Avasta stiile ja proovi neid enda peal", "use.sub": "Sirvi stiile, loo selfie abil foto ning salvesta ja jaga tulemust.", "how.heading": "Nii valmib sinu foto", "how.step1.title": "Vali stiil", "how.step1.desc": "Leia endale meeldiv stiil.", "how.step2.title": "Lisa selfie", "how.step2.desc": "Tee või laadi üles selge foto.", "how.step3.title": "Loo A-cut", "how.step3.desc": "Loo foto ja soovi korral viimistle seda.", "how.step4.title": "Salvesta ja jaga", "how.step4.desc": "Hoia oma lemmikud alles ja jaga neid.", "shots.heading": "Pilguheit rakendusse", "shots.sub": "Selfiest stiilivaliku ja sinu fotodeni.", "shots.home.cap": "Selfie", "shots.purpose.cap": "Stiili valimine", "shots.album.cap": "Minu fotod", "shots.languageNote": "", "note.token.desc": "Mõned muudatused, kõrglahutusega salvestamine, vesimärgi eemaldamine ja iluretušš võivad vajada kulutatavaid tokeneid. Tellimust ei ole.", "cta.title": "Leidsid meeldiva stiili? Tee see enda omaks.", "cta.desc": "Vali stiil ja loo selfie abil foto.", "store.download": "Laadi rakendus alla", "hero.title": "Leidsid meeldiva stiili?<br><span class=\"highlight\">Tee see enda omaks.</span>", "meta.desc": "Laadi üles üks selfie, vali meeldiv stiil ja loo endast A-cut. JUN aitab sul inspiratsiooni leida.", "shots.home.alt": "Selfie", "shots.purpose.alt": "Stiili valimine", "shots.album.alt": "Minu fotod", "how.sub": "Sirvi stiile, loo selfie abil foto ning salvesta ja jaga tulemust."}, "zh-cn": {"hero.desc": "上传一张自拍，选择喜欢的风格，生成属于你的 A-cut。不知道选什么时，JUN 会帮你寻找灵感。", "use.heading": "发现风格，拍出自己的照片", "use.sub": "浏览风格，用自拍生成照片，然后保存并分享。", "how.heading": "制作照片的步骤", "how.step1.title": "选择风格", "how.step1.desc": "找到你喜欢的造型。", "how.step2.title": "添加自拍", "how.step2.desc": "拍摄或上传一张清晰的照片。", "how.step3.title": "生成 A-cut", "how.step3.desc": "生成照片，并按喜好调整。", "how.step4.title": "保存与分享", "how.step4.desc": "收藏喜欢的照片，与他人分享。", "shots.heading": "看看应用", "shots.sub": "从自拍、选择风格到我的照片。", "shots.home.cap": "自拍", "shots.purpose.cap": "选择风格", "shots.album.cap": "我的照片", "shots.languageNote": "", "note.token.desc": "部分编辑、高清保存、去除水印和美颜可能需要消耗代币。无需订阅。", "cta.title": "喜欢的风格，变成你的照片。", "cta.desc": "选择风格，用自拍生成照片。", "store.download": "下载应用", "hero.title": "喜欢这张照片？<br><span class=\"highlight\">把它变成你。</span>", "meta.desc": "上传一张自拍，选择喜欢的风格，生成属于你的 A-cut。不知道选什么时，JUN 会帮你寻找灵感。", "shots.home.alt": "自拍", "shots.purpose.alt": "选择风格", "shots.album.alt": "我的照片", "how.sub": "浏览风格，用自拍生成照片，然后保存并分享。"}, "zh-tw": {"hero.desc": "上傳一張自拍，選擇喜歡的風格，生成屬於你的 A-cut。不知道選什麼時，JUN 會幫你尋找靈感。", "use.heading": "探索風格，拍出自己的照片", "use.sub": "瀏覽風格，用自拍生成照片，然後儲存並分享。", "how.heading": "製作照片的步驟", "how.step1.title": "選擇風格", "how.step1.desc": "找到你喜歡的造型。", "how.step2.title": "加入自拍", "how.step2.desc": "拍攝或上傳一張清晰的照片。", "how.step3.title": "生成 A-cut", "how.step3.desc": "生成照片，並依喜好調整。", "how.step4.title": "儲存與分享", "how.step4.desc": "收藏喜歡的照片，與他人分享。", "shots.heading": "看看應用程式", "shots.sub": "從自拍、選擇風格到我的照片。", "shots.home.cap": "自拍", "shots.purpose.cap": "選擇風格", "shots.album.cap": "我的照片", "shots.languageNote": "畫面截圖以英文顯示。", "note.token.desc": "部分編輯、高清儲存、移除浮水印和美顏可能需要消耗代幣。無需訂閱。", "cta.title": "喜歡的風格，變成你的照片。", "cta.desc": "選擇風格，用自拍生成照片。", "store.download": "下載應用程式", "hero.title": "喜歡這張照片？<br><span class=\"highlight\">把它變成你。</span>", "meta.desc": "上傳一張自拍，選擇喜歡的風格，生成屬於你的 A-cut。不知道選什麼時，JUN 會幫你尋找靈感。", "shots.home.alt": "自拍", "shots.purpose.alt": "選擇風格", "shots.album.alt": "我的照片", "how.sub": "瀏覽風格，用自拍生成照片，然後儲存並分享。"}};
-            Object.keys(latestCopy).forEach(function (lang) {
-                var d = latestCopy[lang];
-                d['feat.sub'] = d['use.sub'];
-                d['feat.studio.desc'] = d['hero.desc'];
-                d['feat.gallery.desc'] = d['how.step1.desc'];
-                d['feat.album.desc'] = d['how.step4.desc'];
-                d['note.chat.desc'] = d['hero.desc'];
-                Object.assign(copy[lang], d);
-            });
+            var copy = window.mymeStudioLandingCopy;
+            if (!copy) return;
 
             var SUPPORTED = {
                 en: true, ko: true, ja: true, et: true,
-                "zh-cn": true, "zh-tw": true, de: true, fr: true
+                "zh-cn": true, "zh-tw": true, de: true, fr: true, es: true, pt: true
             };
 
             var HTML_LANG = {
                 en: "en", ko: "ko", ja: "ja", et: "et",
-                "zh-cn": "zh-CN", "zh-tw": "zh-TW", de: "de", fr: "fr"
+                "zh-cn": "zh-CN", "zh-tw": "zh-TW", de: "de", fr: "fr", es: "es", pt: "pt-BR"
             };
 
             function normalize(lang) {
@@ -1889,6 +1222,8 @@
                 if (lang.indexOf("et") === 0) return "et";
                 if (lang.indexOf("de") === 0) return "de";
                 if (lang.indexOf("fr") === 0) return "fr";
+                if (lang.indexOf("es") === 0) return "es";
+                if (lang.indexOf("pt") === 0) return "pt";
                 if (
                     lang === "zh-hant" || lang.indexOf("zh-hant") === 0 ||
                     lang === "zh-tw" || lang.indexOf("zh-tw") === 0 ||
@@ -1908,13 +1243,17 @@
 
                 document.documentElement.setAttribute("lang", HTML_LANG[normalized] || normalized);
                 if (selector) selector.value = normalized;
-                var shotLocale = {en:'en', ko:'ko', ja:'ja', de:'de', et:'et', 'zh-cn':'zh_Hans', 'zh-tw':'en', fr:'en'}[normalized] || 'en';
+                var shotLocale = {en:'en', ko:'ko', ja:'ja', de:'de', et:'et', 'zh-cn':'zh_Hans'}[normalized] || 'en';
                 document.querySelectorAll('[data-app-shot]').forEach(function (img) { img.src = './assets/app-20261028/' + shotLocale + '/' + img.getAttribute('data-app-shot') + '.webp'; });
 
                 for (i = 0; i < nodes.length; i += 1) {
                     var key = nodes[i].getAttribute("data-i18n-key");
                     if (Object.prototype.hasOwnProperty.call(dict, key)) {
-                        nodes[i].innerHTML = dict[key];
+                        if (key === "hero.title" || key === "footer.contact" || key === "footer.business") {
+                            nodes[i].innerHTML = dict[key];
+                        } else {
+                            nodes[i].textContent = dict[key];
+                        }
                     }
                 }
 
@@ -1954,6 +1293,8 @@
                         stored.indexOf("zh") === 0 ||
                         stored.indexOf("de") === 0 ||
                         stored.indexOf("fr") === 0 ||
+                        stored.indexOf("es") === 0 ||
+                        stored.indexOf("pt") === 0 ||
                         stored.indexOf("ko") === 0 ||
                         stored.indexOf("ja") === 0 ||
                         stored.indexOf("et") === 0 ||
@@ -1973,7 +1314,7 @@
 
             function getPathLanguage() {
                 var path = (window.location.pathname || "").toLowerCase();
-                var keys = ["zh-cn", "zh-tw", "ko", "ja", "et", "en", "de", "fr"];
+                var keys = ["zh-cn", "zh-tw", "ko", "ja", "et", "en", "de", "fr", "es", "pt"];
                 var i;
                 for (i = 0; i < keys.length; i += 1) {
                     var key = keys[i];
@@ -2055,6 +1396,8 @@
                     else if (countryCode === "TW" || countryCode === "HK" || countryCode === "MO") geoLang = "zh-tw";
                     else if (countryCode === "DE" || countryCode === "AT") geoLang = "de";
                     else if (countryCode === "FR" || countryCode === "BE" || countryCode === "LU") geoLang = "fr";
+                    else if (countryCode === "ES" || countryCode === "MX") geoLang = "es";
+                    else if (countryCode === "BR" || countryCode === "PT") geoLang = "pt";
                     if (geoLang && geoLang !== browserLang) {
                         applyLanguage(geoLang);
                     }
