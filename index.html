@@ -318,7 +318,7 @@
             margin-top: 0;
         }
 
-        .hair-detail-layout {
+        .hair-detail-row {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: clamp(24px, 5vw, 58px);
@@ -350,16 +350,10 @@
             line-height: 1.35;
         }
 
-        .hair-detail-steps p {
+        .hair-detail-step-copy p {
             margin: 0;
             color: var(--text-regular);
             font-size: 0.96rem;
-        }
-
-        .hair-detail-visuals {
-            display: grid;
-            gap: 16px;
-            min-width: 0;
         }
 
         .hair-detail-capture {
@@ -376,12 +370,25 @@
             background: #101014;
         }
 
-        .hair-detail-capture img {
+        .hair-detail-capture-frame img {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center 53%;
+        }
+
+        .hair-detail-editor img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border-chrome);
+            border-radius: 20px;
+            box-sizing: border-box;
+        }
+
+        .hair-detail-capture .shot-disclaimer {
+            margin-top: 6px;
         }
 
         .hair-detail-compare {
@@ -435,10 +442,14 @@
         }
 
         @media (max-width: 700px) {
-            .hair-detail-layout {
-                grid-template-columns: minmax(0, 1fr);
+            .hair-detail-steps {
                 max-width: 504px;
                 margin: 0 auto;
+            }
+
+            .hair-detail-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 14px;
             }
         }
 
@@ -1186,43 +1197,60 @@
                     <h2 id="hair-detail-heading" data-i18n-key="hairDetail.heading">Fine-tune your hair on your photo</h2>
                     <p class="section-sub" data-i18n-key="hairDetail.sub">Start from a hair look you’ve tried, change one detail and compare the two versions.</p>
                 </div>
-                <div class="hair-detail-layout">
-                    <ol class="hair-detail-steps">
-                        <li>
-                            <h3 data-i18n-key="hairDetail.step1.title">Open a hair result</h3>
-                            <p data-i18n-key="hairDetail.step1.desc">Choose a look in Hair mode and create a preview. When it’s ready, tap “Edit details” on the comparison screen.</p>
-                        </li>
-                        <li>
-                            <h3 data-i18n-key="hairDetail.step2.title">Choose one change</h3>
-                            <p data-i18n-key="hairDetail.step2.desc">Try a different fringe, part, length, texture, side volume or shade. The editor suggests options based on the hair visible in your photo. Check the token cost before creating one revision.</p>
-                        </li>
-                        <li>
-                            <h3 data-i18n-key="hairDetail.step3.title">Compare and keep a version</h3>
-                            <p data-i18n-key="hairDetail.step3.desc">When your edit is ready, switch between A and B on a phone or see both on a wide screen. Save the version you prefer or keep editing from it.</p>
-                        </li>
-                    </ol>
-                    <div class="hair-detail-visuals">
-                        <figure class="hair-detail-capture">
-                            <div class="hair-detail-capture-frame"><img src="./assets/studio-release/preview/en/02_hair.webp" data-preview-file="02_hair.webp" alt="Hair mode with a selection of haircut and style examples." data-i18n-alt-key="shots.hair.alt" width="720" height="1566" loading="lazy"></div>
-                            <figcaption class="screenshot-caption" data-i18n-key="hairDetail.catalog.caption">Choose the hair look you want to fine-tune</figcaption>
-                        </figure>
-                        <div class="hair-detail-compare">
-                            <h3 data-i18n-key="hairDetail.compare.title">Example · Airy bangs at eyebrow length</h3>
-                            <dl class="hair-detail-pair">
-                                <div>
-                                    <dt>A</dt>
-                                    <dd><img src="./assets/studio-release/hair-detail/round-bob-before.webp" alt="Rounded bob with a center part and no bangs." data-i18n-alt-key="hairDetail.compare.before.alt" width="800" height="800" loading="lazy"><span data-i18n-key="hairDetail.compare.before">Rounded bob before the edit</span></dd>
-                                </div>
-                                <div>
-                                    <dt>B</dt>
-                                    <dd><img src="./assets/studio-release/hair-detail/round-bob-airy-bangs.webp" alt="Rounded bob with wispy bangs falling to the eyebrows." data-i18n-alt-key="hairDetail.compare.after.alt" width="800" height="800" loading="lazy"><span data-i18n-key="hairDetail.compare.after">After choosing airy bangs</span></dd>
-                                </div>
-                            </dl>
-                            <p class="shot-disclaimer" data-i18n-key="hairDetail.compare.note">AI editing example using a fictional model.</p>
+                <ol class="hair-detail-steps">
+                    <li>
+                        <div class="hair-detail-row">
+                            <div class="hair-detail-step-copy">
+                                <h3 data-i18n-key="hairDetail.step1.title">Open a hair result</h3>
+                                <p data-i18n-key="hairDetail.step1.desc">Choose a look in Hair mode and create a preview. When it’s ready, tap “Edit details” on the comparison screen.</p>
+                            </div>
+                            <figure class="hair-detail-capture">
+                                <div class="hair-detail-capture-frame"><img src="./assets/studio-release/preview/en/02_hair.webp" data-preview-file="02_hair.webp" alt="Hair mode with a selection of haircut and style examples." data-i18n-alt-key="shots.hair.alt" width="720" height="1566" loading="lazy"></div>
+                                <figcaption>
+                                    <div class="screenshot-caption" data-i18n-key="hairDetail.catalog.caption">Choose the hair look you want to fine-tune</div>
+                                    <p class="shot-disclaimer" data-i18n-key="shots.languageNote">Screenshots show a demo account. Some catalog text and controls are displayed in Korean.</p>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="shot-disclaimer" data-i18n-key="shots.languageNote">Screenshots show a demo account. Some catalog text and controls are displayed in Korean.</p>
-                    </div>
-                </div>
+                    </li>
+                    <li>
+                        <div class="hair-detail-row">
+                            <div class="hair-detail-step-copy">
+                                <h3 data-i18n-key="hairDetail.step2.title">Choose one change</h3>
+                                <p data-i18n-key="hairDetail.step2.desc">Try a different fringe, part, length, texture, side volume or shade. The editor suggests options based on the hair visible in your photo. Check the token cost before creating one revision.</p>
+                            </div>
+                            <figure class="hair-detail-capture hair-detail-editor">
+                                <img src="./assets/studio-release/hair-detail/airy-bangs-options.webp" alt="Hair recommendations with eyebrow-length airy bangs selected and a sample quote of 40 tokens for one image." data-i18n-alt-key="hairDetail.editor.alt" width="800" height="730" loading="lazy">
+                                <figcaption>
+                                    <div class="screenshot-caption" data-i18n-key="hairDetail.editor.caption">Check the selected option and the token cost</div>
+                                    <p class="shot-disclaimer" data-i18n-key="hairDetail.editor.note">The editor screenshot is in Korean. The 40-token quote shown is an example.</p>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="hair-detail-row">
+                            <div class="hair-detail-step-copy">
+                                <h3 data-i18n-key="hairDetail.step3.title">Compare and keep a version</h3>
+                                <p data-i18n-key="hairDetail.step3.desc">When your edit is ready, switch between A and B on a phone or see both on a wide screen. Save the version you prefer or keep editing from it.</p>
+                            </div>
+                            <div class="hair-detail-compare">
+                                <h3 data-i18n-key="hairDetail.compare.title">Example · Airy bangs at eyebrow length</h3>
+                                <dl class="hair-detail-pair">
+                                    <div>
+                                        <dt>A</dt>
+                                        <dd><img src="./assets/studio-release/hair-detail/round-bob-before.webp" alt="Rounded bob with a center part and no bangs." data-i18n-alt-key="hairDetail.compare.before.alt" width="800" height="800" loading="lazy"><span data-i18n-key="hairDetail.compare.before">Rounded bob before the edit</span></dd>
+                                    </div>
+                                    <div>
+                                        <dt>B</dt>
+                                        <dd><img src="./assets/studio-release/hair-detail/round-bob-airy-bangs.webp" alt="Rounded bob with wispy bangs falling to the eyebrows." data-i18n-alt-key="hairDetail.compare.after.alt" width="800" height="800" loading="lazy"><span data-i18n-key="hairDetail.compare.after">After choosing airy bangs</span></dd>
+                                    </div>
+                                </dl>
+                                <p class="shot-disclaimer" data-i18n-key="hairDetail.compare.note">AI editing example using a fictional model.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -1420,7 +1448,7 @@
         </div>
     </footer>
 
-    <script src="./assets/studio-landing-copy.js?v=3.2.1-hair-detail"></script>
+    <script src="./assets/studio-landing-copy.js?v=3.2.1-hair-detail-editor"></script>
     <script>
         (function () {
             var copy = window.mymeStudioLandingCopy;
