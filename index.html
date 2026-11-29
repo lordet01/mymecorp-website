@@ -294,6 +294,154 @@
             font-size: 0.92rem;
         }
 
+        .mode-card-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--studio-rose-soft);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-underline-offset: 3px;
+        }
+
+        .mode-card-link:focus-visible {
+            outline: 2px solid var(--studio-rose);
+            outline-offset: 4px;
+        }
+
+        .hair-detail-section {
+            scroll-margin-top: 40px;
+            border-top: 1px solid var(--border-chrome);
+            background: radial-gradient(ellipse at 82% 32%, rgba(243, 199, 190, 0.11), transparent 62%), #0A0A0C;
+        }
+
+        .hair-detail-heading h2 {
+            margin-top: 0;
+        }
+
+        .hair-detail-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(24px, 5vw, 58px);
+            align-items: start;
+        }
+
+        .hair-detail-steps {
+            margin: 0;
+            padding-left: 1.8rem;
+        }
+
+        .hair-detail-steps li {
+            padding: 0 0 20px 10px;
+        }
+
+        .hair-detail-steps li + li {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-chrome);
+        }
+
+        .hair-detail-steps li::marker {
+            color: var(--studio-rose);
+            font-weight: 700;
+        }
+
+        .hair-detail-steps h3 {
+            margin: 0 0 6px;
+            font-size: 1.12rem;
+            line-height: 1.35;
+        }
+
+        .hair-detail-steps p {
+            margin: 0;
+            color: var(--text-regular);
+            font-size: 0.96rem;
+        }
+
+        .hair-detail-visuals {
+            display: grid;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .hair-detail-capture {
+            margin: 0;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .hair-detail-capture-frame {
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            border: 1px solid var(--border-chrome);
+            border-radius: 20px;
+            background: #101014;
+        }
+
+        .hair-detail-capture img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 53%;
+        }
+
+        .hair-detail-compare {
+            padding: 16px;
+            border: 1px solid var(--border-chrome);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #252025, #151518);
+        }
+
+        .hair-detail-compare h3 {
+            margin: 0 0 12px;
+            font-size: 1rem;
+        }
+
+        .hair-detail-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 0;
+        }
+
+        .hair-detail-pair div {
+            padding: 10px;
+            border-radius: 12px;
+            background: #101014;
+        }
+
+        .hair-detail-pair dt {
+            color: var(--studio-rose-soft);
+            font-weight: 700;
+        }
+
+        .hair-detail-pair dd {
+            margin: 4px 0 0;
+            color: var(--text-regular);
+            font-size: 0.87rem;
+            line-height: 1.35;
+        }
+
+        .hair-detail-pair img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .hair-detail-compare .shot-disclaimer {
+            margin-top: 12px;
+            text-align: left;
+        }
+
+        @media (max-width: 700px) {
+            .hair-detail-layout {
+                grid-template-columns: minmax(0, 1fr);
+                max-width: 504px;
+                margin: 0 auto;
+            }
+        }
+
         .shot-disclaimer {
             margin: 0;
             color: var(--text-regular);
@@ -1011,6 +1159,7 @@
                         <img src="./assets/studio-release/hair.webp" alt="" width="384" height="384" loading="lazy">
                         <h3 data-i18n-key="modes.hair.title">Hair</h3>
                         <p data-i18n-key="modes.hair.desc">Preview a different cut, fringe or color. Compare it with your original photo.</p>
+                        <a class="mode-card-link" href="#hair-detail" data-i18n-key="hairDetail.link">See how to edit hair details</a>
                     </article>
                     <article class="mode-card">
                         <img src="./assets/studio-release/outfit.webp" alt="" width="384" height="384" loading="lazy">
@@ -1027,6 +1176,52 @@
                         <h3 data-i18n-key="modes.concept.title">Concept</h3>
                         <p data-i18n-key="modes.concept.desc">Choose a whole portrait direction, from a clean profile photo to an editorial look.</p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="hair-detail" class="hair-detail-section" aria-labelledby="hair-detail-heading">
+            <div class="container">
+                <div class="hair-detail-heading">
+                    <h2 id="hair-detail-heading" data-i18n-key="hairDetail.heading">Fine-tune your hair on your photo</h2>
+                    <p class="section-sub" data-i18n-key="hairDetail.sub">Start from a hair look you’ve tried, change one detail and compare the two versions.</p>
+                </div>
+                <div class="hair-detail-layout">
+                    <ol class="hair-detail-steps">
+                        <li>
+                            <h3 data-i18n-key="hairDetail.step1.title">Open a hair result</h3>
+                            <p data-i18n-key="hairDetail.step1.desc">Choose a look in Hair mode and create a preview. When it’s ready, tap “Edit details” on the comparison screen.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n-key="hairDetail.step2.title">Choose one change</h3>
+                            <p data-i18n-key="hairDetail.step2.desc">Try a different fringe, part, length, texture, side volume or shade. The editor suggests options based on the hair visible in your photo. Check the token cost before creating one revision.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n-key="hairDetail.step3.title">Compare and keep a version</h3>
+                            <p data-i18n-key="hairDetail.step3.desc">When your edit is ready, switch between A and B on a phone or see both on a wide screen. Save the version you prefer or keep editing from it.</p>
+                        </li>
+                    </ol>
+                    <div class="hair-detail-visuals">
+                        <figure class="hair-detail-capture">
+                            <div class="hair-detail-capture-frame"><img src="./assets/studio-release/preview/en/02_hair.webp" data-preview-file="02_hair.webp" alt="Hair mode with a selection of haircut and style examples." data-i18n-alt-key="shots.hair.alt" width="720" height="1566" loading="lazy"></div>
+                            <figcaption class="screenshot-caption" data-i18n-key="hairDetail.catalog.caption">Choose the hair look you want to fine-tune</figcaption>
+                        </figure>
+                        <div class="hair-detail-compare">
+                            <h3 data-i18n-key="hairDetail.compare.title">Example · Airy bangs at eyebrow length</h3>
+                            <dl class="hair-detail-pair">
+                                <div>
+                                    <dt>A</dt>
+                                    <dd><img src="./assets/studio-release/hair-detail/round-bob-before.webp" alt="Rounded bob with a center part and no bangs." data-i18n-alt-key="hairDetail.compare.before.alt" width="800" height="800" loading="lazy"><span data-i18n-key="hairDetail.compare.before">Rounded bob before the edit</span></dd>
+                                </div>
+                                <div>
+                                    <dt>B</dt>
+                                    <dd><img src="./assets/studio-release/hair-detail/round-bob-airy-bangs.webp" alt="Rounded bob with wispy bangs falling to the eyebrows." data-i18n-alt-key="hairDetail.compare.after.alt" width="800" height="800" loading="lazy"><span data-i18n-key="hairDetail.compare.after">After choosing airy bangs</span></dd>
+                                </div>
+                            </dl>
+                            <p class="shot-disclaimer" data-i18n-key="hairDetail.compare.note">AI editing example using a fictional model.</p>
+                        </div>
+                        <p class="shot-disclaimer" data-i18n-key="shots.languageNote">Screenshots show a demo account. Some catalog text and controls are displayed in Korean.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1225,7 +1420,7 @@
         </div>
     </footer>
 
-    <script src="./assets/studio-landing-copy.js?v=3.2.1-localized-preview"></script>
+    <script src="./assets/studio-landing-copy.js?v=3.2.1-hair-detail"></script>
     <script>
         (function () {
             var copy = window.mymeStudioLandingCopy;
