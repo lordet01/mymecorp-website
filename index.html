@@ -1129,31 +1129,31 @@
                 <p class="section-sub" data-i18n-key="shots.sub">See all four modes, the looks available in each and the result screen.</p>
                 <div class="screenshots-scroller" role="list" tabindex="0" aria-labelledby="app-preview-heading">
                     <figure class="screenshot-card" role="listitem">
-                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/01_modes.webp" alt="The app’s mode selector with Hair, Outfit, Makeup and Concept." data-i18n-alt-key="shots.modes.alt" width="720" height="1565" loading="lazy"></div>
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/en/01_modes.webp" data-preview-file="01_modes.webp" alt="The app’s mode selector with Hair, Outfit, Makeup and Concept." data-i18n-alt-key="shots.modes.alt" width="720" height="1566" loading="lazy"></div>
                         <figcaption class="screenshot-caption" data-i18n-key="shots.modes.cap">Choose a mode</figcaption>
                     </figure>
                     <figure class="screenshot-card" role="listitem">
-                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/02_hair.webp" alt="Hair mode with a selection of haircut and style examples." data-i18n-alt-key="shots.hair.alt" width="720" height="1565" loading="lazy"></div>
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/en/02_hair.webp" data-preview-file="02_hair.webp" alt="Hair mode with a selection of haircut and style examples." data-i18n-alt-key="shots.hair.alt" width="720" height="1566" loading="lazy"></div>
                         <figcaption class="screenshot-caption" data-i18n-key="shots.hair.cap">Hair looks</figcaption>
                     </figure>
                     <figure class="screenshot-card" role="listitem">
-                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/03_outfit.webp" alt="Outfit mode with category filters and a clothing catalog." data-i18n-alt-key="shots.outfit.alt" width="720" height="1565" loading="lazy"></div>
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/en/03_outfit.webp" data-preview-file="03_outfit.webp" alt="Outfit mode with category filters and a clothing catalog." data-i18n-alt-key="shots.outfit.alt" width="720" height="1566" loading="lazy"></div>
                         <figcaption class="screenshot-caption" data-i18n-key="shots.outfit.cap">Outfit looks</figcaption>
                     </figure>
                     <figure class="screenshot-card" role="listitem">
-                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/04_makeup.webp" alt="Makeup mode with examples for eyes, lips and cheeks." data-i18n-alt-key="shots.makeup.alt" width="720" height="1565" loading="lazy"></div>
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/en/04_makeup.webp" data-preview-file="04_makeup.webp" alt="Makeup mode with examples for eyes, lips and cheeks." data-i18n-alt-key="shots.makeup.alt" width="720" height="1566" loading="lazy"></div>
                         <figcaption class="screenshot-caption" data-i18n-key="shots.makeup.cap">Makeup looks</figcaption>
                     </figure>
                     <figure class="screenshot-card" role="listitem">
-                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/05_concept.webp" alt="The concept selector with several portrait styles." data-i18n-alt-key="shots.concept.alt" width="720" height="1565" loading="lazy"></div>
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/en/05_concept.webp" data-preview-file="05_concept.webp" alt="The concept selector with several portrait styles." data-i18n-alt-key="shots.concept.alt" width="720" height="1566" loading="lazy"></div>
                         <figcaption class="screenshot-caption" data-i18n-key="shots.concept.cap">Portrait concepts</figcaption>
                     </figure>
                     <figure class="screenshot-card" role="listitem">
-                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/06_profile_result.webp" alt="A finished portrait with controls to save or share the photo." data-i18n-alt-key="shots.result.alt" width="720" height="1565" loading="lazy"></div>
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/en/06_profile_result.webp" data-preview-file="06_profile_result.webp" alt="A finished portrait with controls to save or share the photo." data-i18n-alt-key="shots.result.alt" width="720" height="1566" loading="lazy"></div>
                         <figcaption class="screenshot-caption" data-i18n-key="shots.result.cap">Save and share</figcaption>
                     </figure>
                 </div>
-                <p class="shot-disclaimer" data-i18n-key="shots.languageNote">The preview shows a Korean-language demo account.</p>
+                <p class="shot-disclaimer" data-i18n-key="shots.languageNote">Screenshots show a demo account. Some catalog text and controls are displayed in Korean.</p>
             </div>
         </section>
 
@@ -1225,7 +1225,7 @@
         </div>
     </footer>
 
-    <script src="./assets/studio-landing-copy.js"></script>
+    <script src="./assets/studio-landing-copy.js?v=3.2.1-localized-preview"></script>
     <script>
         (function () {
             var copy = window.mymeStudioLandingCopy;
@@ -1239,6 +1239,11 @@
             var HTML_LANG = {
                 en: "en", ko: "ko", ja: "ja", et: "et",
                 "zh-cn": "zh-CN", "zh-tw": "zh-TW", de: "de", fr: "fr", es: "es", pt: "pt-BR"
+            };
+
+            var PREVIEW_FOLDERS = {
+                en: "en/", ko: "", ja: "ja/", et: "et/", de: "de/", es: "es/", pt: "pt/",
+                fr: "en/", "zh-cn": "zh-hans/", "zh-tw": "zh-hans/"
             };
 
             function normalize(lang) {
@@ -1305,6 +1310,12 @@
                         contentNodes[i].setAttribute("content", dict[contentKey]);
                     }
                 }
+
+                var previewFolder = "./assets/studio-release/preview/" + (PREVIEW_FOLDERS[normalized] ?? PREVIEW_FOLDERS.en);
+                document.querySelectorAll("[data-preview-file]").forEach(function (image) {
+                    var source = previewFolder + image.getAttribute("data-preview-file");
+                    if (image.getAttribute("src") !== source) image.setAttribute("src", source);
+                });
 
                 document.title = dict["meta.title"] || document.title;
             }
