@@ -421,9 +421,15 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        .screenshots-scroller:focus-visible {
+            outline: 2px solid var(--studio-rose);
+            outline-offset: 4px;
+        }
+
         .screenshot-card {
             flex: 0 0 auto;
             width: min(220px, 42vw);
+            margin: 0;
             scroll-snap-align: start;
             text-align: center;
         }
@@ -440,8 +446,8 @@
             display: block;
             width: 100%;
             height: auto;
-            aspect-ratio: 9 / 19.5;
-            object-fit: cover;
+            aspect-ratio: 1206 / 2622;
+            object-fit: contain;
         }
 
         .screenshot-caption {
@@ -1117,16 +1123,37 @@
         </section>
 
         <!-- 5. App screenshots -->
-        <section class="screenshots-section">
+        <section class="screenshots-section" aria-labelledby="app-preview-heading">
             <div class="container">
-                <h2 data-i18n-key="shots.heading">A look inside the app</h2>
-                <p class="section-sub" data-i18n-key="shots.sub">See how to add a photo, select a style and return to saved versions.</p>
-                <div class="screenshots-scroller" role="list">
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="01_home" src="./assets/app-20261028/en/01_home.webp" alt="App screen for taking or choosing a photo" data-i18n-alt-key="shots.home.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.home.cap">Add a photo</figcaption></figure>
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="02_purpose" src="./assets/app-20261028/en/02_purpose.webp" alt="App screen for selecting a style" data-i18n-alt-key="shots.purpose.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.purpose.cap">Choose a style</figcaption></figure>
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img data-app-shot="05_beauty" src="./assets/app-20261028/en/05_beauty.webp" alt="App screen for viewing your photo collection" data-i18n-alt-key="shots.finish.alt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="shots.finish.cap">See saved photos</figcaption></figure>
+                <h2 id="app-preview-heading" data-i18n-key="shots.heading">A look inside the app</h2>
+                <p class="section-sub" data-i18n-key="shots.sub">See all four modes, the looks available in each and the result screen.</p>
+                <div class="screenshots-scroller" role="list" tabindex="0" aria-labelledby="app-preview-heading">
+                    <figure class="screenshot-card" role="listitem">
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/01_modes.webp" alt="The app’s mode selector with Hair, Outfit, Makeup and Concept." data-i18n-alt-key="shots.modes.alt" width="720" height="1565" loading="lazy"></div>
+                        <figcaption class="screenshot-caption" data-i18n-key="shots.modes.cap">Choose a mode</figcaption>
+                    </figure>
+                    <figure class="screenshot-card" role="listitem">
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/02_hair.webp" alt="Hair mode with a selection of haircut and style examples." data-i18n-alt-key="shots.hair.alt" width="720" height="1565" loading="lazy"></div>
+                        <figcaption class="screenshot-caption" data-i18n-key="shots.hair.cap">Hair looks</figcaption>
+                    </figure>
+                    <figure class="screenshot-card" role="listitem">
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/03_outfit.webp" alt="Outfit mode with category filters and a clothing catalog." data-i18n-alt-key="shots.outfit.alt" width="720" height="1565" loading="lazy"></div>
+                        <figcaption class="screenshot-caption" data-i18n-key="shots.outfit.cap">Outfit looks</figcaption>
+                    </figure>
+                    <figure class="screenshot-card" role="listitem">
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/04_makeup.webp" alt="Makeup mode with examples for eyes, lips and cheeks." data-i18n-alt-key="shots.makeup.alt" width="720" height="1565" loading="lazy"></div>
+                        <figcaption class="screenshot-caption" data-i18n-key="shots.makeup.cap">Makeup looks</figcaption>
+                    </figure>
+                    <figure class="screenshot-card" role="listitem">
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/05_concept.webp" alt="The concept selector with several portrait styles." data-i18n-alt-key="shots.concept.alt" width="720" height="1565" loading="lazy"></div>
+                        <figcaption class="screenshot-caption" data-i18n-key="shots.concept.cap">Portrait concepts</figcaption>
+                    </figure>
+                    <figure class="screenshot-card" role="listitem">
+                        <div class="screenshot-frame"><img src="./assets/studio-release/preview/06_profile_result.webp" alt="A finished portrait with controls to save or share the photo." data-i18n-alt-key="shots.result.alt" width="720" height="1565" loading="lazy"></div>
+                        <figcaption class="screenshot-caption" data-i18n-key="shots.result.cap">Save and share</figcaption>
+                    </figure>
                 </div>
-                <p class="shot-disclaimer" data-i18n-key="shots.languageNote">Screenshots show an earlier version of the app.</p>
+                <p class="shot-disclaimer" data-i18n-key="shots.languageNote">The preview shows a Korean-language demo account.</p>
             </div>
         </section>
 
@@ -1243,8 +1270,6 @@
 
                 document.documentElement.setAttribute("lang", HTML_LANG[normalized] || normalized);
                 if (selector) selector.value = normalized;
-                var shotLocale = {en:'en', ko:'ko', ja:'ja', de:'de', et:'et', 'zh-cn':'zh_Hans'}[normalized] || 'en';
-                document.querySelectorAll('[data-app-shot]').forEach(function (img) { img.src = './assets/app-20261028/' + shotLocale + '/' + img.getAttribute('data-app-shot') + '.webp'; });
 
                 for (i = 0; i < nodes.length; i += 1) {
                     var key = nodes[i].getAttribute("data-i18n-key");
