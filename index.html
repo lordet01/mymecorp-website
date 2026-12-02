@@ -276,11 +276,16 @@
             background: linear-gradient(150deg, #252025, #151518);
         }
 
-        .mode-card img {
+        .mode-card .mode-icon {
             display: block;
-            width: min(100%, 150px);
-            height: auto;
-            margin: 0 auto 8px;
+            width: 64px;
+            height: 64px;
+            margin: 16px auto 28px;
+            fill: none;
+            stroke: url(#mode-metal);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .mode-card h3 {
@@ -1186,8 +1191,8 @@
             </div>
             <div class="container">
                 <div class="screenshots-scroller" role="list" aria-label="AI enhancement preview screens" data-i18n-aria-key="enhance.screens">
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img src="./assets/auto-acut-322/entry.webp" width="390" height="844" alt="AI enhancement on the photo editing screen" data-i18n-alt-key="enhance.entryAlt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="enhance.entry">Select AI enhancement</figcaption></figure>
-                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img src="./assets/auto-acut-322/result.webp" width="390" height="844" alt="Enhanced photo with comparison and continue editing options" data-i18n-alt-key="enhance.resultAlt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="enhance.result">Compare, save or keep editing</figcaption></figure>
+                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img src="./assets/auto-acut-322/entry.webp?v=rose-323" width="390" height="844" alt="AI enhancement on the photo editing screen" data-i18n-alt-key="enhance.entryAlt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="enhance.entry">Select AI enhancement</figcaption></figure>
+                    <figure class="screenshot-card" role="listitem"><div class="screenshot-frame"><img src="./assets/auto-acut-322/result.webp?v=rose-323" width="390" height="844" alt="Enhanced photo with comparison and continue editing options" data-i18n-alt-key="enhance.resultAlt" loading="lazy"></div><figcaption class="screenshot-caption" data-i18n-key="enhance.result">Compare, save or keep editing</figcaption></figure>
                 </div>
                 <p class="enhance-note" data-i18n-key="enhance.screenNote">Preview screens rendered from the app with a fictional photo and simulated test data. Shown in Korean.</p>
             </div>
@@ -1198,25 +1203,26 @@
             <div class="container">
                 <h2 id="mode-heading" data-i18n-key="modes.heading">Four ways to change your look</h2>
                 <p class="section-sub" data-i18n-key="modes.sub">Choose what to edit, then try a ready-made look on your photo.</p>
+                <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="mode-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9dcd8"/><stop offset=".42" stop-color="#c98996"/><stop offset=".64" stop-color="#f5c6ca"/><stop offset="1" stop-color="#a86073"/></linearGradient></defs></svg>
                 <div class="modes-grid">
                     <article class="mode-card">
-                        <img src="./assets/studio-release/hair.webp" alt="" width="384" height="384" loading="lazy">
+                        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="36" r="4"/><path d="M15 15l21 21M15 33L36 12M25 24l-2 2"/></svg>
                         <h3 data-i18n-key="modes.hair.title">Hair</h3>
                         <p data-i18n-key="modes.hair.desc">Preview a different cut, fringe or color. Compare it with your original photo.</p>
                         <a class="mode-card-link" href="#hair-detail" data-i18n-key="hairDetail.link">See how to edit hair details</a>
                     </article>
                     <article class="mode-card">
-                        <img src="./assets/studio-release/outfit.webp" alt="" width="384" height="384" loading="lazy">
+                        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 13a4 4 0 1 1 6 3.5c-1.2.7-2 1.5-2 3.5v2M24 22 7 34c-2 1.5-1 4 1 4h32c2 0 3-2.5 1-4L24 22Z"/></svg>
                         <h3 data-i18n-key="modes.outfit.title">Outfit</h3>
                         <p data-i18n-key="modes.outfit.desc">Try everyday layers and formal looks for work, interviews or weddings.</p>
                     </article>
                     <article class="mode-card">
-                        <img src="./assets/studio-release/makeup.webp" alt="" width="384" height="384" loading="lazy">
+                        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="m13 35 5-1 18-18-4-4-18 18-1 5ZM29 15l4 4M12 36l-3 3M31 12l3-3 5 5-3 3"/></svg>
                         <h3 data-i18n-key="modes.makeup.title">Makeup</h3>
                         <p data-i18n-key="modes.makeup.desc">Explore lip, cheek and eye looks. Adjust the color or intensity of selected details.</p>
                     </article>
                     <article class="mode-card">
-                        <img src="./assets/studio-release/concept.webp" alt="" width="384" height="384" loading="lazy">
+                        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="14" width="25" height="23" rx="2" transform="rotate(-10 21.5 25.5)"/><path d="m25 11 8-3 8 25-7 2M16 27l4-6 5 7 3-3 5 5"/></svg>
                         <h3 data-i18n-key="modes.concept.title">Concept</h3>
                         <p data-i18n-key="modes.concept.desc">Choose a whole portrait direction, from a clean profile photo to an editorial look.</p>
                     </article>
