@@ -14,7 +14,7 @@ const gallery = [
   ['toy','rabbit','cat','figure'],
   ['gallery','garden','classic','moody']
 ];
-const brand = `<a class="brand" href="#top"><img src="${svg}myme_symbol(primary).svg" alt="">myme studio</a>`;
+const brand = `<a class="brand" href="#top"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></a>`;
 const stores = `<div class="stores">
   <a href="https://apps.apple.com/app/id6759363960"><img src="${svg}apple-store.svg" alt="">App Store</a>
   <a href="https://play.google.com/store/apps/details?id=com.mymecorp.myme"><img src="${svg}google-play.svg" alt="">Google Play</a>
@@ -26,7 +26,7 @@ const star = `<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-
 for(const [lang,label] of Object.entries(names)){
  const {nav,hero,looks,tour,faq,cta,common:c} = copy[lang];
  const shots = locales[lang] || 'en-US';
- const title = `myme studio 3.4.0 — ${hero[0]} ${hero[1]}`;
+ const title = `myme studio — ${hero[0]} ${hero[1]}`;
  const page = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -34,7 +34,7 @@ for(const [lang,label] of Object.entries(names)){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${hero[2]}">
-<meta name="theme-color" content="#fbf8f3">
+<meta name="theme-color" content="#0e0e10">
 <link rel="canonical" href="${domain}/${lang}/">
 <link rel="alternate" hreflang="x-default" href="${domain}/">
 ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domain}/${k}/">`).join('\n')}
@@ -42,14 +42,14 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 <meta property="og:url" content="${domain}/${lang}/">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${hero[2]}">
-<meta property="og:image" content="${domain}${path}share.jpg">
+<meta property="og:image" content="${domain}${path}share.jpg?studio-dark">
 <meta property="og:image:alt" content="${hero[4]} · ${looks.slice(0,3).join(' · ')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${domain}${path}share.jpg">
+<meta name="twitter:image" content="${domain}${path}share.jpg?studio-dark">
 <link rel="icon" href="/myme_Design%20Asset/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="/myme_Design%20Asset/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="${path}site.css">
+<link rel="stylesheet" href="${path}site.css?studio-dark">
 <script src="${path}site.js" defer></script>
 </head>
 <body id="top">
@@ -66,7 +66,6 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 <main>
 <section class="hero wrap">
   <div class="intro">
-    <div class="edition">MYME STUDIO　/　3.4.0</div>
     <h1>${hero[0]}<br><em>${hero[1]}</em></h1>
     <p>${hero[2]}</p>
   </div>
@@ -95,7 +94,7 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 <section id="studio">
   <div class="wrap walkthrough">
     <div class="steps">
-      <div class="edition" id="app-preview-heading">${nav[1]}　/　3.4.0</div>
+      <div class="edition" id="app-preview-heading">${nav[1]}</div>
       <h2>${tour[0]}</h2>
       <div class="step-list">${[1,2,3,5,7,4,6].map((n,i)=>`<button data-image="${path}shots/${shots}-0${n}.webp" aria-pressed="${i===0}"${n===3?' id="hair-detail"':''}><span>0${i+1}</span>${tour[i+1]}</button>`).join('\n')}</div>
     </div>
@@ -109,7 +108,7 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
   <div>${[0,2,4].map(i=>`<details><summary>${faq[i]}</summary><p>${faq[i+1]}</p></details>`).join('\n')}</div>
 </section>
 <section id="download" aria-label="${cta[7]}">
-  <div class="wrap"><div class="edition">MYME STUDIO　/　3.4.0</div>
+  <div class="wrap"><div class="brand"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></div>
   <h2>${cta[0]}</h2>${stores}<small>${cta[1]}</small></div>
 </section>
 </main>
@@ -124,7 +123,7 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 </dialog>
 <dialog id="film" aria-label="${hero[3]}">
   <button class="close round" aria-label="${cta[4]}">×</button>
-  <video playsinline controls preload="none" src="/social/20261221_myme340_en/MYME-3.4.0-Pick-Your-Look.mp4"></video>
+  <video playsinline controls preload="none" src="${path}pick-your-look.mp4"></video>
 </dialog>
 </body>
 </html>
