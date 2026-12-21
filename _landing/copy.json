@@ -1,0 +1,622 @@
+{
+  "en": {
+    "nav": [
+      "Lookbook",
+      "How it works",
+      "FAQ",
+      "Get the app"
+    ],
+    "hero": [
+      "One selfie.",
+      "Three looks.",
+      "Choose a concept and see hair, outfit, background and makeup come together in one AI portrait.",
+      "Watch the film",
+      "Original selfie",
+      "AI examples with a fictional model"
+    ],
+    "looks": [
+      "Editorial",
+      "Travel",
+      "Character",
+      "Portrait",
+      "All looks",
+      "Find your look"
+    ],
+    "tour": [
+      "Inside the studio",
+      "Choose one of three concepts or shuffle for a fresh set.",
+      "Keep the whole look or change individual details.",
+      "Try a new cut or hair color.",
+      "Pick a background and adjust its color.",
+      "Turn your photo into a character or a collectible figure.",
+      "Refine your portrait, save it or share it.",
+      "Revisit your original, result and style choices in My photos."
+    ],
+    "faq": [
+      "Can I describe what I want?",
+      "Yes. Type a short request or dictate it, then edit it before creating your portrait.",
+      "How much does a portrait cost?",
+      "Check the token cost and any available ad options in the app before you create.",
+      "Can I use an AI portrait for an ID?",
+      "AI portraits can differ from real life. Check official photo requirements before using one for an application."
+    ],
+    "cta": [
+      "Try it with your selfie.",
+      "Availability varies by platform and region.",
+      "Previous",
+      "Next",
+      "Close",
+      "More looks",
+      "AI examples",
+      "Download myme studio"
+    ],
+    "common": {
+      "lang.select.label": "Language",
+      "footer.privacy": "Privacy Policy",
+      "footer.terms": "Terms of Service",
+      "footer.deletion": "Account Deletion",
+      "footer.business": "Business name: myme Corp. OÜ | Country of registration: Estonia | Legal structure: Limited company | Registry code: 17506092<br>Address: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "Get the app",
+      "footer.contact": "Need help or have a suggestion?<br>Email: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. All rights reserved."
+    }
+  },
+  "ko": {
+    "nav": [
+      "룩북",
+      "사용 방법",
+      "자주 묻는 질문",
+      "앱 다운로드"
+    ],
+    "hero": [
+      "셀카 한 장,",
+      "세 가지 룩.",
+      "콘셉트를 고르면 헤어, 의상, 배경, 메이크업이 어우러진 AI 인물 사진이 완성돼요.",
+      "소개 영상 보기",
+      "원본 셀카",
+      "가상 모델로 만든 AI 예시입니다"
+    ],
+    "looks": [
+      "화보",
+      "여행",
+      "캐릭터",
+      "프로필",
+      "전체",
+      "내게 어울리는 룩 찾기"
+    ],
+    "tour": [
+      "스튜디오 둘러보기",
+      "세 가지 콘셉트 중 하나를 고르거나 섞어서 새 추천을 받아 보세요.",
+      "룩을 그대로 쓰거나 원하는 부분만 바꿔 보세요.",
+      "새로운 헤어스타일과 색상을 입혀 보세요.",
+      "배경을 고르고 색상도 조절해 보세요.",
+      "내 사진을 캐릭터나 피규어로 만들어 보세요.",
+      "사진을 다듬고 저장하거나 공유하세요.",
+      "내 사진에서 원본과 결과물, 선택한 스타일을 다시 확인하세요."
+    ],
+    "faq": [
+      "원하는 느낌을 말로 설명해도 되나요?",
+      "네. 짧은 요청을 직접 쓰거나 말로 입력하고, 사진을 만들기 전에 수정할 수 있어요.",
+      "사진을 만들려면 얼마나 드나요?",
+      "사진을 만들기 전에 앱에서 필요한 토큰 수와 광고 시청 옵션을 확인할 수 있어요.",
+      "증명사진으로 쓸 수 있나요?",
+      "AI 결과는 실제 모습과 다를 수 있어요. 제출 전 해당 기관의 사진 규정을 확인하세요."
+    ],
+    "cta": [
+      "내 셀카로 시작해 보세요.",
+      "기능과 출시 시점은 플랫폼과 지역에 따라 달라요.",
+      "이전",
+      "다음",
+      "닫기",
+      "더 많은 룩",
+      "AI 예시",
+      "myme studio 다운로드"
+    ],
+    "common": {
+      "lang.select.label": "언어",
+      "footer.privacy": "개인정보 처리방침",
+      "footer.terms": "이용약관",
+      "footer.deletion": "계정 삭제",
+      "footer.business": "상호: myme Corp. OÜ | 등록 국가: 에스토니아 | 법인 형태: 유한회사 | 레지스트리 코드: 17506092<br>주소: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "앱 받기",
+      "footer.contact": "도움이 필요하신가요?<br>문의: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. All rights reserved."
+    }
+  },
+  "ja": {
+    "nav": [
+      "ルックブック",
+      "使い方",
+      "よくある質問",
+      "アプリを入手"
+    ],
+    "hero": [
+      "自撮り1枚で、",
+      "3つのルック。",
+      "コンセプトを選ぶと、髪型、服、背景、メイクを組み合わせたAIポートレートが完成します。",
+      "動画を見る",
+      "元の自撮り",
+      "架空のモデルを使ったAIの作例です"
+    ],
+    "looks": [
+      "雑誌風",
+      "旅行",
+      "キャラクター",
+      "ポートレート",
+      "すべて",
+      "お気に入りのルックを探す"
+    ],
+    "tour": [
+      "スタジオの使い方",
+      "3つの候補から選ぶか、シャッフルして新しい候補を表示します。",
+      "そのまま使うことも、一部だけ変えることもできます。",
+      "髪型や髪色を試してみましょう。",
+      "背景を選び、色を調整します。",
+      "写真をキャラクターやフィギュアに変えてみましょう。",
+      "仕上がりを調整し、保存またはシェアします。",
+      "マイフォトで元の写真、完成した写真、選んだスタイルを確認できます。"
+    ],
+    "faq": [
+      "希望を言葉で伝えられますか？",
+      "はい。短いリクエストを文字や音声で入力し、作成前に編集できます。",
+      "作成にはいくらかかりますか？",
+      "作成前に必要なトークン数や利用できる広告視聴のオプションをアプリで確認できます。",
+      "証明写真として使えますか？",
+      "AIによる仕上がりは実際と異なる場合があります。提出先の規定をご確認ください。"
+    ],
+    "cta": [
+      "あなたの写真で試そう。",
+      "提供状況は端末や地域によって異なります。",
+      "前へ",
+      "次へ",
+      "閉じる",
+      "もっと見る",
+      "AIの作例",
+      "myme studioをダウンロード"
+    ],
+    "common": {
+      "lang.select.label": "言語",
+      "footer.privacy": "プライバシーポリシー",
+      "footer.terms": "利用規約",
+      "footer.deletion": "アカウント削除",
+      "footer.business": "事業者名: myme Corp. OÜ | 登録国: エストニア | 法人形態: 有限会社 | レジストリコード: 17506092<br>住所: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "アプリを入手",
+      "footer.contact": "お困りですか？<br>お問い合わせ: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. All rights reserved."
+    }
+  },
+  "zh-cn": {
+    "nav": [
+      "灵感图库",
+      "使用方法",
+      "常见问题",
+      "下载应用"
+    ],
+    "hero": [
+      "一张自拍，",
+      "三种造型。",
+      "选择一个主题，让发型、服装、背景和妆容在一张 AI 写真里自然融合。",
+      "观看短片",
+      "原始自拍",
+      "使用虚拟模特生成的 AI 示例"
+    ],
+    "looks": [
+      "时尚大片",
+      "旅行",
+      "角色",
+      "肖像",
+      "全部",
+      "找到适合你的风格"
+    ],
+    "tour": [
+      "走进工作室",
+      "从三个主题中选一个，或换一组看看。",
+      "保留整套造型，或只改你想改的细节。",
+      "试试新的发型或发色。",
+      "选择背景并调整颜色。",
+      "将照片变成卡通角色或收藏手办。",
+      "微调照片，然后保存或分享。",
+      "在“我的照片”中查看原图、成片和选择的风格。"
+    ],
+    "faq": [
+      "可以说出我想要的效果吗？",
+      "可以。用文字或语音输入简短要求，生成前还可以修改。",
+      "制作照片要花多少钱？",
+      "生成前可在应用内查看所需代币和可用的观看广告选项。",
+      "可以用作证件照吗？",
+      "AI 生成的照片可能与本人有差异。提交前请查看有关机构的照片要求。"
+    ],
+    "cta": [
+      "用你的自拍试试吧。",
+      "功能上线时间因平台和地区而异。",
+      "上一张",
+      "下一张",
+      "关闭",
+      "更多造型",
+      "AI 示例",
+      "下载 myme studio"
+    ],
+    "common": {
+      "lang.select.label": "语言",
+      "footer.privacy": "隐私政策",
+      "footer.terms": "服务条款",
+      "footer.deletion": "删除账户",
+      "footer.business": "商号：myme Corp. OÜ | 注册国家：爱沙尼亚 | 法律形式：有限公司 | 注册号：17506092<br>地址：Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "下载应用",
+      "footer.contact": "需要帮助或有建议？<br>邮箱：<a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. 保留所有权利。"
+    }
+  },
+  "zh-tw": {
+    "nav": [
+      "靈感圖庫",
+      "使用方式",
+      "常見問題",
+      "下載 App"
+    ],
+    "hero": [
+      "一張自拍，",
+      "三種造型。",
+      "選個主題，讓髮型、服裝、背景與妝容自然融合成一張 AI 人像照。",
+      "觀看短片",
+      "原始自拍",
+      "以虛擬模特兒製作的 AI 範例"
+    ],
+    "looks": [
+      "時尚大片",
+      "旅行",
+      "角色",
+      "人像",
+      "全部",
+      "找到適合你的風格"
+    ],
+    "tour": [
+      "探索工作室",
+      "從三個主題中選一個，或換一組看看。",
+      "保留整體造型，或只更改喜歡的細節。",
+      "試試新髮型或髮色。",
+      "選擇背景並調整顏色。",
+      "將照片變成卡通角色或收藏公仔。",
+      "微調照片後儲存或分享。",
+      "在「我的照片」中查看原圖、成品和已選風格。"
+    ],
+    "faq": [
+      "可以說出想要的效果嗎？",
+      "可以。透過文字或語音輸入簡短需求，製作前還能修改。",
+      "製作一張照片要多少錢？",
+      "製作前可在 App 中查看所需代幣及可用的觀看廣告選項。",
+      "可以當作證件照嗎？",
+      "AI 生成的照片可能與本人有差異。提交前請確認相關機構的照片規定。"
+    ],
+    "cta": [
+      "用你的自拍試試吧。",
+      "功能與推出時間因平台和地區而異。",
+      "上一張",
+      "下一張",
+      "關閉",
+      "更多造型",
+      "AI 範例",
+      "下載 myme studio"
+    ],
+    "common": {
+      "lang.select.label": "語言",
+      "footer.privacy": "隱私權政策",
+      "footer.terms": "服務條款",
+      "footer.deletion": "刪除帳號",
+      "footer.business": "商號：myme Corp. OÜ | 註冊國家：愛沙尼亞 | 法律形式：有限公司 | 註冊號：17506092<br>地址：Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "下載應用程式",
+      "footer.contact": "需要幫助或有建議？<br>信箱：<a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. 保留所有權利。"
+    }
+  },
+  "de": {
+    "nav": [
+      "Lookbook",
+      "So geht’s",
+      "FAQ",
+      "App laden"
+    ],
+    "hero": [
+      "Ein Selfie.",
+      "Drei Looks.",
+      "Wähle ein Konzept. Frisur, Outfit, Hintergrund und Make-up ergeben zusammen dein KI-Porträt.",
+      "Film ansehen",
+      "Originalfoto",
+      "KI-Beispiele mit einem fiktiven Model"
+    ],
+    "looks": [
+      "Editorial",
+      "Reise",
+      "Figur",
+      "Porträt",
+      "Alle Looks",
+      "Finde deinen Look"
+    ],
+    "tour": [
+      "So geht’s im Studio",
+      "Wähle eines von drei Konzepten oder mische die Vorschläge neu.",
+      "Übernimm den ganzen Look oder ändere einzelne Details.",
+      "Probiere einen neuen Haarschnitt oder eine andere Farbe.",
+      "Wähle einen Hintergrund und passe die Farbe an.",
+      "Verwandle dein Foto in eine Comic- oder Sammelfigur.",
+      "Verfeinere dein Porträt, speichere oder teile es.",
+      "Unter „Meine Fotos“ findest du das Original, das Ergebnis und deine Auswahl."
+    ],
+    "faq": [
+      "Kann ich meinen Wunsch beschreiben?",
+      "Ja. Tippe oder diktiere einen kurzen Wunsch und bearbeite ihn vor der Erstellung.",
+      "Was kostet ein Porträt?",
+      "Die App zeigt vorab den Preis in Tokens und verfügbare Optionen zum Ansehen von Werbung.",
+      "Eignet sich ein KI-Porträt für einen Ausweis?",
+      "KI-Bilder können vom tatsächlichen Aussehen abweichen. Prüfe vorher die amtlichen Fotovorgaben."
+    ],
+    "cta": [
+      "Probier es mit deinem Selfie.",
+      "Die Verfügbarkeit hängt von Plattform und Region ab.",
+      "Zurück",
+      "Weiter",
+      "Schließen",
+      "Weitere Looks",
+      "KI-Beispiele",
+      "myme studio laden"
+    ],
+    "common": {
+      "lang.select.label": "Sprache",
+      "footer.privacy": "Datenschutzrichtlinie",
+      "footer.terms": "Nutzungsbedingungen",
+      "footer.deletion": "Konto löschen",
+      "footer.business": "Firmenname: myme Corp. OÜ | Registrierungsland: Estland | Rechtsform: Limited company | Registercode: 17506092<br>Adresse: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "App herunterladen",
+      "footer.contact": "Brauchst du Hilfe oder hast einen Vorschlag?<br>E-Mail: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. Alle Rechte vorbehalten."
+    }
+  },
+  "fr": {
+    "nav": [
+      "Lookbook",
+      "Mode d’emploi",
+      "FAQ",
+      "Télécharger"
+    ],
+    "hero": [
+      "Un selfie.",
+      "Trois styles.",
+      "Choisissez un concept et associez coiffure, tenue, décor et maquillage dans un même portrait IA.",
+      "Voir le film",
+      "Selfie original",
+      "Exemples créés par IA avec un modèle fictif"
+    ],
+    "looks": [
+      "Mode",
+      "Voyage",
+      "Personnage",
+      "Portrait",
+      "Tous",
+      "Trouvez votre style"
+    ],
+    "tour": [
+      "Dans le studio",
+      "Choisissez parmi trois concepts ou demandez trois nouvelles suggestions.",
+      "Gardez le style proposé ou modifiez quelques détails.",
+      "Essayez une coupe ou une couleur de cheveux.",
+      "Choisissez un décor et ajustez sa couleur.",
+      "Transformez votre photo en personnage ou en figurine.",
+      "Retouchez votre portrait, enregistrez-le ou partagez-le.",
+      "Retrouvez l’original, le résultat et vos choix dans Mes photos."
+    ],
+    "faq": [
+      "Puis-je décrire mes envies ?",
+      "Oui. Écrivez ou dictez une courte demande et modifiez-la avant de créer le portrait.",
+      "Combien coûte un portrait ?",
+      "L’application indique le coût en jetons et les éventuelles options de visionnage publicitaire avant la création.",
+      "Puis-je utiliser le portrait pour une pièce d’identité ?",
+      "Un portrait IA peut différer de votre apparence. Vérifiez les exigences officielles avant toute démarche."
+    ],
+    "cta": [
+      "Essayez avec votre selfie.",
+      "La disponibilité varie selon la plateforme et le pays.",
+      "Précédent",
+      "Suivant",
+      "Fermer",
+      "Autres styles",
+      "Exemples IA",
+      "Télécharger myme studio"
+    ],
+    "common": {
+      "lang.select.label": "Langue",
+      "footer.privacy": "Politique de confidentialité",
+      "footer.terms": "Conditions d’utilisation",
+      "footer.deletion": "Suppression du compte",
+      "footer.business": "Raison sociale : myme Corp. OÜ | Pays d’enregistrement : Estonie | Forme juridique : Limited company | Code registre : 17506092<br>Adresse : Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "Télécharger l’application",
+      "footer.contact": "Besoin d’aide ou une suggestion ?<br>E-mail : <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. Tous droits réservés."
+    }
+  },
+  "es": {
+    "nav": [
+      "Galería",
+      "Cómo funciona",
+      "Preguntas",
+      "Descargar"
+    ],
+    "hero": [
+      "Un selfie.",
+      "Tres estilos.",
+      "Elige un concepto y combina peinado, ropa, fondo y maquillaje en un retrato con IA.",
+      "Ver el vídeo",
+      "Selfie original",
+      "Ejemplos de IA con una modelo ficticia"
+    ],
+    "looks": [
+      "Editorial",
+      "Viajes",
+      "Personajes",
+      "Retratos",
+      "Todos",
+      "Encuentra tu estilo"
+    ],
+    "tour": [
+      "Dentro del estudio",
+      "Elige uno de tres conceptos o pide otras tres propuestas.",
+      "Conserva todo el estilo o cambia detalles concretos.",
+      "Prueba otro corte o color de pelo.",
+      "Elige un fondo y ajusta su color.",
+      "Convierte tu foto en un personaje o una figura de colección.",
+      "Retoca tu retrato, guárdalo o compártelo.",
+      "En Mis fotos encontrarás el original, el resultado y tus elecciones."
+    ],
+    "faq": [
+      "¿Puedo describir lo que quiero?",
+      "Sí. Escribe o dicta una petición breve y edítala antes de crear tu retrato.",
+      "¿Cuánto cuesta un retrato?",
+      "Antes de crear la imagen, la app muestra el coste en tokens y las opciones disponibles para ver anuncios.",
+      "¿Puedo usar un retrato de IA como foto de identificación?",
+      "Las imágenes de IA pueden diferir de tu aspecto real. Consulta los requisitos oficiales antes de usarlas."
+    ],
+    "cta": [
+      "Pruébalo con tu selfie.",
+      "La disponibilidad depende de la plataforma y la región.",
+      "Anterior",
+      "Siguiente",
+      "Cerrar",
+      "Más estilos",
+      "Ejemplos de IA",
+      "Descargar myme studio"
+    ],
+    "common": {
+      "lang.select.label": "Idioma",
+      "footer.privacy": "Política de privacidad",
+      "footer.terms": "Términos de servicio",
+      "footer.deletion": "Eliminar cuenta",
+      "footer.business": "<strong>myme Corp. OÜ</strong><br>Razón social: myme Corp. OÜ · País de registro: Estonia · Sociedad de responsabilidad limitada · Código de registro: 17506092<br>Dirección: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "Descargar la app",
+      "footer.contact": "¿Necesitas ayuda o tienes una sugerencia?<br>Correo: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. Todos los derechos reservados."
+    }
+  },
+  "pt": {
+    "nav": [
+      "Galeria",
+      "Como funciona",
+      "Dúvidas",
+      "Baixar o app"
+    ],
+    "hero": [
+      "Uma selfie.",
+      "Três estilos.",
+      "Escolha um conceito e combine cabelo, roupa, fundo e maquiagem em um retrato com IA.",
+      "Ver o vídeo",
+      "Selfie original",
+      "Exemplos de IA com modelo fictícia"
+    ],
+    "looks": [
+      "Editorial",
+      "Viagem",
+      "Personagem",
+      "Retrato",
+      "Todos",
+      "Encontre seu estilo"
+    ],
+    "tour": [
+      "Explore o estúdio",
+      "Escolha uma das três sugestões ou embaralhe para ver outras.",
+      "Use o visual completo ou ajuste só os detalhes que quiser.",
+      "Experimente outro corte ou outra cor de cabelo.",
+      "Escolha um fundo e ajuste a cor.",
+      "Transforme sua foto em um personagem ou boneco colecionável.",
+      "Retoque o retrato, salve ou compartilhe.",
+      "Em Minhas fotos, veja o original, o resultado e suas escolhas."
+    ],
+    "faq": [
+      "Posso descrever o que quero?",
+      "Sim. Digite ou dite um pedido curto e edite o texto antes de criar o retrato.",
+      "Quanto custa um retrato?",
+      "O app mostra o custo em tokens e as opções disponíveis para assistir a anúncios antes de criar a foto.",
+      "Posso usar o retrato em documentos?",
+      "O resultado da IA pode ser diferente da sua aparência. Confira os requisitos oficiais antes de usar a foto."
+    ],
+    "cta": [
+      "Experimente com sua selfie.",
+      "A disponibilidade varia conforme a plataforma e a região.",
+      "Anterior",
+      "Próximo",
+      "Fechar",
+      "Mais estilos",
+      "Exemplos de IA",
+      "Baixar myme studio"
+    ],
+    "common": {
+      "lang.select.label": "Idioma",
+      "footer.privacy": "Política de Privacidade",
+      "footer.terms": "Termos de Serviço",
+      "footer.deletion": "Excluir conta",
+      "footer.business": "<strong>myme Corp. OÜ</strong><br>Razão social: myme Corp. OÜ · País de registro: Estônia · Sociedade limitada · Código de registro: 17506092<br>Endereço: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estônia",
+      "store.download": "Baixar o app",
+      "footer.contact": "Precisa de ajuda ou quer sugerir algo?<br>E-mail: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. Todos os direitos reservados."
+    }
+  },
+  "et": {
+    "nav": [
+      "Galerii",
+      "Kuidas see töötab",
+      "KKK",
+      "Laadi alla"
+    ],
+    "hero": [
+      "Üks selfi.",
+      "Kolm stiili.",
+      "Vali üks idee. Soeng, riietus, taust ja meik saavad kokku ühel tehisaru loodud portreel.",
+      "Vaata videot",
+      "Algne selfi",
+      "Tehisaru näited väljamõeldud modelliga"
+    ],
+    "looks": [
+      "Moeportree",
+      "Reis",
+      "Tegelane",
+      "Portree",
+      "Kõik",
+      "Leia oma stiil"
+    ],
+    "tour": [
+      "Tutvu stuudioga",
+      "Vali üks kolmest ideest või vali uued soovitused.",
+      "Jäta kogu stiil alles või muuda üksikuid detaile.",
+      "Proovi uut soengut või juuksevärvi.",
+      "Vali taust ja kohanda selle värvi.",
+      "Muuda oma foto tegelaseks või kogumisfiguuriks.",
+      "Viimistle portreed, salvesta see või jaga seda.",
+      "Vaata jaotises „Minu fotod“ algfotot, tulemust ja oma valikuid."
+    ],
+    "faq": [
+      "Kas saan oma soovi kirjeldada?",
+      "Jah. Kirjuta või dikteeri lühike soov ning muuda teksti enne portree loomist.",
+      "Kui palju portree maksab?",
+      "Enne loomist kuvab rakendus hinna žetoonides ja reklaamide vaatamise võimalused.",
+      "Kas see sobib dokumendifotoks?",
+      "Tehisaru loodud portree võib sinu tegelikust välimusest erineda. Kontrolli enne kasutamist ametlikke nõudeid."
+    ],
+    "cta": [
+      "Proovi oma selfiga.",
+      "Kättesaadavus oleneb platvormist ja piirkonnast.",
+      "Eelmine",
+      "Järgmine",
+      "Sulge",
+      "Veel stiile",
+      "Tehisaru näited",
+      "Laadi alla myme studio"
+    ],
+    "common": {
+      "lang.select.label": "Keel",
+      "footer.privacy": "Privaatsuspoliitika",
+      "footer.terms": "Kasutustingimused",
+      "footer.deletion": "Konto kustutamine",
+      "footer.business": "Ärinimi: myme Corp. OÜ | Registreerimisriik: Eesti | Õiguslik vorm: osaühing | Registrikood: 17506092<br>Aadress: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia",
+      "store.download": "Laadi rakendus alla",
+      "footer.contact": "Vajad abi või soovid midagi soovitada?<br>E-post: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
+      "footer.meta": "© 2026 myme studio. Kõik õigused kaitstud."
+    }
+  }
+}
