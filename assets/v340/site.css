@@ -25,16 +25,20 @@ nav a:hover,.legal a:hover,footer p a:hover,#play:hover{color:var(--silver)}
 .download{padding:11px 21px;gap:11px;border-radius:13px}
 .download:hover,.stores a:hover{background:var(--line)}
 .hero{display:grid;grid-template-columns:44% 56%;grid-template-areas:"intro photos" "try photos";padding:clamp(48px,6vw,98px) 0 clamp(76px,7vw,120px)}
-.intro{grid-area:intro;align-self:end;position:relative}
+.intro{grid-area:intro;align-self:end;position:relative;container-type:inline-size}
+/* Size each headline to keep the translated second line together. */
+.intro:lang(de),.intro:lang(pt){--headline-width:14.2cqi}
+.intro:lang(et){--headline-width:15cqi}
+.intro:lang(fr){--headline-width:11.3cqi}
 .edition{display:flex;gap:12px;align-items:center;color:var(--silver);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .edition:before{content:"";width:33px;height:1.5px;background:currentColor}
 h1,h2,.print,figcaption{font-family:Georgia,"Times New Roman",serif;font-weight:400}
-h1{font-size:clamp(60px,7.5vw,108px);line-height:1;letter-spacing:-.063em;margin:0 0 23px}
+h1{font-size:6vw;font-size:min(96px,var(--headline-width,16cqi));line-height:1;letter-spacing:-.063em;margin:0 0 23px}
 em{color:var(--silver);font-weight:400}
 h2{font-size:clamp(45px,4.8vw,72px);line-height:1.07;letter-spacing:-.052em;text-wrap:balance}
 :is(:lang(ko),:lang(ja),:lang(zh)) :is(h1,h2,.print,figcaption){font-family:inherit;font-weight:700}
 :is(:lang(ko),:lang(ja),:lang(zh)) h1{font-size:min(6.3vw,89px);line-height:1.16}
-:lang(ja) h1{font-size:min(5.45vw,76px)}
+:is(:lang(ja),:lang(zh)) h1{font-size:min(5.2vw,74px)}
 :is(:lang(ko),:lang(ja),:lang(zh)) em{font-style:normal;font-weight:inherit}
 :is(:lang(ko),:lang(ja),:lang(zh)) h2{font-size:clamp(34px,3.6vw,54px);line-height:1.24}
 .intro p,details p{color:var(--soft);font-size:clamp(17px,1.36vw,20px);line-height:1.57;text-wrap:pretty}
@@ -122,7 +126,7 @@ video{max-height:90dvh;background:black}
   .actions{gap:14px;font-size:13px}.download{padding:9px 15px;gap:7px}
   .hero{grid-template-columns:1fr;grid-template-areas:"intro" "photos" "try";padding:38px 0 55px;text-align:center}
   .intro p{margin:auto;font-size:16px;max-width:440px;text-wrap:balance}
-  h1{font-size:clamp(51px,14.2vw,84px);margin:0 auto 16px}
+  h1{font-size:12vw;font-size:min(84px,var(--headline-width,16cqi));margin:0 auto 16px}
   :is(:lang(ko),:lang(ja),:lang(zh)) h1{font-size:min(12vw,70px)}
   :lang(ja) h1{font-size:min(10.8vw,68px)}
   .edition,.stores{justify-content:center}

@@ -1,7 +1,7 @@
 # myMe 브랜드·홍보 단일 기준 문서
 
 > 제품·웹·앱스토어·앱 내 UI·광고·CRM에서 사용하는 사용자 노출 카피의 유일한 기준이다.  
-> 마지막 검토: 2026-08-01
+> 홈페이지·소셜 대표 문구 개정 2026-12-21
 
 ## 1. 브랜드 한 문장
 
@@ -50,17 +50,11 @@
 
 ## 4. 채널별 기준 카피
 
-### 홈페이지
+### 홈페이지·소셜 대표 문구
 
-현재 홈페이지의 핵심 구조는 이 기준과 맞는다. 아래 영문을 기준 히어로로 유지한다.
+한국어는 **셀카 한 장, 나만의 A컷.** 영어는 **One selfie. Your best shot.**으로 통일한다. 두 줄로 보여 줄 때는 첫 문구 다음에 줄을 바꾼다. 홈페이지, 공유 이미지, Instagram, Threads와 홍보 영상에 적용한다.
 
-```text
-Create your A-cut with your personal AI Photo Concierge
-```
-
-```text
-Start with one selfie. Your AI Photo Concierge talks with you, curates the look, and finishes polished A-cuts for LinkedIn, profiles, ID photos, and more—while keeping your face true to you.
-```
+스타일 개수는 선택 방법을 안내할 때만 쓴다. 대표 문구는 셀카 한 장으로 내가 간직하고 싶은 사진을 만들 수 있다는 점을 전한다. 앱 이름은 `myme studio`로 쓰고 영상에는 검정 바탕에 앱 원본 로고를 사용한다.
 
 홈페이지 섹션 순서는 다음을 권장한다.
 
@@ -156,7 +150,7 @@ Your AI Photo Concierge turns one selfie into profile and ID-style looks.
 
 | 채널 | 현재 상태 | 다음 관리 위치 |
 | --- | --- | --- |
-| 홈페이지 | AI Photo Concierge, 얼굴다움, 대화형 큐레이션, A-cut 메시지 사용 중 | `https://mymecorp.xyz` |
+| 홈페이지 | 셀카 한 장, 나만의 A컷. · One selfie. Your best shot. | `https://mymecorp.xyz` |
 | 앱 UI | AI 포토 컨시어지 / AI Photo Concierge 계열 문자열 사용 중 | `app_strings.dart` |
 | iOS ASC | 제목·부제·프로모션 텍스트를 이 문서 기준으로 관리 | `ios/fastlane/metadata/` |
 | Android Play 메타 | 제목·짧은 설명을 이 문서 기준으로 관리 | `android/fastlane/metadata/android/` |

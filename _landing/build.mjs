@@ -26,6 +26,7 @@ const star = `<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-
 for(const [lang,label] of Object.entries(names)){
  const {nav,hero,looks,tour,faq,cta,common:c} = copy[lang];
  const shots = locales[lang] || 'en-US';
+ const preview = lang === 'en' ? 'share.jpg' : `share-${lang}.jpg`;
  const title = `myme studio — ${hero[0]} ${hero[1]}`;
  const page = `<!doctype html>
 <html lang="${lang}">
@@ -42,14 +43,14 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 <meta property="og:url" content="${domain}/${lang}/">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${hero[2]}">
-<meta property="og:image" content="${domain}${path}share.jpg?studio-dark">
+<meta property="og:image" content="${domain}${path}${preview}?best-shot">
 <meta property="og:image:alt" content="${hero[4]} · ${looks.slice(0,3).join(' · ')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${domain}${path}share.jpg?studio-dark">
+<meta name="twitter:image" content="${domain}${path}${preview}?best-shot">
 <link rel="icon" href="/myme_Design%20Asset/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="/myme_Design%20Asset/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="${path}site.css?studio-dark">
+<link rel="stylesheet" href="${path}site.css?best-shot">
 <script src="${path}site.js" defer></script>
 </head>
 <body id="top">
@@ -123,7 +124,7 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 </dialog>
 <dialog id="film" aria-label="${hero[3]}">
   <button class="close round" aria-label="${cta[4]}">×</button>
-  <video playsinline controls preload="none" src="${path}pick-your-look.mp4"></video>
+  <video playsinline controls preload="none" src="${path}your-best-shot.mp4"></video>
 </dialog>
 </body>
 </html>
