@@ -88,6 +88,14 @@
         .kpi .label { color: var(--text-light); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
         .kpi .value { font-size: clamp(1.2rem, 2.4vw, 1.75rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
         .kpi .hint { margin-top: 8px; color: var(--text-light); font-size: 0.78rem; }
+        .spend-sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 8px 24px;
+            border: 1px solid var(--border); border-radius: 14px; padding: 13px 16px; margin: 0 0 22px; }
+        .spend-sources div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .88rem; }
+        .spend-sources strong { font-variant-numeric: tabular-nums; color: var(--accent); }
+        .spend-sources small { color: var(--text-regular); font-size: .78rem; }
+        .kpi .hint { line-height: 1.45; }
+        #kpi-ads { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+        .plat-head { gap: 8px; flex-wrap: wrap; }
         .delta-up { color: #8fd6b5; }
         .delta-down { color: #f0a0a0; }
         .plat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
@@ -190,7 +198,7 @@
                 <div class="hint" id="kpi-arppu">ARPPU —</div>
             </article>
             <article class="kpi">
-                <div class="label">총 광고비</div>
+                <div class="label" id="spend-label">총 광고비</div>
                 <div class="value" id="kpi-ads">—</div>
                 <div class="hint" id="kpi-net">순이익(수익−광고) —</div>
             </article>
@@ -205,6 +213,11 @@
                 <div class="hint" id="kpi-openai-src">—</div>
             </article>
         </div>
+
+        <section class="spend-sources hidden" id="spend-sources" aria-label="매체별 광고비">
+            <div><span>Apple Ads</span><strong id="apple-spend">—</strong><small id="apple-range"></small></div>
+            <div><span>Google Ads</span><strong id="google-spend">—</strong><small id="google-range"></small></div>
+        </section>
 
         <p class="section-label">일간 · 리텐션</p>
         <div class="kpis">
@@ -241,7 +254,7 @@
                     <div><div class="k">구매</div><div class="v" id="ios-buy">—</div></div>
                     <div><div class="k">수익(그로스)</div><div class="v" id="ios-rev">—</div></div>
                     <div><div class="k">광고 수익</div><div class="v" id="ios-ad-rev">—</div></div>
-                    <div><div class="k">광고비</div><div class="v" id="ios-ads">—</div></div>
+                    <div><div class="k" id="ios-ads-label">광고비</div><div class="v" id="ios-ads">—</div></div>
                 </div>
             </section>
             <section class="plat">
@@ -476,6 +489,59 @@
         function fmtMoney(n) {
             const v = Number(n) || 0;
             return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function nativeMoney(code, value) {
+            if (!/^[A-Z]{3}$/.test(code) || value == null || !Number.isFinite(Number(value))) return "—";
+            return new Intl.NumberFormat("en-US", { style: "currency", currency: code,
+                maximumFractionDigits: 6 }).format(Number(value));
+        }
+        function spendBreakdown(report, month) {
+            return ["apple_ads", "google_ads"].map(function (id) {
+                const source = (report.channels || {})[id] || {};
+                const amount = (source.monthly || {})[month];
+                if (amount == null) return "";
+                return (id === "apple_ads" ? "Apple Ads " : "Google Ads ") + nativeMoney(source.currency, amount);
+            }).filter(Boolean).join(" · ") || "미연결";
+        }
+        function showSpend(data, manual) {
+            const report = data.ad_spend_reports || {};
+            const channels = report.channels || {};
+            const totals = data.totals || {};
+            const label = document.getElementById("spend-label");
+            const value = document.getElementById("kpi-ads");
+            const hint = document.getElementById("kpi-net");
+            const active = [];
+            const missing = [];
+            document.getElementById("spend-sources").classList.toggle("hidden", manual || !report.channels);
+            ["apple", "google"].forEach(function (id) {
+                const source = channels[id + "_ads"] || {};
+                const name = id === "apple" ? "Apple Ads" : "Google Ads";
+                const recorded = source.total != null && !!source.end;
+                document.getElementById(id + "-spend").textContent = recorded
+                    ? nativeMoney(source.currency, source.total) : (source.status === "invalid" ? "검증 실패" : "미연결");
+                document.getElementById(id + "-range").textContent = recorded
+                    ? source.start + " ~ " + source.end + (source.status === "stale" ? " · 갱신 지연" : "")
+                    : "합계에서 제외";
+                if (recorded) active.push({ name: name, source: source });
+                else missing.push(name + (source.status === "invalid" ? " 검증 실패" : " 미연결"));
+            });
+            label.textContent = "총 광고비";
+            if (manual) {
+                value.textContent = fmtMoney(totals.ad_spend_usd);
+                hint.textContent = "수동 입력 · 집계 범위 확인 필요";
+            } else if (report.status === "complete" && active.length === 2 && report.by_currency) {
+                const codes = Object.keys(report.by_currency);
+                value.textContent = codes.map(function (code) { return nativeMoney(code, report.by_currency[code]); }).join(" / ");
+                if (codes.length > 1) label.textContent = "광고비 · 통화별 합계";
+                hint.textContent = "두 매체 합계 · " + report.end + "까지";
+            } else if (active.length === 1) {
+                label.textContent = "광고비 · " + active[0].name + "만";
+                value.textContent = nativeMoney(active[0].source.currency, active[0].source.total);
+                hint.textContent = missing[0] + " · 총액 집계 보류";
+            } else {
+                value.textContent = active.length ? "집계 보류" : "미연결";
+                hint.textContent = active.length ? "두 보고서의 기간 확인 필요" : "Apple Ads · Google Ads";
+            }
         }
         function fmtInt(n) { return (Number(n) || 0).toLocaleString("en-US"); }
         function fmtPct(v) {
@@ -738,7 +804,7 @@
                 datasets = [
                     { type: "bar", label: "App-reported installs", data: monthly.map(function (r) { return Number(r.app_reported_installs) || 0; }), yAxisID: "y", backgroundColor: "rgba(126,182,255,0.55)", borderRadius: 5 },
                     { type: "line", label: "Revenue", data: monthly.map(function (r) { return Number(r.revenue_usd) || 0; }), yAxisID: "y1", borderColor: "#F3C7BE", tension: 0.25, backgroundColor: "transparent" },
-                    { type: "line", label: "Ad spend (manual)", data: monthly.map(function (r) { return (data.sources || {}).ad_spend === "override" ? Number(r.ad_spend_usd) || 0 : null; }), yAxisID: "y1", borderColor: "#e8c07a", borderDash: [5, 4], tension: 0.25, backgroundColor: "transparent" }
+                    { type: "line", label: "Ad spend USD", data: monthly.map(function (r) { return ["override", "account_reports"].includes((data.sources || {}).ad_spend) && r.ad_spend_usd != null ? Number(r.ad_spend_usd) : null; }), yAxisID: "y1", borderColor: "#e8c07a", borderDash: [5, 4], tension: 0.25, backgroundColor: "transparent" }
                 ];
             } else if (chartMode === "funnel") {
                 title.textContent = "일간 활동 (가입 · 세션 · 과금 확인 · 페이월 · 구매)";
@@ -763,6 +829,7 @@
             if (typeof Chart === "undefined") { title.textContent += " · 차트를 불러오지 못했습니다"; return; }
             const ctx = document.getElementById("chart");
             if (chart) chart.destroy();
+            datasets = datasets.filter(function (ds) { return ds.data.some(function (v) { return v != null; }); });
             chart = new Chart(ctx, {
                 data: { labels: labels, datasets: datasets },
                 options: {
@@ -811,9 +878,9 @@
             document.getElementById("kpi-purchases-value").textContent = fmtInt(totalPurchases);
             document.getElementById("kpi-arppu").textContent =
                 "ARPPU " + (arppu === null ? "—" : fmtMoney(arppu));
-            document.getElementById("kpi-ads").textContent = hasAdSpend ? fmtMoney(totals.ad_spend_usd) : "미연결";
-            document.getElementById("kpi-net").textContent =
-                hasAdSpend ? "순(스토어순−입력 광고비) " + fmtMoney(totals.net_after_ads_usd) + " · 입력 범위 확인" : "순이익 계산 불가 · 광고비 미연결";
+            const spend = data.ad_spend_reports || {};
+            const apple = (spend.channels || {}).apple_ads || {};
+            showSpend(data, hasAdSpend);
             document.getElementById("kpi-ad-rev").textContent = hasAdRevenue ? fmtMoney(totals.ad_revenue_usd) : "미연결";
             document.getElementById("kpi-ad-rev-src").textContent =
                 "AdMob · " + (sources.ad_revenue || "none");
@@ -824,7 +891,7 @@
                 || "";
             document.getElementById("kpi-openai-src").textContent =
                 (oaiSrc === "openai_admin" ? "OpenAI 청구 실적" : "추정 API 비용")
-                + (hasAdSpend ? " · 순(−AI) " + fmtMoney(totals.net_after_ads_and_openai_usd) + " · 입력 범위 확인" : " · 순이익 계산 불가");
+                + (hasAdSpend && totals.net_after_ads_and_openai_usd != null ? " · 순(−AI) " + fmtMoney(totals.net_after_ads_and_openai_usd) + " · 입력 범위 확인" : " · 순이익 계산 보류");
 
             const prof = data.profitability || {};
             document.getElementById("kpi-api-calls").textContent = fmtInt(
@@ -872,14 +939,20 @@
             document.getElementById("ios-buy").textContent = fmtInt(ios.purchases);
             document.getElementById("ios-rev").textContent = fmtMoney(ios.revenue_usd);
             document.getElementById("ios-ad-rev").textContent = hasAdRevenue ? fmtMoney(ios.ad_revenue_usd) : "미연결";
-            document.getElementById("ios-ads").textContent = hasAdSpend ? fmtMoney(ios.ad_spend_usd) : "미연결";
+            document.getElementById("ios-ads-label").textContent = apple.total != null ? "Apple Ads" : "광고비";
+            document.getElementById("ios-ads").textContent = hasAdSpend ? fmtMoney(ios.ad_spend_usd)
+                : (apple.total != null ? nativeMoney(apple.currency, apple.total) : "미연결");
             document.getElementById("android-dl").textContent = hasAndroidDownloads ? fmtInt(and.downloads) : "미연결";
             document.getElementById("android-buy").textContent = fmtInt(and.purchases);
             document.getElementById("android-rev").textContent = fmtMoney(and.revenue_usd);
             document.getElementById("android-ad-rev").textContent = hasAdRevenue ? fmtMoney(and.ad_revenue_usd) : "미연결";
-            document.getElementById("android-ads").textContent = hasAdSpend ? fmtMoney(and.ad_spend_usd) : "미연결";
+            document.getElementById("android-ads").textContent = hasAdSpend ? fmtMoney(and.ad_spend_usd)
+                : ((spend.channels || {}).google_ads?.total != null ? "OS 미분류" : "미연결");
             document.getElementById("ios-src").textContent = (sources.ios_downloads || "미연결") + (sources.ios_downloads_latest_day ? " · 마지막 기록 " + sources.ios_downloads_latest_day : "");
-            document.getElementById("android-src").textContent = (sources.android_downloads || "미연결") + (sources.android_downloads_latest_day ? " · 수동 · " + sources.android_downloads_latest_day + "까지" : "");
+            const playFeed = sources.android_downloads === "play_report_snapshot" && sources.android_downloads_collected_at;
+            document.getElementById("android-src").textContent = (playFeed ? "Play 자동 수집" : sources.android_downloads || "미연결")
+                + (sources.android_downloads_latest_day ? " · " + sources.android_downloads_latest_day + "까지" : "");
+            document.getElementById("android-src").title = playFeed ? "수집 시각 " + playFeed : "";
 
             document.getElementById("updated-at").textContent = data.updated_at || "—";
             let srcLabel = "Local snapshot (임시)";
@@ -944,7 +1017,7 @@
                     "<td colspan='7'>" + row.month +
                     " · 합계 수익 " + fmtMoney(row.revenue_usd) +
                     " / 광고수익 " + (hasAdRevenue ? fmtMoney(row.ad_revenue_usd) : "미연결") +
-                    " / 광고비 " + (hasAdSpend ? fmtMoney(row.ad_spend_usd) : "미연결") +
+                    " / 광고비 " + (hasAdSpend ? fmtMoney(row.ad_spend_usd) : spendBreakdown(spend, row.month)) +
                     " / OpenAI " + fmtMoney(row.openai_cost_usd) + "</td>";
                 tbody.appendChild(head);
                 ["ios", "android", "unknown"].forEach(function (p) {
@@ -958,7 +1031,8 @@
                         "<td class='num'>" + fmtInt(cell.purchases) + "</td>" +
                         "<td class='num'>" + fmtMoney(cell.revenue_usd) + "</td>" +
                         "<td class='num'>" + (hasAdRevenue ? fmtMoney(cell.ad_revenue_usd) : "미연결") + "</td>" +
-                        "<td class='num'>" + (hasAdSpend ? fmtMoney(cell.ad_spend_usd) : "미연결") + "</td>" +
+                        "<td class='num'>" + (hasAdSpend ? fmtMoney(cell.ad_spend_usd) :
+                            (p === "ios" && (apple.monthly || {})[row.month] != null ? nativeMoney(apple.currency, apple.monthly[row.month]) + " (Apple)" : "—")) + "</td>" +
                         "<td class='num'>" + (p === "ios" ? fmtMoney(row.openai_cost_usd) : "—") + "</td>";
                     tbody.appendChild(tr);
                 });
@@ -984,7 +1058,7 @@
             // Snapshot is only a temporary placeholder until the first Live success.
             if (usePlaceholder) {
                 fetchOne(SNAPSHOT_URL).then(function (snap) {
-                    if (seq !== loadSeq || liveSynced) return;
+                    if (seq !== loadSeq || liveSynced || !livePending) return;
                     render(snap);
                     setLoadHint("스냅샷 임시 표시 · Live 동기화 중…");
                 }).catch(function () { /* ignore */ });
@@ -1001,7 +1075,12 @@
                     ? " · 캐시 " + Math.round(Number(cache.age_sec)) + "초 전" : "";
                 const ttlHint = Number.isFinite(Number(cache.ttl_sec)) && Number(cache.ttl_sec) > 0
                     ? " · 서버 캐시 최대 " + Math.round(Number(cache.ttl_sec)) + "초" : "";
-                setLoadHint(HINT_LIVE + cacheHint + ttlHint);
+                setLoadHint(cache.stale ? "서버에서 최신 자료 수집 중" + cacheHint : HINT_LIVE + cacheHint + ttlHint);
+                if (cache.stale && !(opts && opts.followUp)) {
+                    setTimeout(function () {
+                        if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({ followUp: true });
+                    }, 12000);
+                }
             } catch (e) {
                 if (seq !== loadSeq) return;
                 if (!lastData) {
@@ -1016,7 +1095,12 @@
                         setLoadHint("로드 실패");
                     }
                 } else {
-                    setLoadHint("Live 실패 · 마지막 데이터 유지 · 1분마다 재시도");
+                    setLoadHint("갱신 지연 · 마지막 데이터 유지 · 자동 재시도");
+                    if (!(opts && opts.followUp)) {
+                        setTimeout(function () {
+                            if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({ followUp: true });
+                        }, 8000);
+                    }
                 }
             } finally {
                 clearTimeout(timeout);
