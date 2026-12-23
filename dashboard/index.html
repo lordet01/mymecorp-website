@@ -10,11 +10,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../myme_Design Asset/favicon/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../myme_Design Asset/favicon/apple-touch-icon.png">
     <meta name="theme-color" content="#050506">
-    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="preconnect" href="https://myme-https.external.intflow.dev" crossorigin>
+    <link rel="stylesheet" media="print" onload="this.media='all'" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <script id="chart-lib" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer fetchpriority="low"></script>
     <style>
         :root {
             --studio-rose: #F3C7BE;
@@ -459,12 +460,20 @@
         let liveController = null;
         let livePending = false;
         let lastLiveAt = 0;
+        let firstLiveHint = "";
+        const initialNavigation = sessionStorage.getItem(SESSION_KEY) === "1";
+        let openedAt = 0;
+        document.getElementById("chart-lib").addEventListener("load", function () {
+            if (lastData && unlocked()) renderChart(lastData);
+        });
 
         function unlocked() { return sessionStorage.getItem(SESSION_KEY) === "1"; }
         function showDash() {
             gate.classList.add("hidden");
             dash.classList.remove("hidden");
             liveSynced = false;
+            openedAt = initialNavigation && !lastData ? 0 : performance.now();
+            firstLiveHint = "";
             loadMetrics({ placeholder: true });
             startAutoRefresh();
         }
@@ -1055,14 +1064,15 @@
             const livePromise = fetchLive(forceRefresh, controller.signal);
             setLoadHint(forceRefresh ? "Live 강제 새로고침…" : "Live 동기화 중…");
 
-            // Snapshot is only a temporary placeholder until the first Live success.
-            if (usePlaceholder) {
+            // Avoid flashing a historical public snapshot on fast live responses.
+            const placeholderTimer = usePlaceholder ? setTimeout(function () {
+                if (seq !== loadSeq || liveSynced || !livePending) return;
                 fetchOne(SNAPSHOT_URL).then(function (snap) {
-                    if (seq !== loadSeq || liveSynced || !livePending) return;
+                    if (seq !== loadSeq || liveSynced || !livePending || lastData) return;
                     render(snap);
-                    setLoadHint("스냅샷 임시 표시 · Live 동기화 중…");
-                }).catch(function () { /* ignore */ });
-            }
+                    setLoadHint("이전 자료 임시 표시 · Live 동기화 중…");
+                }).catch(function () { /* handled by the live error fallback */ });
+            }, 1500) : null;
 
             try {
                 const live = await livePromise;
@@ -1070,12 +1080,13 @@
                 liveSynced = true;
                 lastLiveAt = Date.now();
                 render(live);
+                if (!firstLiveHint) firstLiveHint = " · 첫 데이터 " + ((performance.now() - openedAt) / 1000).toFixed(2) + "초";
                 const cache = live.cache || {};
                 const cacheHint = cache.hit && Number.isFinite(Number(cache.age_sec))
                     ? " · 캐시 " + Math.round(Number(cache.age_sec)) + "초 전" : "";
                 const ttlHint = Number.isFinite(Number(cache.ttl_sec)) && Number(cache.ttl_sec) > 0
                     ? " · 서버 캐시 최대 " + Math.round(Number(cache.ttl_sec)) + "초" : "";
-                setLoadHint(cache.stale ? "서버에서 최신 자료 수집 중" + cacheHint : HINT_LIVE + cacheHint + ttlHint);
+                setLoadHint(cache.stale ? "서버에서 최신 자료 수집 중" + cacheHint : HINT_LIVE + cacheHint + ttlHint + firstLiveHint);
                 if (cache.stale && !(opts && opts.followUp)) {
                     setTimeout(function () {
                         if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({ followUp: true });
@@ -1103,6 +1114,7 @@
                     }
                 }
             } finally {
+                clearTimeout(placeholderTimer);
                 clearTimeout(timeout);
                 if (liveController === controller) { liveController = null; livePending = false; document.getElementById("refresh").disabled = false; }
             }
