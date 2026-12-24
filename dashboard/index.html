@@ -955,8 +955,10 @@
             document.getElementById("android-buy").textContent = fmtInt(and.purchases);
             document.getElementById("android-rev").textContent = fmtMoney(and.revenue_usd);
             document.getElementById("android-ad-rev").textContent = hasAdRevenue ? fmtMoney(and.ad_revenue_usd) : "미연결";
-            document.getElementById("android-ads").textContent = hasAdSpend ? fmtMoney(and.ad_spend_usd)
-                : ((spend.channels || {}).google_ads?.total != null ? "OS 미분류" : "미연결");
+            const googleSpend = (spend.channels || {}).google_ads || {};
+            document.getElementById("android-ads").textContent = googleSpend.total != null && googleSpend.platform === "android"
+                ? nativeMoney(googleSpend.currency, googleSpend.total)
+                : (googleSpend.total != null ? "OS 미분류" : "미연결");
             document.getElementById("ios-src").textContent = (sources.ios_downloads || "미연결") + (sources.ios_downloads_latest_day ? " · 마지막 기록 " + sources.ios_downloads_latest_day : "");
             const playFeed = sources.android_downloads === "play_report_snapshot" && sources.android_downloads_collected_at;
             document.getElementById("android-src").textContent = (playFeed ? "Play 자동 수집" : sources.android_downloads || "미연결")
