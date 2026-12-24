@@ -787,10 +787,12 @@
             };
             for (const row of report.rows) {
                 const line = document.createElement("tr");
-                const stage = (labels[row.stage] || row.stage) + (row.detail ? " · " + (reasons[row.detail] || row.detail) : "");
+                const oldLabels = {store_started: "스토어 호출 기록", store_approved: "앱에서 구매 성공 관측"};
+                const label = (!row.attempt_id && oldLabels[row.stage]) || labels[row.stage] || row.stage;
+                const stage = label + (row.detail ? " · " + (reasons[row.detail] || row.detail) : "");
                 const os = {ios: "iOS", android: "Android"}[row.platform] || "미기록";
                 const amount = row.tokens == null ? "—" : Number(row.tokens).toLocaleString("ko-KR");
-                for (const value of [row.last_at.replace("T", " "), os, row.product || "—", row.attempt_id || "미기록",
+                for (const value of [row.last_at.replace("T", " "), os, row.product || "—", row.attempt_id || (row.ledger_only ? "연결 정보 없음" : "미기록"),
                     stage + (row.environment === "SANDBOX" ? " (스토어 테스트)" : ""), amount]) {
                     const cell = document.createElement("td");
                     cell.textContent = value;
