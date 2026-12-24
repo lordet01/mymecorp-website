@@ -191,7 +191,7 @@
             <article class="kpi emphasis">
                 <div class="label">총 수익 (그로스)</div>
                 <div class="value" id="kpi-revenue">—</div>
-                <div class="hint" id="kpi-purchases">구매 —건 · 스토어순 —</div>
+                <div class="hint" id="kpi-purchases">구매 —건 · 스토어 순매출 추정 —</div>
             </article>
             <article class="kpi">
                 <div class="label">총 구매</div>
@@ -273,25 +273,25 @@
             </section>
         </div>
 
-        <p class="section-label">수익성 판단용 (분리 기록)</p>
+        <p class="section-label">최근 생성 활동과 누적 스토어 매출</p>
         <div class="kpis">
             <article class="kpi emphasis">
-                <div class="label">api_generation_request_count</div>
+                <div class="label">최근 모델 호출 추정</div>
                 <div class="value" id="kpi-api-calls">—</div>
-                <div class="hint">실제 모델 호출 횟수</div>
+                <div class="hint"><span id="model-call-detail">완료 작업 기준</span></div>
             </article>
             <article class="kpi emphasis">
-                <div class="label">successful_acut_count</div>
+                <div class="label">최근 완료 A컷</div>
                 <div class="value" id="kpi-acuts">—</div>
-                <div class="hint">정상 A컷 수</div>
+                <div class="hint">결과 파일이 있는 최종 작업</div>
             </article>
             <article class="kpi emphasis">
-                <div class="label">actual_ai_cost</div>
+                <div class="label">최근 AI 비용</div>
                 <div class="value" id="kpi-ai-cost">—</div>
                 <div class="hint" id="kpi-ai-cost-src">실제/추정 API 비용</div>
             </article>
             <article class="kpi emphasis">
-                <div class="label">store_net_revenue</div>
+                <div class="label">누적 스토어 순매출 추정</div>
                 <div class="value" id="kpi-store-net">—</div>
                 <div class="hint" id="kpi-store-fee">수수료 후 순매출</div>
             </article>
@@ -317,7 +317,7 @@
                             <th>틱 / 발행</th>
                             <th>고객생성 $</th>
                             <th>완료 생성</th>
-                            <th>합계 $</th>
+                            <th>합계 $ (내부 포함)</th>
                         </tr>
                     </thead>
                     <tbody id="api-spend-rows"></tbody>
@@ -389,7 +389,7 @@
         </section>
 
         <section class="panel">
-            <h2>리텐션 코호트 (최근)</h2>
+            <h2>리텐션 코호트 · 최근 30개 완료 관측일 기준</h2>
             <div style="overflow-x:auto">
                 <table>
                     <thead>
@@ -574,6 +574,9 @@
             const res = await fetch(url, { headers: headers, cache: "no-store", signal: opts && opts.signal });
             if (!res.ok) throw new Error(url + " " + res.status);
             const data = await res.json();
+            if (!data.totals || !Object.prototype.hasOwnProperty.call(data.totals, "arppu_usd")) {
+                throw new Error("이전 집계 형식입니다. 최신 운영 집계를 기다립니다.");
+            }
             data._source = String(url).indexOf("metrics.json") >= 0 ? "snapshot" : "live";
             if (opts && opts.cacheHit != null) data._cacheHit = opts.cacheHit;
             return data;
@@ -588,6 +591,7 @@
 
         function causeLabel(id) {
             if (id === "style_card_recreate") return "스타일 카드 폴러";
+            if (id === "internal_generation") return "내부·미식별 생성";
             if (id === "customer_generation") return "고객 이미지 생성";
             if (id === "other_unattributed") return "기타/미분류";
             return id || "—";
@@ -612,7 +616,7 @@
 
             const cards = document.getElementById("gen-cat-cards");
             cards.innerHTML = "";
-            (gc.last_7d || totals).forEach(function (c) {
+            totals.forEach(function (c) {
                 const el = document.createElement("div");
                 el.className = "rate-card";
                 el.innerHTML =
@@ -623,13 +627,13 @@
                     "</div>";
                 cards.appendChild(el);
             });
-            if (!(gc.last_7d || totals).length) {
+            if (!totals.length) {
                 cards.innerHTML = "<div class='rate-card'><div class='k'>카테고리</div><div class='v'>—</div></div>";
             }
 
             const pcards = document.getElementById("gen-purpose-cards");
             pcards.innerHTML = "";
-            (gc.purpose_buckets_last_7d || purposes).forEach(function (c) {
+            purposes.forEach(function (c) {
                 const el = document.createElement("div");
                 el.className = "rate-card";
                 el.innerHTML =
@@ -674,11 +678,7 @@
             const causes = today.causes || last7.causes || [];
             const dominant = spend.dominant_cause || "";
             const badge = document.getElementById("api-spend-badge");
-            badge.textContent = dominant === "style_card_recreate"
-                ? "주원인: 스타일카드"
-                : dominant === "customer_generation"
-                ? "주원인: 고객생성"
-                : "원인 분석";
+            badge.textContent = dominant ? "기간 내 주원인 · " + causeLabel(dominant) : "—";
 
             const top = causes[0];
             const summary = document.getElementById("api-spend-summary");
@@ -734,7 +734,7 @@
             const rows = (spend.daily || []).slice().reverse().slice(0, 14);
             rows.forEach(function (row) {
                 const tr = document.createElement("tr");
-                const total = (Number(row.style_card_recreate_usd) || 0) + (Number(row.customer_generation_usd) || 0);
+                const total = row.openai_billed_or_total_usd;
                 tr.innerHTML =
                     "<td>" + row.day + "</td>" +
                     "<td class='num'>" + fmtMoney(row.style_card_recreate_usd) + "</td>" +
@@ -805,6 +805,7 @@
 
             let labels = [];
             let datasets = [];
+            const currencyAxes = {};
             const title = document.getElementById("chart-title");
 
             if (chartMode === "monthly") {
@@ -813,8 +814,22 @@
                 datasets = [
                     { type: "bar", label: "App-reported installs", data: monthly.map(function (r) { return Number(r.app_reported_installs) || 0; }), yAxisID: "y", backgroundColor: "rgba(126,182,255,0.55)", borderRadius: 5 },
                     { type: "line", label: "Revenue", data: monthly.map(function (r) { return Number(r.revenue_usd) || 0; }), yAxisID: "y1", borderColor: "#F3C7BE", tension: 0.25, backgroundColor: "transparent" },
-                    { type: "line", label: "Ad spend USD", data: monthly.map(function (r) { return ["override", "account_reports"].includes((data.sources || {}).ad_spend) && r.ad_spend_usd != null ? Number(r.ad_spend_usd) : null; }), yAxisID: "y1", borderColor: "#e8c07a", borderDash: [5, 4], tension: 0.25, backgroundColor: "transparent" }
                 ];
+                const channels = (data.ad_spend_reports || {}).channels || {};
+                Object.entries(channels).forEach(function ([name, channel]) {
+                    if (!channel.monthly || !channel.currency) return;
+                    const axis = "spend_" + channel.currency;
+                    const label = (name === "apple_ads" ? "Apple Ads" : "Google Ads") + " (" + channel.currency + ")";
+                    datasets.push({ type: "line", label: label, yAxisID: axis,
+                        data: labels.map(month => channel.monthly[month] == null ? null : Number(channel.monthly[month])),
+                        borderColor: name === "apple_ads" ? "#e8c07a" : "#a3a1ff", borderDash: [5, 4] });
+                    currencyAxes[axis] = { axis: "y", position: "right", grid: { drawOnChartArea: false },
+                        title: { display: true, text: channel.currency }, ticks: { maxTicksLimit: 5 } };
+                });
+                if ((data.sources || {}).ad_spend === "override") {
+                    datasets.push({type: "line", label: "광고비 (USD)", yAxisID: "y1",
+                        data: monthly.map(row => row.ad_spend_usd), borderColor: "#e8c07a"});
+                }
             } else if (chartMode === "funnel") {
                 title.textContent = "일간 활동 (가입 · 세션 · 과금 확인 · 페이월 · 구매)";
                 labels = daily.map(function (r) { return String(r.day).slice(5); });
@@ -846,6 +861,7 @@
                     interaction: { mode: "index", intersect: false },
                     plugins: { legend: { labels: { color: "#BCC1CB", boxWidth: 12, font: { family: "Outfit" } } } },
                     scales: {
+                        ...currencyAxes,
                         x: { ticks: { color: "#8E929A", maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { color: "rgba(255,255,255,0.04)" } },
                         y: { position: "left", ticks: { color: "#8E929A" }, grid: { color: "rgba(255,255,255,0.06)" } },
                         y1: { position: "right", ticks: { color: "#8E929A" }, grid: { drawOnChartArea: false } }
@@ -868,13 +884,17 @@
             const last7 = recent.last_7d || {};
             const prev7 = recent.prev_7d || {};
             const retention = (data.retention && data.retention.averages) || {};
+            function retained(key) {
+                const count = retention[key + "_cohorts"];
+                return fmtPct(retention[key]) + (count == null ? "" : " (" + fmtInt(count) + "명 기준)");
+            }
             const monthly = Array.isArray(data.monthly) ? data.monthly.slice() : [];
             monthly.sort(function (a, b) { return String(a.month).localeCompare(String(b.month)); });
             const daily = Array.isArray(data.daily) ? data.daily.slice() : [];
 
             const totalPurchases = Number(totals.purchases) || 0;
             const totalRevenue = Number(totals.revenue_usd) || 0;
-            const arppu = totalPurchases > 0 ? totalRevenue / totalPurchases : null;
+            const arppu = totals.arppu_usd;
 
             document.getElementById("kpi-downloads").textContent = fmtInt(totals.app_reported_installs);
             document.getElementById("kpi-installs").textContent =
@@ -883,17 +903,17 @@
             const feeRate = Number(totals.store_fee_rate);
             document.getElementById("kpi-revenue").textContent = fmtMoney(totalRevenue);
             document.getElementById("kpi-purchases").textContent =
-                "구매 " + fmtInt(totalPurchases) + "건 · 스토어순 " + fmtMoney(storeNet);
+                "구매 " + fmtInt(totalPurchases) + "건 · 스토어 순매출 추정 " + fmtMoney(storeNet);
             document.getElementById("kpi-purchases-value").textContent = fmtInt(totalPurchases);
             document.getElementById("kpi-arppu").textContent =
-                "ARPPU " + (arppu === null ? "—" : fmtMoney(arppu));
+                "구매 계정 " + (totals.paying_users == null ? "—" : fmtInt(totals.paying_users) + "명") + " · ARPPU " + (arppu == null ? "—" : fmtMoney(arppu));
             const spend = data.ad_spend_reports || {};
             const apple = (spend.channels || {}).apple_ads || {};
             showSpend(data, hasAdSpend);
             document.getElementById("kpi-ad-rev").textContent = hasAdRevenue ? fmtMoney(totals.ad_revenue_usd) : "미연결";
             document.getElementById("kpi-ad-rev-src").textContent =
                 "AdMob · " + (sources.ad_revenue || "none");
-            const aiCost = totals.actual_ai_cost != null ? totals.actual_ai_cost : totals.openai_cost_usd;
+            const aiCost = totals.openai_cost_usd;
             document.getElementById("kpi-openai").textContent = fmtMoney(aiCost);
             const oaiSrc = totals.actual_ai_cost_source
                 || (monthly[monthly.length - 1] && monthly[monthly.length - 1].openai_cost_source)
@@ -903,6 +923,7 @@
                 + (hasAdSpend && totals.net_after_ads_and_openai_usd != null ? " · 순(−AI) " + fmtMoney(totals.net_after_ads_and_openai_usd) + " · 입력 범위 확인" : " · 순이익 계산 보류");
 
             const prof = data.profitability || {};
+            document.getElementById("model-call-detail").textContent = (prof.window_days || data.daily_days || 30) + "일 · 내부·미식별 " + (prof.internal_or_unidentified_calls == null ? "—" : fmtInt(prof.internal_or_unidentified_calls) + "회");
             document.getElementById("kpi-api-calls").textContent = fmtInt(
                 prof.api_generation_request_count != null
                     ? prof.api_generation_request_count
@@ -917,7 +938,7 @@
                 prof.actual_ai_cost != null ? prof.actual_ai_cost : aiCost
             );
             document.getElementById("kpi-ai-cost-src").textContent =
-                "source: " + (prof.actual_ai_cost_source || oaiSrc || "—");
+                (prof.window_days || data.daily_days || 30) + "일 · " + (oaiSrc === "openai_admin" ? "청구 기준" : "호출당 단가 기반 추정");
             document.getElementById("kpi-store-net").textContent = fmtMoney(
                 prof.store_net_revenue != null ? prof.store_net_revenue : storeNet
             );
@@ -939,8 +960,8 @@
             document.getElementById("kpi-today-rev").textContent = "수익 " + fmtMoney(today.revenue_usd);
             document.getElementById("kpi-7d-dl").textContent = fmtInt(weekInstalls);
             document.getElementById("kpi-7d-dl-delta").innerHTML = deltaHtml(weekInstalls, previousWeekInstalls, "직전 7일 대비");
-            document.getElementById("kpi-d1").textContent = fmtPct(retention.d1);
-            document.getElementById("kpi-d7").textContent = "D7 " + fmtPct(retention.d7) + " · D30 " + fmtPct(retention.d30);
+            document.getElementById("kpi-d1").textContent = retained("d1");
+            document.getElementById("kpi-d7").textContent = "D7 " + retained("d7") + " · D30 " + retained("d30");
 
             const ios = plat(totals, "ios");
             const and = plat(totals, "android");
@@ -1029,11 +1050,13 @@
                     " · 합계 수익 " + fmtMoney(row.revenue_usd) +
                     " / 광고수익 " + (hasAdRevenue ? fmtMoney(row.ad_revenue_usd) : "미연결") +
                     " / 광고비 " + (hasAdSpend ? fmtMoney(row.ad_spend_usd) : spendBreakdown(spend, row.month)) +
-                    " / OpenAI " + fmtMoney(row.openai_cost_usd) + "</td>";
+                    " / OpenAI 전체 플랫폼 " + fmtMoney(row.openai_cost_usd) + "</td>";
                 tbody.appendChild(head);
                 ["ios", "android", "unknown"].forEach(function (p) {
                     const cell = (row.platforms && row.platforms[p]) || {};
-                    if (p === "unknown" && !(cell.downloads || cell.purchases || cell.revenue_usd || cell.ad_spend_usd || cell.ad_revenue_usd)) return;
+                    const channel = p === "ios" ? apple : p === (googleSpend.platform || "unknown") ? googleSpend : {};
+                    const monthSpend = (channel.monthly || {})[row.month];
+                    if (p === "unknown" && !(cell.purchases || cell.revenue_usd || cell.ad_spend_usd || cell.ad_revenue_usd || Number(monthSpend))) return;
                     const label = p === "ios" ? "iOS" : p === "android" ? "Android" : "미분류";
                     const tr = document.createElement("tr");
                     tr.innerHTML =
@@ -1043,8 +1066,8 @@
                         "<td class='num'>" + fmtMoney(cell.revenue_usd) + "</td>" +
                         "<td class='num'>" + (hasAdRevenue ? fmtMoney(cell.ad_revenue_usd) : "미연결") + "</td>" +
                         "<td class='num'>" + (hasAdSpend ? fmtMoney(cell.ad_spend_usd) :
-                            (p === "ios" && (apple.monthly || {})[row.month] != null ? nativeMoney(apple.currency, apple.monthly[row.month]) + " (Apple)" : "—")) + "</td>" +
-                        "<td class='num'>" + (p === "ios" ? fmtMoney(row.openai_cost_usd) : "—") + "</td>";
+                            (monthSpend != null ? nativeMoney(channel.currency, monthSpend) : "—")) + "</td>" +
+                        "<td class='num'>—</td>";
                     tbody.appendChild(tr);
                 });
             });
