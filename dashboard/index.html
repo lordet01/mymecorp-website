@@ -349,6 +349,17 @@
             </div>
         </section>
 
+        <section class="panel" aria-labelledby="checkout-title">
+            <h2 id="checkout-title">결제 시도별 진단 <span class="badge" id="checkout-count">—</span></h2>
+            <p class="sub" id="checkout-note"></p>
+            <div style="overflow-x:auto">
+                <table>
+                    <thead><tr><th>마지막 기록</th><th>OS</th><th>상품</th><th>시도 ID</th><th>마지막 확인 단계</th><th>토큰</th></tr></thead>
+                    <tbody id="checkout-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
         <section class="panel">
             <h2>퍼널 분석 <span class="badge" id="funnel-window">—</span></h2>
             <div class="funnel-bars" id="funnel-bars"></div>
@@ -749,6 +760,46 @@
             }
         }
 
+        function renderCheckout(data) {
+            const report = data.checkout_traces;
+            const rows = document.getElementById("checkout-rows");
+            rows.replaceChildren();
+            document.getElementById("checkout-count").textContent = report ? "최근 " + report.days + "일" : "Live 대기";
+            const note = document.getElementById("checkout-note");
+            if (!report) {
+                note.textContent = "운영 서버의 결제 기록을 기다리는 중입니다.";
+                return;
+            }
+            note.textContent = report.rows.length ? "최근 " + report.rows.length + "개 기록 · 시도 ID가 없는 구버전 기록은 개별 표시합니다." : "이 기간에 기록된 결제 시도가 없습니다.";
+            const labels = {
+                attempted: "버튼 클릭 · 스토어 호출 기록 없음", store_started: "스토어 호출 · 결과 기록 없음",
+                blocked: "스토어 호출 전 중단", cancelled: "사용자 취소", failed: "스토어 오류",
+                store_approved: "앱에서 구매 성공 관측 · 지급 미확인", checking_credit: "지급 상태 조회 · 지급 미확인",
+                credited: "서버 토큰 지급 확인", refunded: "환불 · 토큰 회수 확인",
+                grant_failed: "서버 지급 거절", ambiguous: "거래 연결 중복 · 확인 필요"
+            };
+            const reasons = {
+                connection_unavailable: "네트워크 연결 불가", product_unavailable: "상품을 불러오지 못함",
+                screen_closed: "결제 화면 닫힘", account_changed: "로그인 계정 변경",
+                no_email: "로그인 계정 정보 없음", revenuecat_login_failed: "결제 서비스 로그인 실패",
+                missing_transaction_id: "거래번호 없음", pending: "지급 대기", failed: "앱에서 실패 관측",
+                refunded: "앱에서 환불 관측", credited: "앱에서 지급 관측"
+            };
+            for (const row of report.rows) {
+                const line = document.createElement("tr");
+                const stage = (labels[row.stage] || row.stage) + (row.detail ? " · " + (reasons[row.detail] || row.detail) : "");
+                const os = {ios: "iOS", android: "Android"}[row.platform] || "미기록";
+                const amount = row.tokens == null ? "—" : Number(row.tokens).toLocaleString("ko-KR");
+                for (const value of [row.last_at.replace("T", " "), os, row.product || "—", row.attempt_id || "미기록",
+                    stage + (row.environment === "SANDBOX" ? " (스토어 테스트)" : ""), amount]) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    line.appendChild(cell);
+                }
+                rows.appendChild(line);
+            }
+        }
+
         function renderFunnel(data) {
             const fs = data.funnel_summary || {};
             document.getElementById("funnel-window").textContent =
@@ -993,6 +1044,7 @@
             }
             document.getElementById("data-source").textContent = srcLabel;
 
+            renderCheckout(data);
             renderFunnel(data);
 
             const notes = data.notes || {};
