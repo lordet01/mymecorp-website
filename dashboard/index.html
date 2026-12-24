@@ -502,7 +502,7 @@
         function nativeMoney(code, value) {
             if (!/^[A-Z]{3}$/.test(code) || value == null || !Number.isFinite(Number(value))) return "—";
             return new Intl.NumberFormat("en-US", { style: "currency", currency: code,
-                maximumFractionDigits: 6 }).format(Number(value));
+                maximumFractionDigits: code === "KRW" ? 0 : 6 }).format(Number(value));
         }
         function spendBreakdown(report, month) {
             return ["apple_ads", "google_ads"].map(function (id) {
