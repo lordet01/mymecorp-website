@@ -79,17 +79,40 @@ bindArrows('#looks',step=>showPage(page+step));
 swipe(one('.gallery'), step=>showPage(page+step));
 
 const viewer=one('#viewer'), film=one('#film'), video=one('#film video');
+const example=one('#example'), request=one('#request'), copyLine=one('#copy-line');
+const copyLabel=copyLine.textContent;
 let photos=[], position=0;
 function showPhoto(i) {
   position=wrap(i,photos.length);
   const item=photos[position], figure=one('.pictures figure:last-child');
   const compareMode=photos===prints;
   one('.pictures figure:first-child').hidden=!compareMode;
+  viewer.classList.toggle('with-line',!compareMode);
+  example.hidden=compareMode;
+  request.textContent=item.dataset.request || '';
+  copyLine.textContent=copyLabel;
   figure.querySelector('img').src=item.querySelector('img').src;
   figure.querySelector('figcaption').textContent=compareMode?item.textContent.trim():item.querySelector('img').alt;
   one('#viewer output').textContent=count(position,photos.length);
   if(!viewer.open) viewer.showModal();
 }
+copyLine.onclick=async()=>{
+  const text=request.textContent;
+  if(!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (request.textContent===text) copyLine.textContent=copyLine.dataset.done;
+  } catch {
+    // Some in-app browsers disable clipboard writes. Leave the exact line selected.
+    if(!viewer.open || request.textContent!==text) return;
+    const range=document.createRange();
+    range.selectNodeContents(request);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyLine.textContent=copyLine.dataset.manual;
+  }
+};
 function compare() {photos=prints;showPhoto(featured)}
 one('#compare').onclick=compare;
 cards.forEach(card=>card.onclick=()=>{photos=selection;showPhoto(photos.indexOf(card))});

@@ -9,10 +9,10 @@
     "hero": [
       "One selfie.",
       "Your best shot.",
-      "Choose a concept and see hair, outfit, background and makeup come together in one AI portrait.",
-      "Watch the film",
-      "Original selfie",
-      "AI examples with a fictional model"
+      "“Keep my hair as it is. Put me by the sea at sunset.” Pick a selfie, then say or type what you have in mind.",
+      "Watch the short film",
+      "Compare with selfie",
+      "AI portraits made from a fictional model’s selfie."
     ],
     "looks": [
       "Editorial",
@@ -20,34 +20,48 @@
       "Character",
       "Portrait",
       "All looks",
-      "Find your look"
+      "Which one feels like you?"
     ],
-    "tour": [
-      "Inside the studio",
-      "Choose one of three concepts or shuffle for a fresh set.",
-      "Keep the whole look or change individual details.",
-      "Try a new cut or hair color.",
-      "Pick a background and adjust its color.",
-      "Turn your photo into a character or a collectible figure.",
-      "Refine your portrait, save it or share it.",
-      "Revisit your original, result and style choices in My photos."
-    ],
+    "tour": {
+      "heading": "Start with a selfie",
+      "ideas": "Press and hold a suggestion for a closer look. See three more for free.",
+      "mix": "Just the white sweater? Use the sample outfit and keep your own hair, makeup and background.",
+      "hair": "Curious about a bob? Try a new cut or just change the color.",
+      "background": "For a clean profile photo, pick a plain backdrop and choose the color.",
+      "character": "What if you were a cat? Try an animal look or turn yourself into a figurine.",
+      "save": "Found your favorite? Save it to your photos or send it to a friend.",
+      "history": "Open My photos to see the original, the final shot and the choices behind it."
+    },
     "faq": [
-      "Can I describe what I want?",
-      "Yes. Type a short request or dictate it, then edit it before creating your portrait.",
-      "How much does a portrait cost?",
-      "Check the token cost and any available ad options in the app before you create.",
-      "Can I use an AI portrait for an ID?",
-      "AI portraits can differ from real life. Check official photo requirements before using one for an application."
+      [
+        "Which selfie should I use?",
+        "Face a window and hold the camera at eye level. Pick a clear shot that shows your whole face. A photo you already have works too."
+      ],
+      [
+        "What should I say?",
+        "Pick a look, tap the mic and try “Keep my bangs and give me a pale blue shirt.” You can also type or paste a line from the lookbook. Edit it before you make the photo."
+      ],
+      [
+        "Can I make a photo for free?",
+        "Browsing is free. When the ad option appears, watch the full ad to make one photo without spending tokens. If you use tokens, the app shows the cost before you start. Saving and sharing are free."
+      ],
+      [
+        "I left the screen. Where’s my photo?",
+        "Check My photos for progress. Open a finished shot to see it next to the original. Some older photos may be missing the details of your look."
+      ],
+      [
+        "Can I use the result for an ID?",
+        "An AI portrait can differ from your actual appearance. Check whether the issuing authority accepts AI images and what size and background it requires."
+      ]
     ],
     "cta": [
-      "Try it with your selfie.",
-      "Availability varies by platform and region.",
+      "What’s your first shot?",
+      "Available features vary by device and region.",
       "Previous",
       "Next",
       "Close",
       "More looks",
-      "AI examples",
+      "AI photo examples",
       "Download myme studio"
     ],
     "common": {
@@ -59,22 +73,48 @@
       "store.download": "Get the app",
       "footer.contact": "Need help or have a suggestion?<br>Email: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. All rights reserved."
+    },
+    "lookbook": {
+      "original": "Original selfie",
+      "hint": "Open a photo for a line you can try in the app.",
+      "label": "Choose a look in the app, then paste this into your request.",
+      "action": "Copy line",
+      "done": "Copied!",
+      "manual": "Text selected. Choose Copy.",
+      "requests": {
+        "tailored": "Dress me in a forest green suit, adjusting my cuff in the window light.",
+        "coast": "Show me leaning on a seaside railing at sunset in a cream shirt.",
+        "toy": "Make me a little figurine in pink headphones and a lilac jacket.",
+        "gallery": "Give me a soft smile and a white sweater in a bright art gallery.",
+        "night": "Have me glance back in an orange hoodie on a rain-slick street lit by neon.",
+        "lake": "Catch me smiling in an ivory sweater by a misty lake.",
+        "rabbit": "Turn me into a rabbit florist with a green apron and a bouquet.",
+        "garden": "Catch a big smile in a garden of sunlit tulips.",
+        "red": "Frame a close-up in a black off-the-shoulder top against deep red.",
+        "alley": "Show me in a camel coat on a winter walk past traditional Korean houses.",
+        "cat": "Turn me into a ginger tabby with my tail up on a sunny windowsill.",
+        "classic": "Take a front-facing portrait in a black blazer and white shirt against gray.",
+        "velvet": "Seat me in a black velvet dress with soft Christmas lights behind me.",
+        "duomo": "Put my hair up and give me a rust sweater on a rooftop overlooking terracotta domes.",
+        "figure": "Make a small figurine of me in a teal varsity jacket and sneakers against sky blue.",
+        "moody": "Light one side of my face with warm sunlight in a dark room."
+      }
     }
   },
   "ko": {
     "nav": [
       "룩북",
-      "사용 방법",
+      "앱 사용법",
       "자주 묻는 질문",
       "앱 다운로드"
     ],
     "hero": [
       "셀카 한 장,",
       "나만의 A컷.",
-      "콘셉트를 고르면 헤어, 의상, 배경, 메이크업이 어우러진 AI 인물 사진이 완성돼요.",
-      "소개 영상 보기",
-      "원본 셀카",
-      "가상 모델로 만든 AI 예시입니다"
+      "“머리는 그대로, 배경은 해 질 녘 바닷가로.” 셀카를 고르고, 원하는 장면을 말하거나 적어 보세요.",
+      "영상으로 보기",
+      "원본과 비교",
+      "가상 모델의 셀카로 만든 AI 예시예요."
     ],
     "looks": [
       "화보",
@@ -82,34 +122,48 @@
       "캐릭터",
       "프로필",
       "전체",
-      "내게 어울리는 룩 찾기"
+      "오늘은 어떤 나로?"
     ],
-    "tour": [
-      "스튜디오 둘러보기",
-      "세 가지 콘셉트 중 하나를 고르거나 섞어서 새 추천을 받아 보세요.",
-      "룩을 그대로 쓰거나 원하는 부분만 바꿔 보세요.",
-      "새로운 헤어스타일과 색상을 입혀 보세요.",
-      "배경을 고르고 색상도 조절해 보세요.",
-      "내 사진을 캐릭터나 피규어로 만들어 보세요.",
-      "사진을 다듬고 저장하거나 공유하세요.",
-      "내 사진에서 원본과 결과물, 선택한 스타일을 다시 확인하세요."
-    ],
+    "tour": {
+      "heading": "셀카로 시작해요",
+      "ideas": "마음에 드는 사진을 꾹 눌러 크게 보세요. 다른 세 장도 무료로 볼 수 있어요.",
+      "mix": "흰 니트만 입어 볼까요? 의상은 예시처럼, 나머지는 ‘원본 유지’로 두세요.",
+      "hair": "단발이 어울릴까요? 헤어에서 원하는 길이를 고르거나 머리색만 바꿔 보세요.",
+      "background": "깔끔한 프로필엔 단색 배경을 추천해요. 원하는 색도 직접 고를 수 있어요.",
+      "character": "내가 고양이라면? 캐릭터에서 동물이나 미니 피규어로 변신해 보세요.",
+      "save": "마음에 드는 한 컷은 앨범에 저장하거나 친구에게 바로 보내세요.",
+      "history": "‘내 사진’에서 원본과 완성 사진을 나란히 보고, 그때 고른 조합도 확인하세요."
+    },
     "faq": [
-      "원하는 느낌을 말로 설명해도 되나요?",
-      "네. 짧은 요청을 직접 쓰거나 말로 입력하고, 사진을 만들기 전에 수정할 수 있어요.",
-      "사진을 만들려면 얼마나 드나요?",
-      "사진을 만들기 전에 앱에서 필요한 토큰 수와 광고 시청 옵션을 확인할 수 있어요.",
-      "증명사진으로 쓸 수 있나요?",
-      "AI 결과는 실제 모습과 다를 수 있어요. 제출 전 해당 기관의 사진 규정을 확인하세요."
+      [
+        "어떤 셀카가 잘 나와요?",
+        "창가처럼 밝은 곳에서 카메라를 눈높이에 두세요. 얼굴 전체가 선명하게 나온 사진이 좋아요. 앨범에 그런 사진이 있다면 그걸로 시작해도 돼요."
+      ],
+      [
+        "원하는 느낌, 어떻게 말하면 될까요?",
+        "컨셉을 고른 뒤 마이크를 누르고 “머리는 그대로, 의상은 하늘색 셔츠로”라고 말해 보세요. 키보드로 직접 쓰거나 룩북에서 복사한 문장을 붙여 넣고 고쳐도 돼요."
+      ],
+      [
+        "무료로도 만들 수 있나요?",
+        "컨셉 구경은 무료예요. 광고 시청 옵션이 보이면 광고를 끝까지 보고 토큰 없이 한 장을 만들 수 있어요. 토큰으로 만들 땐 필요한 수량을 미리 확인할 수 있어요. 저장과 공유는 무료예요."
+      ],
+      [
+        "만드는 중에 화면을 닫았어요. 어디서 보죠?",
+        "‘내 사진’을 열면 진행 상황을 볼 수 있어요. 완성된 사진을 누르면 원본과 결과를 함께 볼 수 있어요. 예전 사진에는 선택한 조합이 남아 있지 않을 수 있어요."
+      ],
+      [
+        "증명사진으로 제출해도 될까요?",
+        "AI로 만든 사진은 실제 모습과 조금 다를 수 있어요. 제출할 곳에서 AI 사진을 받는지, 크기와 배경 규정은 어떤지 먼저 확인해 주세요."
+      ]
     ],
     "cta": [
-      "내 셀카로 시작해 보세요.",
-      "기능과 출시 시점은 플랫폼과 지역에 따라 달라요.",
+      "첫 컷은 어떤 모습일까요?",
+      "기기와 지역에 따라 이용할 수 있는 기능이 달라요.",
       "이전",
       "다음",
       "닫기",
       "더 많은 룩",
-      "AI 예시",
+      "AI 사진 예시",
       "myme studio 다운로드"
     ],
     "common": {
@@ -121,6 +175,32 @@
       "store.download": "앱 받기",
       "footer.contact": "도움이 필요하신가요?<br>문의: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. All rights reserved."
+    },
+    "lookbook": {
+      "original": "원본 셀카",
+      "hint": "사진을 눌러 앱에서 써 볼 문장을 복사해 보세요.",
+      "label": "앱에서 컨셉을 고른 뒤 요청란에 붙여 넣으세요.",
+      "action": "한 줄 복사",
+      "done": "복사했어요",
+      "manual": "문장을 꾹 눌러 복사해 주세요.",
+      "requests": {
+        "tailored": "짙은 초록색 정장을 입고 창가에서 소매를 정리하는 화보로 만들어 줘.",
+        "coast": "해 질 녘 바닷가 난간에 기대 선 모습으로, 셔츠는 크림색으로 해 줘.",
+        "toy": "피규어로 만들어 줘, 분홍 헤드폰을 씌우고 보라색 재킷을 입혀 줘.",
+        "gallery": "흰 니트를 입고 갤러리에서 살짝 웃는 프로필 사진으로 만들어 줘.",
+        "night": "네온이 비치는 비 온 뒤 골목에서 주황색 후드를 입고 뒤돌아보는 모습으로.",
+        "lake": "안개 낀 호숫가에서 아이보리 니트를 입고 자연스럽게 웃는 모습으로.",
+        "rabbit": "토끼로 의인화해 줘, 초록 앞치마를 두르고 꽃다발을 든 플로리스트처럼.",
+        "garden": "햇살 드는 튤립 정원에서 환하게 웃는 모습을 담아 줘.",
+        "red": "검은 오프숄더를 입은 클로즈업 화보로, 배경은 짙은 빨간색으로 해 줘.",
+        "alley": "한옥 골목에서 베이지 코트를 입고 찍은 겨울 여행 사진처럼 해 줘.",
+        "cat": "고양이로 동물화해 줘, 햇살 드는 창가에서 꼬리를 세운 주황색 줄무늬 고양이로.",
+        "classic": "검정 재킷에 흰 셔츠를 입은 정면 프로필로, 배경은 회색으로 해 줘.",
+        "velvet": "크리스마스 조명 앞에 검은 벨벳 원피스를 입고 앉아 있는 모습으로.",
+        "duomo": "붉은 돔 지붕이 보이는 테라스에서 올림머리에 벽돌색 니트를 입은 모습으로.",
+        "figure": "피규어로 만들어 줘, 청록색 야구 점퍼에 운동화를 신겨 줘, 배경은 하늘색으로.",
+        "moody": "어두운 방에서 얼굴 한쪽에만 따뜻한 햇살이 드는 인물 사진으로 만들어 줘."
+      }
     }
   },
   "ja": {
@@ -128,15 +208,15 @@
       "ルックブック",
       "使い方",
       "よくある質問",
-      "アプリを入手"
+      "ダウンロード"
     ],
     "hero": [
       "自撮り1枚で、",
       "最高の一枚を。",
-      "コンセプトを選ぶと、髪型、服、背景、メイクを組み合わせたAIポートレートが完成します。",
+      "「髪はそのまま、背景は夕暮れの海に」。自撮りを選んだら、思い描いた一枚を声や文字で伝えてみてください。",
       "動画を見る",
-      "元の自撮り",
-      "架空のモデルを使ったAIの作例です"
+      "自撮りと見比べる",
+      "架空のモデルの自撮りをもとにしたAI作例です。"
     ],
     "looks": [
       "雑誌風",
@@ -144,34 +224,48 @@
       "キャラクター",
       "ポートレート",
       "すべて",
-      "お気に入りのルックを探す"
+      "今日はどんな一枚に？"
     ],
-    "tour": [
-      "スタジオの使い方",
-      "3つの候補から選ぶか、シャッフルして新しい候補を表示します。",
-      "そのまま使うことも、一部だけ変えることもできます。",
-      "髪型や髪色を試してみましょう。",
-      "背景を選び、色を調整します。",
-      "写真をキャラクターやフィギュアに変えてみましょう。",
-      "仕上がりを調整し、保存またはシェアします。",
-      "マイフォトで元の写真、完成した写真、選んだスタイルを確認できます。"
-    ],
+    "tour": {
+      "heading": "自撮りから始めよう",
+      "ideas": "気になる写真は長押しで拡大。別の3枚も無料で見られます。",
+      "mix": "白いニットだけ試したい？ 服は見本に合わせて、髪もメイクも背景も元のままに。",
+      "hair": "ボブにしてみる？ 髪色だけでも雰囲気が変わります。",
+      "background": "すっきりしたプロフィール写真なら、無地の背景を選んで好きな色に。",
+      "character": "もしも自分が猫だったら？ 動物やミニフィギュアに変身してみましょう。",
+      "save": "お気に入りはスマホに保存。そのまま友だちにも送れます。",
+      "history": "「マイ写真」を開くと、元の写真と仕上がり、選んだ組み合わせを見返せます。"
+    },
     "faq": [
-      "希望を言葉で伝えられますか？",
-      "はい。短いリクエストを文字や音声で入力し、作成前に編集できます。",
-      "作成にはいくらかかりますか？",
-      "作成前に必要なトークン数や利用できる広告視聴のオプションをアプリで確認できます。",
-      "証明写真として使えますか？",
-      "AIによる仕上がりは実際と異なる場合があります。提出先の規定をご確認ください。"
+      [
+        "どんな自撮りがおすすめ？",
+        "窓辺など明るい場所で、カメラを目の高さに。顔全体がはっきり写っていれば、スマホにある写真でも大丈夫です。"
+      ],
+      [
+        "どう伝えたらいい？",
+        "見本を選んでマイクをタップ。「前髪はそのまま、シャツは水色に」のように話してみてください。文字で入力したり、ルックブックの例文を貼り付けたりして、作成前に書き直せます。"
+      ],
+      [
+        "無料で作れる？",
+        "見本は無料で見られます。広告を見て作るボタンが表示されたら、最後まで見るとトークンを使わずに1枚作れます。必要なトークン数は作成前に確認できます。保存と共有は無料です。"
+      ],
+      [
+        "途中で画面を閉じたら、どこで見られる？",
+        "「マイ写真」で進み具合を確認できます。完成した写真を開くと、元の写真と見比べられます。以前の写真には選んだ組み合わせが残っていない場合があります。"
+      ],
+      [
+        "証明写真として提出できる？",
+        "AIで作った写真は実際の見た目と異なることがあります。AI写真を使えるか、サイズや背景に指定があるかを提出先にご確認ください。"
+      ]
     ],
     "cta": [
-      "あなたの写真で試そう。",
-      "提供状況は端末や地域によって異なります。",
+      "最初の一枚、どうする？",
+      "使える機能は端末や地域によって異なります。",
       "前へ",
       "次へ",
       "閉じる",
       "もっと見る",
-      "AIの作例",
+      "AI作例",
       "myme studioをダウンロード"
     ],
     "common": {
@@ -183,6 +277,32 @@
       "store.download": "アプリを入手",
       "footer.contact": "お困りですか？<br>お問い合わせ: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. All rights reserved."
+    },
+    "lookbook": {
+      "original": "元の自撮り",
+      "hint": "写真を開くと、アプリで使えるリクエストの例が見られます。",
+      "label": "アプリで見本を選び、リクエスト欄に貼り付けてください。",
+      "action": "例文をコピー",
+      "done": "コピーしました",
+      "manual": "文章を選択しました。「コピー」を押してください。",
+      "requests": {
+        "tailored": "深緑のスーツで袖口を整えているところを、窓からの光で雑誌風に。",
+        "coast": "夕暮れの海辺で、クリーム色のシャツを着て手すりに寄りかかる姿に。",
+        "toy": "ピンクのヘッドホンと薄紫のジャケットを着けたミニフィギュアにして。",
+        "gallery": "明るいギャラリーで白いニットを着て、少しほほ笑むプロフィール写真に。",
+        "night": "雨上がりのネオン街で、オレンジのパーカーを着て振り返る姿に。",
+        "lake": "霧のかかった湖のほとりで、アイボリーのニットを着て自然に笑っているところを。",
+        "rabbit": "緑のエプロンを着て花束を抱えた、ウサギのお花屋さんにして。",
+        "garden": "日差しの中、チューリップに囲まれて思いきり笑っている写真に。",
+        "red": "深い赤の背景で、黒のオフショルダーを着た顔のアップに。",
+        "alley": "冬の韓屋通りをキャメルのコートで散策する旅の一枚に。",
+        "cat": "日当たりのいい窓辺でしっぽを立てた茶トラ猫にして。",
+        "classic": "グレーの背景に黒のジャケットと白いシャツで、正面からのプロフィール写真に。",
+        "velvet": "クリスマスの灯りを背に、黒いベルベットのワンピースで座っている姿に。",
+        "duomo": "赤いドーム屋根を望む屋上で、髪をまとめてレンガ色のニットを着た姿に。",
+        "figure": "水色の背景に、青緑のスタジャンとスニーカーのミニフィギュアを。",
+        "moody": "暗い部屋で顔の片側だけにあたたかい日が差すポートレートに。"
+      }
     }
   },
   "zh-cn": {
@@ -195,10 +315,10 @@
     "hero": [
       "一张自拍，",
       "专属你的大片。",
-      "选择一个主题，让发型、服装、背景和妆容在一张 AI 写真里自然融合。",
-      "观看短片",
-      "原始自拍",
-      "使用虚拟模特生成的 AI 示例"
+      "“发型不变，背景换成日落时的海边。” 选一张自拍，把你想拍的画面说出来，或打字告诉我们。",
+      "看短片",
+      "和自拍原图对比",
+      "这些 AI 示例基于虚拟模特的自拍制作。"
     ],
     "looks": [
       "时尚大片",
@@ -206,34 +326,48 @@
       "角色",
       "肖像",
       "全部",
-      "找到适合你的风格"
+      "今天想拍哪种风格？"
     ],
-    "tour": [
-      "走进工作室",
-      "从三个主题中选一个，或换一组看看。",
-      "保留整套造型，或只改你想改的细节。",
-      "试试新的发型或发色。",
-      "选择背景并调整颜色。",
-      "将照片变成卡通角色或收藏手办。",
-      "微调照片，然后保存或分享。",
-      "在“我的照片”中查看原图、成片和选择的风格。"
-    ],
+    "tour": {
+      "heading": "从一张自拍开始",
+      "ideas": "长按推荐图可以放大看。想换一批？还能免费再看三张。",
+      "mix": "只想试试白色针织衫？服装跟着示例走，发型、妆容和背景保留原样。",
+      "hair": "想试试短发？可以换个发型，也可以只换发色。",
+      "background": "想拍简洁的头像，选纯色背景，再挑一个喜欢的颜色。",
+      "character": "如果你是一只猫，会是什么模样？试试动物造型或迷你手办。",
+      "save": "选好最喜欢的一张，存到相册，或直接发给朋友。",
+      "history": "在“我的照片”里查看原图、成片和当时选的搭配。"
+    },
     "faq": [
-      "可以说出我想要的效果吗？",
-      "可以。用文字或语音输入简短要求，生成前还可以修改。",
-      "制作照片要花多少钱？",
-      "生成前可在应用内查看所需代币和可用的观看广告选项。",
-      "可以用作证件照吗？",
-      "AI 生成的照片可能与本人有差异。提交前请查看有关机构的照片要求。"
+      [
+        "什么样的自拍效果好？",
+        "在窗边等光线充足的地方，把镜头举到和眼睛一样高。选一张能看清整张脸的照片就好，相册里的照片也可以。"
+      ],
+      [
+        "我该怎么描述？",
+        "选好风格后，点麦克风说一句“保留我的刘海，把衬衫换成浅蓝色”。也可以打字，或从灵感图库复制一句粘贴过来，生成前还能再改。"
+      ],
+      [
+        "可以免费做一张吗？",
+        "浏览示例免费。如果看到观看广告的选项，看完一条广告就能免费做一张，不消耗代币。使用代币时，生成前会显示所需数量。保存和分享都免费。"
+      ],
+      [
+        "中途退出了，去哪里找照片？",
+        "在“我的照片”里可以看进度。完成后点开照片，就能对比原图和成片。部分旧照片可能没有保留搭配记录。"
+      ],
+      [
+        "能用来办证吗？",
+        "AI 照片可能和本人有差别。提交前，请向受理机构确认是否接受 AI 照片，以及尺寸和背景要求。"
+      ]
     ],
     "cta": [
-      "用你的自拍试试吧。",
-      "功能上线时间因平台和地区而异。",
+      "第一张想怎么拍？",
+      "可用功能因设备和地区而异。",
       "上一张",
       "下一张",
       "关闭",
       "更多造型",
-      "AI 示例",
+      "AI 照片示例",
       "下载 myme studio"
     ],
     "common": {
@@ -245,6 +379,32 @@
       "store.download": "下载应用",
       "footer.contact": "需要帮助或有建议？<br>邮箱：<a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. 保留所有权利。"
+    },
+    "lookbook": {
+      "original": "自拍原图",
+      "hint": "点开照片，复制一句到应用里试试。",
+      "label": "在应用里选好风格，把这句话粘贴到输入框。",
+      "action": "复制描述",
+      "done": "已复制",
+      "manual": "已选中文字，请点“复制”。",
+      "requests": {
+        "tailored": "穿一身墨绿色西装，在窗边的自然光下整理袖口，拍出杂志感。",
+        "coast": "穿米白色衬衫，靠在海边的栏杆上，身后是日落。",
+        "toy": "把我做成戴粉色耳机、穿淡紫色夹克的迷你手办。",
+        "gallery": "穿白色针织衫，在明亮的画廊里微笑，拍一张头像。",
+        "night": "穿橙色连帽衫，在雨后映着霓虹灯的街头回头看镜头。",
+        "lake": "穿象牙白毛衣，在薄雾笼罩的湖边自然地笑。",
+        "rabbit": "把我变成系着绿色围裙、抱着花束的兔子花艺师。",
+        "garden": "在洒满阳光的郁金香花园里，拍下我灿烂的笑容。",
+        "red": "穿黑色露肩上衣，以深红色为背景拍一张特写。",
+        "alley": "穿驼色大衣漫步在冬日的韩屋小巷，像旅行随拍。",
+        "cat": "把我变成一只在窗台上晒太阳、尾巴翘得高高的橘猫。",
+        "classic": "灰色背景、黑色西装外套、白衬衫，正面拍一张职业头像。",
+        "velvet": "穿黑色丝绒连衣裙坐着，身后的圣诞灯光柔和朦胧。",
+        "duomo": "把头发盘起来，穿着砖红色毛衣站在能看见红色穹顶的天台上。",
+        "figure": "把我做成穿蓝绿色棒球夹克和运动鞋的迷你手办，背景用天蓝色。",
+        "moody": "房间里光线偏暗，让暖阳只照在我脸的一侧。"
+      }
     }
   },
   "zh-tw": {
@@ -257,10 +417,10 @@
     "hero": [
       "一張自拍，",
       "專屬你的美照。",
-      "選個主題，讓髮型、服裝、背景與妝容自然融合成一張 AI 人像照。",
-      "觀看短片",
-      "原始自拍",
-      "以虛擬模特兒製作的 AI 範例"
+      "「髮型照舊，背景換成黃昏的海邊。」挑一張自拍，用說的或打字都能描述你想拍的畫面。",
+      "看短片",
+      "跟原圖比一比",
+      "這些 AI 範例是用虛擬模特兒的自拍製作的。"
     ],
     "looks": [
       "時尚大片",
@@ -268,34 +428,48 @@
       "角色",
       "人像",
       "全部",
-      "找到適合你的風格"
+      "今天想拍哪種風格？"
     ],
-    "tour": [
-      "探索工作室",
-      "從三個主題中選一個，或換一組看看。",
-      "保留整體造型，或只更改喜歡的細節。",
-      "試試新髮型或髮色。",
-      "選擇背景並調整顏色。",
-      "將照片變成卡通角色或收藏公仔。",
-      "微調照片後儲存或分享。",
-      "在「我的照片」中查看原圖、成品和已選風格。"
-    ],
+    "tour": {
+      "heading": "從一張自拍開始",
+      "ideas": "長按推薦照片就能放大看。還沒挑到喜歡的？免費再看三張。",
+      "mix": "只想試穿白色針織衫？服裝跟著範例走，髮型、妝容和背景保留原樣。",
+      "hair": "想試試短髮嗎？可以換個髮型，也可以只換髮色。",
+      "background": "想拍張俐落的大頭照，選純色背景，再挑個喜歡的顏色。",
+      "character": "如果你是一隻貓，會長什麼樣子？試試動物造型或迷你公仔。",
+      "save": "找到最喜歡的一張，就存進相簿，或直接傳給朋友。",
+      "history": "到「我的照片」回顧原圖、完成的照片和當時選的搭配。"
+    },
     "faq": [
-      "可以說出想要的效果嗎？",
-      "可以。透過文字或語音輸入簡短需求，製作前還能修改。",
-      "製作一張照片要多少錢？",
-      "製作前可在 App 中查看所需代幣及可用的觀看廣告選項。",
-      "可以當作證件照嗎？",
-      "AI 生成的照片可能與本人有差異。提交前請確認相關機構的照片規定。"
+      [
+        "怎樣的自拍最適合？",
+        "在窗邊等光線充足的地方，把鏡頭拿到跟眼睛一樣高的位置。整張臉都拍得清楚就好，相簿裡的照片也可以。"
+      ],
+      [
+        "該怎麼說才好？",
+        "選好風格，點麥克風說「瀏海保留，襯衫換成淺藍色」。也可以打字，或從靈感圖庫複製一句貼上，製作前還能再改。"
+      ],
+      [
+        "可以免費做一張嗎？",
+        "瀏覽範例是免費的。看到觀看廣告的選項時，完整看完一則廣告就能做一張，不必花代幣。使用代幣時，製作前會顯示所需數量。儲存和分享都免費。"
+      ],
+      [
+        "剛剛關掉畫面，去哪裡找照片？",
+        "到「我的照片」看進度。完成後點開照片，就能和原圖比一比。較早的照片可能沒有保留搭配紀錄。"
+      ],
+      [
+        "能當證件照使用嗎？",
+        "AI 照片可能和本人有些差異。送件前，請先向受理單位確認是否接受 AI 照片，以及尺寸和背景的規定。"
+      ]
     ],
     "cta": [
-      "用你的自拍試試吧。",
-      "功能與推出時間因平台和地區而異。",
+      "第一張想怎麼拍？",
+      "可用的功能會因裝置和地區而異。",
       "上一張",
       "下一張",
       "關閉",
       "更多造型",
-      "AI 範例",
+      "AI 照片範例",
       "下載 myme studio"
     ],
     "common": {
@@ -307,6 +481,32 @@
       "store.download": "下載應用程式",
       "footer.contact": "需要幫助或有建議？<br>信箱：<a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. 保留所有權利。"
+    },
+    "lookbook": {
+      "original": "自拍原圖",
+      "hint": "點開照片，就能看到可以貼進 App 的範例句。",
+      "label": "在 App 選好風格，再把這句話貼進輸入欄。",
+      "action": "複製例句",
+      "done": "複製好了",
+      "manual": "已選取文字，請點「複製」。",
+      "requests": {
+        "tailored": "穿墨綠色西裝，在窗邊的自然光下整理袖口，拍出雜誌感。",
+        "coast": "穿米白色襯衫，靠著海邊的欄杆，身後是夕陽。",
+        "toy": "把我做成戴粉紅色耳機、穿淡紫色外套的迷你公仔。",
+        "gallery": "穿白色針織衫，在明亮的藝廊微笑，拍一張大頭照。",
+        "night": "穿橘色帽T，在雨後映著霓虹燈的街上回頭看鏡頭。",
+        "lake": "穿象牙白毛衣，在起霧的湖邊自然地笑。",
+        "rabbit": "把我變成繫著綠色圍裙、抱著花束的兔子花藝師。",
+        "garden": "在灑滿陽光的鬱金香花園裡，拍下我燦爛的笑容。",
+        "red": "穿黑色露肩上衣，搭配深紅色背景，拍張特寫。",
+        "alley": "穿駝色大衣漫步在冬天的韓屋巷弄裡，像旅行時的隨拍。",
+        "cat": "把我變成一隻在窗臺上曬太陽、尾巴翹得高高的橘貓。",
+        "classic": "灰色背景、黑色西裝外套配白襯衫，從正面拍一張專業形象照。",
+        "velvet": "穿黑色絲絨洋裝坐著，背後是柔和的聖誕燈光。",
+        "duomo": "把頭髮盤起來，穿磚紅色毛衣站在看得見紅色圓頂的屋頂露臺。",
+        "figure": "把我做成穿藍綠色棒球外套和球鞋的迷你公仔，搭配天藍色背景。",
+        "moody": "在光線昏暗的房間裡，讓暖陽只照亮半邊臉。"
+      }
     }
   },
   "de": {
@@ -319,10 +519,10 @@
     "hero": [
       "Ein Selfie.",
       "Dein bestes Bild.",
-      "Wähle ein Konzept. Frisur, Outfit, Hintergrund und Make-up ergeben zusammen dein KI-Porträt.",
-      "Film ansehen",
-      "Originalfoto",
-      "KI-Beispiele mit einem fiktiven Model"
+      "„Lass meine Haare so und zeig mich bei Sonnenuntergang am Meer.“ Wähle ein Selfie und sag oder schreib, wie du dir dein Foto vorstellst.",
+      "Video ansehen",
+      "Selfie vergleichen",
+      "KI-Beispiele mit dem Selfie eines fiktiven Models."
     ],
     "looks": [
       "Editorial",
@@ -330,29 +530,43 @@
       "Figur",
       "Porträt",
       "Alle Looks",
-      "Finde deinen Look"
+      "Was passt heute zu dir?"
     ],
-    "tour": [
-      "So geht’s im Studio",
-      "Wähle eines von drei Konzepten oder mische die Vorschläge neu.",
-      "Übernimm den ganzen Look oder ändere einzelne Details.",
-      "Probiere einen neuen Haarschnitt oder eine andere Farbe.",
-      "Wähle einen Hintergrund und passe die Farbe an.",
-      "Verwandle dein Foto in eine Comic- oder Sammelfigur.",
-      "Verfeinere dein Porträt, speichere oder teile es.",
-      "Unter „Meine Fotos“ findest du das Original, das Ergebnis und deine Auswahl."
-    ],
+    "tour": {
+      "heading": "Los geht’s mit einem Selfie",
+      "ideas": "Halte ein Bild gedrückt, um es zu vergrößern. Drei weitere Ideen gibt’s kostenlos.",
+      "mix": "Du möchtest nur den weißen Pulli? Wähle das Outfit der Vorlage und behalte den Rest vom Selfie.",
+      "hair": "Lust auf einen Bob? Probiere einen neuen Schnitt aus oder ändere nur die Haarfarbe.",
+      "background": "Für ein schlichtes Profilbild wählst du einen einfarbigen Hintergrund in deiner Wunschfarbe.",
+      "character": "Wie wär’s als Katze? Entdecke dein tierisches Ich oder werde zur Miniaturfigur.",
+      "save": "Lieblingsbild gefunden? Speichere es auf deinem Handy oder schick es direkt weiter.",
+      "history": "Unter „Meine Fotos“ findest du das Original, das Ergebnis und deine Auswahl."
+    },
     "faq": [
-      "Kann ich meinen Wunsch beschreiben?",
-      "Ja. Tippe oder diktiere einen kurzen Wunsch und bearbeite ihn vor der Erstellung.",
-      "Was kostet ein Porträt?",
-      "Die App zeigt vorab den Preis in Tokens und verfügbare Optionen zum Ansehen von Werbung.",
-      "Eignet sich ein KI-Porträt für einen Ausweis?",
-      "KI-Bilder können vom tatsächlichen Aussehen abweichen. Prüfe vorher die amtlichen Fotovorgaben."
+      [
+        "Welches Selfie eignet sich am besten?",
+        "Schau zum Fenster und halte die Kamera auf Augenhöhe. Wichtig ist, dass dein ganzes Gesicht scharf zu sehen ist. Ein Foto aus deiner Galerie geht auch."
+      ],
+      [
+        "Wie beschreibe ich meine Idee?",
+        "Wähle einen Look, tippe aufs Mikrofon und sag „Lass meinen Pony so und gib mir ein hellblaues Hemd“. Du kannst auch selbst tippen oder einen Satz aus dem Lookbook einfügen. Vor dem Erstellen kannst du den Text noch ändern."
+      ],
+      [
+        "Kann ich kostenlos ein Foto erstellen?",
+        "Die Beispiele kannst du kostenlos ansehen. Wenn die Werbeoption erscheint, schau dir die Werbung bis zum Ende an. So erstellst du ein Foto ohne Token. Bei der anderen Option siehst du die benötigten Token vorab. Speichern und Teilen sind kostenlos."
+      ],
+      [
+        "Ich habe die Ansicht geschlossen. Wo ist mein Bild?",
+        "Unter „Meine Fotos“ siehst du den Fortschritt. Öffne das fertige Bild, um es mit dem Original zu vergleichen. Bei älteren Bildern fehlen manchmal die Angaben zum Look."
+      ],
+      [
+        "Kann ich das Bild für einen Ausweis verwenden?",
+        "Ein KI-Bild kann von deinem tatsächlichen Aussehen abweichen. Erkundige dich bei der zuständigen Stelle, ob sie KI-Bilder akzeptiert und welche Vorgaben für Größe und Hintergrund gelten."
+      ]
     ],
     "cta": [
-      "Probier es mit deinem Selfie.",
-      "Die Verfügbarkeit hängt von Plattform und Region ab.",
+      "Welches Bild probierst du zuerst?",
+      "Die Funktionen können je nach Gerät und Region variieren.",
       "Zurück",
       "Weiter",
       "Schließen",
@@ -369,6 +583,32 @@
       "store.download": "App herunterladen",
       "footer.contact": "Brauchst du Hilfe oder hast einen Vorschlag?<br>E-Mail: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. Alle Rechte vorbehalten."
+    },
+    "lookbook": {
+      "original": "Originalselfie",
+      "hint": "Öffne ein Bild und kopiere den Satz für die App.",
+      "label": "Wähle in der App einen Look und füge den Satz ins Textfeld ein.",
+      "action": "Satz kopieren",
+      "done": "Kopiert!",
+      "manual": "Text markiert. Wähle „Kopieren“.",
+      "requests": {
+        "tailored": "Zeig mich im dunkelgrünen Anzug, wie ich im Fensterlicht meine Manschette richte.",
+        "coast": "Ich lehne im cremefarbenen Hemd am Geländer über dem Meer, die Sonne geht unter.",
+        "toy": "Mach aus mir eine kleine Figur mit rosa Kopfhörern und einer fliederfarbenen Jacke.",
+        "gallery": "Ein Profilfoto im weißen Pulli mit einem leichten Lächeln in einer hellen Kunstgalerie.",
+        "night": "Ich blicke im orangefarbenen Hoodie zurück, auf der nassen Straße spiegelt sich Neonlicht.",
+        "lake": "Zeig mich lächelnd im elfenbeinfarbenen Strickpulli an einem nebligen See.",
+        "rabbit": "Mach aus mir einen Hasen im Blumenladen mit grüner Schürze und Blumenstrauß.",
+        "garden": "Zeig mein schönstes Lachen zwischen Tulpen in einem sonnigen Garten.",
+        "red": "Eine Nahaufnahme im schulterfreien schwarzen Top vor tiefrotem Hintergrund.",
+        "alley": "Ein Winterspaziergang im camelfarbenen Mantel zwischen traditionellen koreanischen Häusern.",
+        "cat": "Mach mich zum rot getigerten Kätzchen mit erhobenem Schwanz am sonnigen Fenster.",
+        "classic": "Ein Porträt von vorn in schwarzem Blazer und weißem Hemd vor grauem Hintergrund.",
+        "velvet": "Zeig mich sitzend im schwarzen Samtkleid vor warmen Weihnachtslichtern.",
+        "duomo": "Steck meine Haare hoch und zeig mich im rostroten Pulli auf einer Dachterrasse mit Blick auf rote Kuppeln.",
+        "figure": "Mach aus mir eine kleine Figur in petrolfarbener Collegejacke und Sneakern vor himmelblauem Hintergrund.",
+        "moody": "In einem dunklen Raum fällt warmes Sonnenlicht nur auf eine Gesichtshälfte."
+      }
     }
   },
   "fr": {
@@ -381,10 +621,10 @@
     "hero": [
       "Un selfie.",
       "Votre meilleur cliché.",
-      "Choisissez un concept et associez coiffure, tenue, décor et maquillage dans un même portrait IA.",
-      "Voir le film",
-      "Selfie original",
-      "Exemples créés par IA avec un modèle fictif"
+      "« Garde ma coiffure et emmène-moi au bord de la mer au soleil couchant. » Choisissez un selfie, puis dictez ou écrivez votre idée.",
+      "Voir la vidéo",
+      "Comparer au selfie",
+      "Exemples créés par IA à partir du selfie d’un modèle fictif."
     ],
     "looks": [
       "Mode",
@@ -392,34 +632,48 @@
       "Personnage",
       "Portrait",
       "Tous",
-      "Trouvez votre style"
+      "Quel style vous tente ?"
     ],
-    "tour": [
-      "Dans le studio",
-      "Choisissez parmi trois concepts ou demandez trois nouvelles suggestions.",
-      "Gardez le style proposé ou modifiez quelques détails.",
-      "Essayez une coupe ou une couleur de cheveux.",
-      "Choisissez un décor et ajustez sa couleur.",
-      "Transformez votre photo en personnage ou en figurine.",
-      "Retouchez votre portrait, enregistrez-le ou partagez-le.",
-      "Retrouvez l’original, le résultat et vos choix dans Mes photos."
-    ],
+    "tour": {
+      "heading": "Tout part d’un selfie",
+      "ideas": "Appuyez longuement sur une photo pour l’agrandir. Découvrez trois autres idées gratuitement.",
+      "mix": "Juste le pull blanc ? Gardez la tenue du modèle et reprenez le reste de votre selfie.",
+      "hair": "Envie d’un carré ? Essayez une coupe ou changez simplement la couleur.",
+      "background": "Pour une photo de profil sobre, choisissez un fond uni dans la couleur de votre choix.",
+      "character": "Et si vous étiez un chat ? Imaginez-vous en animal ou en figurine miniature.",
+      "save": "Un coup de cœur ? Enregistrez la photo sur votre téléphone ou envoyez-la à un proche.",
+      "history": "Dans votre historique, retrouvez le selfie, la photo finale et les options choisies."
+    },
     "faq": [
-      "Puis-je décrire mes envies ?",
-      "Oui. Écrivez ou dictez une courte demande et modifiez-la avant de créer le portrait.",
-      "Combien coûte un portrait ?",
-      "L’application indique le coût en jetons et les éventuelles options de visionnage publicitaire avant la création.",
-      "Puis-je utiliser le portrait pour une pièce d’identité ?",
-      "Un portrait IA peut différer de votre apparence. Vérifiez les exigences officielles avant toute démarche."
+      [
+        "Quel selfie choisir ?",
+        "Placez-vous face à une fenêtre, l’appareil à hauteur des yeux. Choisissez une photo nette où l’on voit tout votre visage. Une photo de votre galerie convient aussi."
+      ],
+      [
+        "Comment décrire mon idée ?",
+        "Choisissez un style, touchez le micro et dites « Garde ma frange et mets-moi une chemise bleu clair ». Vous pouvez aussi écrire votre idée ou coller une phrase du lookbook et la modifier avant de créer la photo."
+      ],
+      [
+        "Puis-je créer une photo gratuitement ?",
+        "Les exemples sont en libre accès. Si l’option apparaît, regardez une publicité en entier pour créer une photo sans dépenser de jetons. Si vous préférez les jetons, leur nombre est indiqué avant de commencer. Enregistrer et partager la photo est gratuit."
+      ],
+      [
+        "J’ai quitté l’écran. Où est ma photo ?",
+        "Consultez l’avancement dans la rubrique de vos photos. Une fois la photo prête, ouvrez-la pour la comparer à l’original. Les options choisies ne sont pas toujours disponibles pour les anciennes photos."
+      ],
+      [
+        "Puis-je l’utiliser pour une pièce d’identité ?",
+        "Une photo créée par IA peut différer de votre apparence réelle. Vérifiez auprès de l’organisme si les photos générées par IA sont acceptées et quel format et quel fond sont requis."
+      ]
     ],
     "cta": [
-      "Essayez avec votre selfie.",
-      "La disponibilité varie selon la plateforme et le pays.",
+      "Par quelle photo commencer ?",
+      "Les fonctionnalités varient selon l’appareil et la région.",
       "Précédent",
       "Suivant",
       "Fermer",
       "Autres styles",
-      "Exemples IA",
+      "Exemples de photos IA",
       "Télécharger myme studio"
     ],
     "common": {
@@ -431,11 +685,37 @@
       "store.download": "Télécharger l’application",
       "footer.contact": "Besoin d’aide ou une suggestion ?<br>E-mail : <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. Tous droits réservés."
+    },
+    "lookbook": {
+      "original": "Selfie d’origine",
+      "hint": "Ouvrez une photo pour copier une phrase à essayer dans l’appli.",
+      "label": "Choisissez un style dans l’appli et collez la phrase dans le champ de texte.",
+      "action": "Copier la phrase",
+      "done": "Phrase copiée !",
+      "manual": "Texte sélectionné. Touchez « Copier ».",
+      "requests": {
+        "tailored": "Montre-moi en costume vert sapin, en train d’ajuster ma manche à la lumière de la fenêtre.",
+        "coast": "Je porte une chemise crème et je m’appuie sur une rambarde face à la mer au coucher du soleil.",
+        "toy": "Fais de moi une figurine avec un casque audio rose et une veste lilas.",
+        "gallery": "Une photo de profil dans une galerie d’art lumineuse, en pull blanc, avec un léger sourire.",
+        "night": "Je me retourne en sweat orange dans une rue mouillée où se reflètent les néons.",
+        "lake": "Un sourire naturel en pull ivoire au bord d’un lac dans la brume.",
+        "rabbit": "Transforme-moi en lapin fleuriste avec un tablier vert et un bouquet entre les pattes.",
+        "garden": "Un grand sourire au milieu d’un jardin de tulipes ensoleillé.",
+        "red": "Un gros plan en haut noir à épaules dénudées sur un fond rouge profond.",
+        "alley": "Une balade d’hiver en manteau camel dans une ruelle bordée de maisons coréennes traditionnelles.",
+        "cat": "Transforme-moi en chat roux tigré, la queue en l’air sur le rebord d’une fenêtre au soleil.",
+        "classic": "Un portrait de face en veste noire et chemise blanche sur fond gris.",
+        "velvet": "Fais-moi poser en robe de velours noir devant des lumières de Noël.",
+        "duomo": "Un chignon et un pull couleur brique sur une terrasse avec vue sur les dômes en terre cuite.",
+        "figure": "Fais de moi une figurine en blouson universitaire bleu canard et baskets sur fond bleu ciel.",
+        "moody": "Dans une pièce sombre, un rayon de soleil chaud éclaire un seul côté de mon visage."
+      }
     }
   },
   "es": {
     "nav": [
-      "Galería",
+      "Galería de ideas",
       "Cómo funciona",
       "Preguntas",
       "Descargar"
@@ -443,10 +723,10 @@
     "hero": [
       "Un selfie.",
       "Tu mejor foto.",
-      "Elige un concepto y combina peinado, ropa, fondo y maquillaje en un retrato con IA.",
+      "«Déjame el pelo como está y ponme junto al mar al atardecer». Elige un selfie y cuenta tu idea de viva voz o por escrito.",
       "Ver el vídeo",
-      "Selfie original",
-      "Ejemplos de IA con una modelo ficticia"
+      "Comparar con el selfie",
+      "Ejemplos creados con IA a partir del selfie de una modelo virtual."
     ],
     "looks": [
       "Editorial",
@@ -454,34 +734,48 @@
       "Personajes",
       "Retratos",
       "Todos",
-      "Encuentra tu estilo"
+      "¿Cómo te ves hoy?"
     ],
-    "tour": [
-      "Dentro del estudio",
-      "Elige uno de tres conceptos o pide otras tres propuestas.",
-      "Conserva todo el estilo o cambia detalles concretos.",
-      "Prueba otro corte o color de pelo.",
-      "Elige un fondo y ajusta su color.",
-      "Convierte tu foto en un personaje o una figura de colección.",
-      "Retoca tu retrato, guárdalo o compártelo.",
-      "En Mis fotos encontrarás el original, el resultado y tus elecciones."
-    ],
+    "tour": {
+      "heading": "Todo empieza con un selfie",
+      "ideas": "Mantén pulsada una foto para ampliarla. Puedes ver tres ideas más gratis.",
+      "mix": "¿Solo quieres el jersey blanco? Elige la ropa del ejemplo y conserva el resto de tu selfie.",
+      "hair": "¿Te apetece una media melena? Prueba otro corte o cambia solo el color.",
+      "background": "Para una foto de perfil sencilla, elige un fondo liso y dale el color que quieras.",
+      "character": "¿Y si fueras un gato? Prueba un personaje animal o una figurita en miniatura.",
+      "save": "¿Ya tienes favorita? Guárdala en la galería o envíasela a alguien.",
+      "history": "En Mis fotos verás la foto original, el resultado y la combinación que elegiste."
+    },
     "faq": [
-      "¿Puedo describir lo que quiero?",
-      "Sí. Escribe o dicta una petición breve y edítala antes de crear tu retrato.",
-      "¿Cuánto cuesta un retrato?",
-      "Antes de crear la imagen, la app muestra el coste en tokens y las opciones disponibles para ver anuncios.",
-      "¿Puedo usar un retrato de IA como foto de identificación?",
-      "Las imágenes de IA pueden diferir de tu aspecto real. Consulta los requisitos oficiales antes de usarlas."
+      [
+        "¿Qué selfie elijo?",
+        "Ponte de cara a una ventana, con la cámara a la altura de los ojos. Busca una foto nítida en la que se vea toda la cara. También vale una que ya tengas en la galería."
+      ],
+      [
+        "¿Cómo explico lo que quiero?",
+        "Elige un estilo, toca el micrófono y di «Déjame el flequillo y ponme una camisa azul claro». También puedes escribir o pegar una frase de la galería de ideas y retocarla antes de crear la foto."
+      ],
+      [
+        "¿Puedo crear una foto gratis?",
+        "Ver los ejemplos es gratis. Si aparece la opción de ver un anuncio, míralo hasta el final para crear una foto sin gastar fichas. Si usas fichas, verás cuántas necesitas antes de empezar. Guardar y compartir es gratis."
+      ],
+      [
+        "He cerrado la pantalla. ¿Dónde está mi foto?",
+        "En Mis fotos puedes seguir el progreso. Cuando esté lista, ábrela para compararla con la original. Es posible que en las fotos más antiguas falten los detalles del estilo."
+      ],
+      [
+        "¿Sirve para un documento oficial?",
+        "Una foto creada con IA puede diferir de tu aspecto real. Antes de presentarla, consulta si el organismo acepta imágenes de IA y qué tamaño y fondo exige."
+      ]
     ],
     "cta": [
-      "Pruébalo con tu selfie.",
-      "La disponibilidad depende de la plataforma y la región.",
+      "¿Qué foto te apetece probar?",
+      "Las funciones disponibles dependen del dispositivo y la región.",
       "Anterior",
       "Siguiente",
       "Cerrar",
       "Más estilos",
-      "Ejemplos de IA",
+      "Fotos de ejemplo con IA",
       "Descargar myme studio"
     ],
     "common": {
@@ -493,11 +787,37 @@
       "store.download": "Descargar la app",
       "footer.contact": "¿Necesitas ayuda o tienes una sugerencia?<br>Correo: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. Todos los derechos reservados."
+    },
+    "lookbook": {
+      "original": "Selfie original",
+      "hint": "Abre una foto y copia la frase para probarla en la app.",
+      "label": "Elige un estilo en la app y pega esta frase en tu petición.",
+      "action": "Copiar frase",
+      "done": "¡Copiada!",
+      "manual": "Texto seleccionado. Pulsa Copiar.",
+      "requests": {
+        "tailored": "Ponme un traje verde botella, ajustándome el puño de la camisa junto a una ventana.",
+        "coast": "Con camisa de color crema, apoyándome en una barandilla junto al mar al atardecer.",
+        "toy": "Haz una figurita de mí con auriculares rosas y chaqueta lila.",
+        "gallery": "Quiero una foto de perfil con un jersey blanco y una leve sonrisa en una galería de arte.",
+        "night": "Haz que mire atrás con una sudadera naranja en una calle mojada con luces de neón.",
+        "lake": "Retrátame sonriendo con un jersey marfil junto a un lago con niebla.",
+        "rabbit": "Conviérteme en un conejo florista con delantal verde y un ramo de flores.",
+        "garden": "Captura mi sonrisa en un jardín de tulipanes al sol.",
+        "red": "Un primer plano con un top negro de hombros descubiertos sobre un fondo rojo intenso.",
+        "alley": "Ponme un abrigo camel en un paseo de invierno entre casas tradicionales coreanas.",
+        "cat": "Conviérteme en un gato atigrado naranja con la cola en alto en una ventana soleada.",
+        "classic": "Un retrato de frente con americana negra y camisa blanca sobre fondo gris.",
+        "velvet": "Ponme un vestido de terciopelo negro y siéntame delante de unas luces de Navidad.",
+        "duomo": "Recógeme el pelo y ponme un jersey teja en una azotea con vistas a las cúpulas rojizas.",
+        "figure": "Haz una figurita de mí con chaqueta universitaria verde azulado y zapatillas sobre fondo celeste.",
+        "moody": "En una habitación oscura, ilumina solo un lado de mi cara con la luz cálida del sol."
+      }
     }
   },
   "pt": {
     "nav": [
-      "Galeria",
+      "Galeria de ideias",
       "Como funciona",
       "Dúvidas",
       "Baixar o app"
@@ -505,10 +825,10 @@
     "hero": [
       "Uma selfie.",
       "Sua melhor foto.",
-      "Escolha um conceito e combine cabelo, roupa, fundo e maquiagem em um retrato com IA.",
+      "“Deixa meu cabelo assim e me coloca na praia ao pôr do sol.” Escolha uma selfie e conte sua ideia por voz ou por escrito.",
       "Ver o vídeo",
-      "Selfie original",
-      "Exemplos de IA com modelo fictícia"
+      "Comparar com a selfie",
+      "Exemplos de IA feitos com a selfie de uma modelo virtual."
     ],
     "looks": [
       "Editorial",
@@ -516,34 +836,48 @@
       "Personagem",
       "Retrato",
       "Todos",
-      "Encontre seu estilo"
+      "Qual é a sua cara hoje?"
     ],
-    "tour": [
-      "Explore o estúdio",
-      "Escolha uma das três sugestões ou embaralhe para ver outras.",
-      "Use o visual completo ou ajuste só os detalhes que quiser.",
-      "Experimente outro corte ou outra cor de cabelo.",
-      "Escolha um fundo e ajuste a cor.",
-      "Transforme sua foto em um personagem ou boneco colecionável.",
-      "Retoque o retrato, salve ou compartilhe.",
-      "Em Minhas fotos, veja o original, o resultado e suas escolhas."
-    ],
+    "tour": {
+      "heading": "Comece com uma selfie",
+      "ideas": "Toque e segure para ver a foto de perto. Quer outras ideias? Veja mais três de graça.",
+      "mix": "Gostou da blusa branca? Use a roupa do exemplo e mantenha o cabelo, a maquiagem e o fundo da selfie.",
+      "hair": "Que tal um corte chanel? Dá para mudar o corte ou só a cor do cabelo.",
+      "background": "Para destacar o rosto, escolha um fundo liso na sua cor favorita.",
+      "character": "E se você fosse um gato? Vire um bichinho ou um boneco em miniatura.",
+      "save": "Achou a sua favorita? Salve na galeria ou mande para alguém.",
+      "history": "Em Minhas fotos, reveja a original, o resultado e a combinação que você escolheu."
+    },
     "faq": [
-      "Posso descrever o que quero?",
-      "Sim. Digite ou dite um pedido curto e edite o texto antes de criar o retrato.",
-      "Quanto custa um retrato?",
-      "O app mostra o custo em tokens e as opções disponíveis para assistir a anúncios antes de criar a foto.",
-      "Posso usar o retrato em documentos?",
-      "O resultado da IA pode ser diferente da sua aparência. Confira os requisitos oficiais antes de usar a foto."
+      [
+        "Qual selfie fica melhor?",
+        "Fique de frente para uma janela e deixe a câmera na altura dos olhos. Escolha uma foto nítida que mostre o rosto inteiro. Pode ser uma que já está na sua galeria."
+      ],
+      [
+        "Como peço o que eu quero?",
+        "Escolha um estilo, toque no microfone e diga “Mantém minha franja e coloca uma camisa azul-clara”. Você também pode digitar ou colar uma frase da galeria de ideias e ajustar o texto antes de criar a foto."
+      ],
+      [
+        "Dá para criar uma foto de graça?",
+        "Ver os exemplos é grátis. Quando aparecer a opção com anúncio, assista até o fim para fazer uma foto sem gastar tokens. Se preferir usar tokens, confira o valor antes de começar. Salvar e compartilhar é grátis."
+      ],
+      [
+        "Saí da tela. Onde vejo minha foto?",
+        "Acompanhe o andamento em Minhas fotos. Quando a foto ficar pronta, abra para comparar com a original. Algumas fotos antigas podem não ter os detalhes da combinação."
+      ],
+      [
+        "Posso usar a foto em um documento?",
+        "Uma foto feita com IA pode ficar diferente da sua aparência real. Antes de enviar, confirme se o órgão aceita imagens de IA e confira as regras de tamanho e fundo."
+      ]
     ],
     "cta": [
-      "Experimente com sua selfie.",
-      "A disponibilidade varia conforme a plataforma e a região.",
+      "Qual vai ser a primeira?",
+      "Os recursos disponíveis variam conforme o aparelho e a região.",
       "Anterior",
       "Próximo",
       "Fechar",
       "Mais estilos",
-      "Exemplos de IA",
+      "Exemplos de fotos com IA",
       "Baixar myme studio"
     ],
     "common": {
@@ -555,6 +889,32 @@
       "store.download": "Baixar o app",
       "footer.contact": "Precisa de ajuda ou quer sugerir algo?<br>E-mail: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. Todos os direitos reservados."
+    },
+    "lookbook": {
+      "original": "Selfie original",
+      "hint": "Abra uma foto e copie a frase para testar no app.",
+      "label": "Escolha um estilo no app e cole a frase no campo de texto.",
+      "action": "Copiar frase",
+      "done": "Copiada!",
+      "manual": "Texto selecionado. Toque em Copiar.",
+      "requests": {
+        "tailored": "Quero uma foto de revista de terno verde-escuro, ajeitando a manga na luz da janela.",
+        "coast": "Me coloca de camisa creme, com o braço no corrimão à beira-mar ao pôr do sol.",
+        "toy": "Faz uma miniatura minha de fones de ouvido rosa e jaqueta lilás.",
+        "gallery": "Uma foto de perfil de blusa de tricô branca, com um leve sorriso numa galeria de arte.",
+        "night": "Me coloca de moletom laranja, olhando para trás numa rua molhada com luzes de neon.",
+        "lake": "Quero sorrir de um jeito natural, de suéter marfim à beira de um lago com neblina.",
+        "rabbit": "Me transforma num coelho florista de avental verde, com um buquê nas patas.",
+        "garden": "Quero um sorrisão em um jardim de tulipas iluminado pelo sol.",
+        "red": "Um close de blusa preta com os ombros à mostra e fundo vermelho intenso.",
+        "alley": "Me coloca de casaco caramelo numa ruazinha de casas tradicionais coreanas no inverno.",
+        "cat": "Me transforma num gato laranja listrado com a cauda erguida, tomando sol na janela.",
+        "classic": "Quero uma foto de frente com blazer preto, camisa branca e fundo cinza.",
+        "velvet": "Me coloca de vestido de veludo preto, com luzes de Natal ao fundo.",
+        "duomo": "Prende meu cabelo e me coloca de suéter terracota num terraço com vista para cúpulas avermelhadas.",
+        "figure": "Faz uma miniatura minha de jaqueta universitária verde-azulada e tênis, com fundo azul-celeste.",
+        "moody": "Num quarto escuro, deixa a luz quente do sol bater só de um lado do meu rosto."
+      }
     }
   },
   "et": {
@@ -567,10 +927,10 @@
     "hero": [
       "Üks selfi.",
       "Sinu parim pilt.",
-      "Vali üks idee. Soeng, riietus, taust ja meik saavad kokku ühel tehisaru loodud portreel.",
+      "„Soeng jäägu samaks, taustaks loojang mere ääres.“ Vali selfi ja ütle või kirjuta, millist pilti soovid.",
       "Vaata videot",
-      "Algne selfi",
-      "Tehisaru näited väljamõeldud modelliga"
+      "Võrdle selfiga",
+      "Tehisaru loodud näited väljamõeldud modelli selfi põhjal."
     ],
     "looks": [
       "Moeportree",
@@ -578,34 +938,48 @@
       "Tegelane",
       "Portree",
       "Kõik",
-      "Leia oma stiil"
+      "Milline pilt on sinu moodi?"
     ],
-    "tour": [
-      "Tutvu stuudioga",
-      "Vali üks kolmest ideest või vali uued soovitused.",
-      "Jäta kogu stiil alles või muuda üksikuid detaile.",
-      "Proovi uut soengut või juuksevärvi.",
-      "Vali taust ja kohanda selle värvi.",
-      "Muuda oma foto tegelaseks või kogumisfiguuriks.",
-      "Viimistle portreed, salvesta see või jaga seda.",
-      "Vaata jaotises „Minu fotod“ algfotot, tulemust ja oma valikuid."
-    ],
+    "tour": {
+      "heading": "Alusta ühest selfist",
+      "ideas": "Pildi suurendamiseks hoia sõrme sellel. Veel kolme ideed saad vaadata tasuta.",
+      "mix": "Soovid vaid valget kampsunit? Vali näidiselt riietus ja jäta ülejäänu nii, nagu on selfil.",
+      "hair": "Kas sulle sobiks bobisoeng? Katseta uut lõikust või muuda ainult juuksevärvi.",
+      "background": "Lihtsa profiilipildi jaoks vali ühevärviline taust ja lemmikvärv.",
+      "character": "Milline sa kassina oleksid? Proovi loomategelast või loo endast pisike figuur.",
+      "save": "Leidsid lemmiku? Salvesta pilt telefoni või saada sõbrale.",
+      "history": "Jaotisest „Minu fotod“ leiad algse selfi, valmis foto ja oma valikud."
+    },
     "faq": [
-      "Kas saan oma soovi kirjeldada?",
-      "Jah. Kirjuta või dikteeri lühike soov ning muuda teksti enne portree loomist.",
-      "Kui palju portree maksab?",
-      "Enne loomist kuvab rakendus hinna žetoonides ja reklaamide vaatamise võimalused.",
-      "Kas see sobib dokumendifotoks?",
-      "Tehisaru loodud portree võib sinu tegelikust välimusest erineda. Kontrolli enne kasutamist ametlikke nõudeid."
+      [
+        "Millise selfi peaksin valima?",
+        "Seisa näoga akna poole ja hoia kaamerat silmade kõrgusel. Vali terav pilt, kus on näha kogu nägu. Sobib ka mõni varasem foto telefonist."
+      ],
+      [
+        "Kuidas oma soovi kirjeldada?",
+        "Vali stiil, puuduta mikrofoni ja ütle näiteks „Jäta tukk samaks ja pane mulle selga helesinine särk“. Võid ka ise kirjutada või kleepida siia galeriist kopeeritud lause. Enne foto loomist saad teksti muuta."
+      ],
+      [
+        "Kas saan teha foto tasuta?",
+        "Näidete vaatamine on tasuta. Kui äpp pakub reklaami vaatamise võimalust, vaata reklaam lõpuni ja saad teha ühe foto žetoone kulutamata. Žetoonide kasutamisel näed hinda enne alustamist. Salvestamine ja jagamine on tasuta."
+      ],
+      [
+        "Sulgesin vaate. Kust ma oma foto leian?",
+        "Ava „Minu fotod“, et näha, kuidas foto valmib. Valmis foto saad avada ja algse selfiga kõrvuti vaadata. Vanematel fotodel võivad stiilivalikud puududa."
+      ],
+      [
+        "Kas foto sobib dokumendifotoks?",
+        "Tehisaru loodud foto võib sinu tegelikust välimusest erineda. Küsi dokumendi väljastajalt, kas selline foto sobib ning millised on nõuded taustale ja mõõtmetele."
+      ]
     ],
     "cta": [
-      "Proovi oma selfiga.",
-      "Kättesaadavus oleneb platvormist ja piirkonnast.",
+      "Millist pilti proovid esimesena?",
+      "Funktsioonid võivad olenevalt seadmest ja piirkonnast erineda.",
       "Eelmine",
       "Järgmine",
       "Sulge",
       "Veel stiile",
-      "Tehisaru näited",
+      "Tehisaru loodud fotod",
       "Laadi alla myme studio"
     ],
     "common": {
@@ -617,6 +991,32 @@
       "store.download": "Laadi rakendus alla",
       "footer.contact": "Vajad abi või soovid midagi soovitada?<br>E-post: <a href=\"mailto:myme@mymecorp.xyz\">myme@mymecorp.xyz</a>",
       "footer.meta": "© 2026 myme studio. Kõik õigused kaitstud."
+    },
+    "lookbook": {
+      "original": "Algne selfi",
+      "hint": "Ava pilt ja kopeeri lause, mida saad äpis proovida.",
+      "label": "Vali äpis stiil ja kleebi see lause tekstiväljale.",
+      "action": "Kopeeri lause",
+      "done": "Kopeeritud!",
+      "manual": "Tekst on valitud. Vajuta „Kopeeri“.",
+      "requests": {
+        "tailored": "Näita mind tumerohelises ülikonnas akna all särgimansetti kohendamas.",
+        "coast": "Toetun kreemikas särgis mereäärsele käsipuule ja päike loojub.",
+        "toy": "Tee minust väike figuur roosade kõrvaklappide ja helelilla jakiga.",
+        "gallery": "Profiilifoto heledas kunstigaleriis, seljas valge kampsun ja näol kerge naeratus.",
+        "night": "Vaatan oranžis kapuutsiga pusas üle õla, märjal tänaval peegelduvad neoontuled.",
+        "lake": "Naeratan elevandiluuvalges kampsunis uduse järve kaldal.",
+        "rabbit": "Tee minust lillepoes töötav jänes, roheline põll ees ja lillekimp käppade vahel.",
+        "garden": "Püüa pildile mu lai naeratus päikeselises tulbiaias.",
+        "red": "Lähivõte tumepunasel taustal, seljas must õlgu paljastav pluus.",
+        "alley": "Jalutan talvel kaamelipruunis mantlis vanade Korea majade vahel.",
+        "cat": "Muuda mind oranžiks vöödiliseks kassiks, kes seisab päikselisel aknalaual, saba püsti.",
+        "classic": "Tee otsevaates portree hallil taustal, seljas must pintsak ja valge särk.",
+        "velvet": "Istun mustas sametkleidis, taustal kumavad jõulutuled.",
+        "duomo": "Seo mu juuksed üles ja näita mind telliskivipunases kampsunis katuseterrassil, taamal punased kuplid.",
+        "figure": "Loo minust sinakasrohelise spordijaki ja tossudega figuur taevasinisel taustal.",
+        "moody": "Hämaras toas valgustab soe päikesekiir ainult üht näopoolt."
+      }
     }
   }
 }

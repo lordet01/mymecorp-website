@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>myme studio — Un selfie. Votre meilleur cliché.</title>
-<meta name="description" content="Choisissez un concept et associez coiffure, tenue, décor et maquillage dans un même portrait IA.">
+<meta name="description" content="« Garde ma coiffure et emmène-moi au bord de la mer au soleil couchant. » Choisissez un selfie, puis dictez ou écrivez votre idée.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="canonical" href="https://mymecorp.xyz/fr/">
 <link rel="alternate" hreflang="x-default" href="https://mymecorp.xyz/">
@@ -21,16 +21,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mymecorp.xyz/fr/">
 <meta property="og:title" content="myme studio — Un selfie. Votre meilleur cliché.">
-<meta property="og:description" content="Choisissez un concept et associez coiffure, tenue, décor et maquillage dans un même portrait IA.">
+<meta property="og:description" content="« Garde ma coiffure et emmène-moi au bord de la mer au soleil couchant. » Choisissez un selfie, puis dictez ou écrivez votre idée.">
 <meta property="og:image" content="https://mymecorp.xyz/assets/v340/share-fr.jpg?best-shot">
-<meta property="og:image:alt" content="Selfie original · Mode · Voyage · Personnage">
+<meta property="og:image:alt" content="Selfie d’origine · Mode · Voyage · Personnage">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mymecorp.xyz/assets/v340/share-fr.jpg?best-shot">
 <link rel="icon" href="/myme_Design%20Asset/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="/myme_Design%20Asset/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/v340/site.css?best-shot">
-<script src="/assets/v340/site.js" defer></script>
+<link rel="stylesheet" href="/assets/v340/site.css?lookbook-lines">
+<script src="/assets/v340/site.js?lookbook-lines" defer></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -47,7 +47,7 @@
 <section class="hero wrap">
   <div class="intro">
     <h1>Un selfie.<br><em>Votre meilleur cliché.</em></h1>
-    <p>Choisissez un concept et associez coiffure, tenue, décor et maquillage dans un même portrait IA.</p>
+    <p>« Garde ma coiffure et emmène-moi au bord de la mer au soleil couchant. » Choisissez un selfie, puis dictez ou écrivez votre idée.</p>
   </div>
   <div class="showcase">
     <div class="fan">
@@ -60,38 +60,39 @@
         <img src="/assets/v340/look-3.webp" fetchpriority="high" alt="">Personnage</button>
     </div>
     <div class="controls">
-  <button class="prev round" aria-label="Précédent">←</button><button id="compare"><img src="/assets/v340/look-0.webp" alt="">Selfie original <span>↗</span></button><button class="next round" aria-label="Suivant">→</button>
+  <button class="prev round" aria-label="Précédent">←</button><button id="compare"><img src="/assets/v340/look-0.webp" alt="">Comparer au selfie <span>↗</span></button><button class="next round" aria-label="Suivant">→</button>
 </div>
-    <small>Exemples créés par IA avec un modèle fictif</small>
+    <small>Exemples créés par IA à partir du selfie d’un modèle fictif.</small>
   </div>
   <div class="try">
     <div class="stores">
   <a href="https://apps.apple.com/app/id6759363960"><img src="/myme_Design%20Asset/svg/apple-store.svg" alt="">App Store</a>
   <a href="https://play.google.com/store/apps/details?id=com.mymecorp.myme"><img src="/myme_Design%20Asset/svg/google-play.svg" alt="">Google Play</a>
 </div>
-    <button id="play"><span>▶</span> Voir le film <small>9.6 s</small></button>
+    <button id="play"><span>▶</span> Voir la vidéo <small>9.6 s</small></button>
   </div>
 </section>
 <section id="looks" class="wrap block">
-  <div class="row"><h2 id="mode-heading">Trouvez votre style</h2><small>Exemples IA</small></div>
+  <h2 id="mode-heading">Quel style vous tente ?</h2>
+  <p class="hint">Ouvrez une photo pour copier une phrase à essayer dans l’appli.</p>
   <div class="tabs"><button data-group="4" aria-pressed="true">Tous</button><button data-group="0" aria-pressed="false">Mode</button><button data-group="1" aria-pressed="false">Voyage</button><button data-group="2" aria-pressed="false">Personnage</button><button data-group="3" aria-pressed="false">Portrait</button></div>
   <div class="gallery">
-    <button data-category="0"><img loading="lazy" src="/assets/v340/tailored.webp" alt="Mode · 01"><span>Mode <b>↗</b></span></button>
-<button data-category="1"><img loading="lazy" src="/assets/v340/coast.webp" alt="Voyage · 01"><span>Voyage <b>↗</b></span></button>
-<button data-category="2"><img loading="lazy" src="/assets/v340/toy.webp" alt="Personnage · 01"><span>Personnage <b>↗</b></span></button>
-<button data-category="3"><img loading="lazy" src="/assets/v340/gallery.webp" alt="Portrait · 01"><span>Portrait <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/night.webp" alt="Mode · 02"><span>Mode <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/lake.webp" alt="Voyage · 02"><span>Voyage <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/rabbit.webp" alt="Personnage · 02"><span>Personnage <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/garden.webp" alt="Portrait · 02"><span>Portrait <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/red.webp" alt="Mode · 03"><span>Mode <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/alley.webp" alt="Voyage · 03"><span>Voyage <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/cat.webp" alt="Personnage · 03"><span>Personnage <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/classic.webp" alt="Portrait · 03"><span>Portrait <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/velvet.webp" alt="Mode · 04"><span>Mode <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/duomo.webp" alt="Voyage · 04"><span>Voyage <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/figure.webp" alt="Personnage · 04"><span>Personnage <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/moody.webp" alt="Portrait · 04"><span>Portrait <b>↗</b></span></button>
+    <button data-category="0" data-request="Montre-moi en costume vert sapin, en train d’ajuster ma manche à la lumière de la fenêtre."><img loading="lazy" src="/assets/v340/tailored.webp" alt="Mode · 01"><span>Mode <b>↗</b></span></button>
+<button data-category="1" data-request="Je porte une chemise crème et je m’appuie sur une rambarde face à la mer au coucher du soleil."><img loading="lazy" src="/assets/v340/coast.webp" alt="Voyage · 01"><span>Voyage <b>↗</b></span></button>
+<button data-category="2" data-request="Fais de moi une figurine avec un casque audio rose et une veste lilas."><img loading="lazy" src="/assets/v340/toy.webp" alt="Personnage · 01"><span>Personnage <b>↗</b></span></button>
+<button data-category="3" data-request="Une photo de profil dans une galerie d’art lumineuse, en pull blanc, avec un léger sourire."><img loading="lazy" src="/assets/v340/gallery.webp" alt="Portrait · 01"><span>Portrait <b>↗</b></span></button>
+<button data-category="0" data-request="Je me retourne en sweat orange dans une rue mouillée où se reflètent les néons." hidden><img loading="lazy" src="/assets/v340/night.webp" alt="Mode · 02"><span>Mode <b>↗</b></span></button>
+<button data-category="1" data-request="Un sourire naturel en pull ivoire au bord d’un lac dans la brume." hidden><img loading="lazy" src="/assets/v340/lake.webp" alt="Voyage · 02"><span>Voyage <b>↗</b></span></button>
+<button data-category="2" data-request="Transforme-moi en lapin fleuriste avec un tablier vert et un bouquet entre les pattes." hidden><img loading="lazy" src="/assets/v340/rabbit.webp" alt="Personnage · 02"><span>Personnage <b>↗</b></span></button>
+<button data-category="3" data-request="Un grand sourire au milieu d’un jardin de tulipes ensoleillé." hidden><img loading="lazy" src="/assets/v340/garden.webp" alt="Portrait · 02"><span>Portrait <b>↗</b></span></button>
+<button data-category="0" data-request="Un gros plan en haut noir à épaules dénudées sur un fond rouge profond." hidden><img loading="lazy" src="/assets/v340/red.webp" alt="Mode · 03"><span>Mode <b>↗</b></span></button>
+<button data-category="1" data-request="Une balade d’hiver en manteau camel dans une ruelle bordée de maisons coréennes traditionnelles." hidden><img loading="lazy" src="/assets/v340/alley.webp" alt="Voyage · 03"><span>Voyage <b>↗</b></span></button>
+<button data-category="2" data-request="Transforme-moi en chat roux tigré, la queue en l’air sur le rebord d’une fenêtre au soleil." hidden><img loading="lazy" src="/assets/v340/cat.webp" alt="Personnage · 03"><span>Personnage <b>↗</b></span></button>
+<button data-category="3" data-request="Un portrait de face en veste noire et chemise blanche sur fond gris." hidden><img loading="lazy" src="/assets/v340/classic.webp" alt="Portrait · 03"><span>Portrait <b>↗</b></span></button>
+<button data-category="0" data-request="Fais-moi poser en robe de velours noir devant des lumières de Noël." hidden><img loading="lazy" src="/assets/v340/velvet.webp" alt="Mode · 04"><span>Mode <b>↗</b></span></button>
+<button data-category="1" data-request="Un chignon et un pull couleur brique sur une terrasse avec vue sur les dômes en terre cuite." hidden><img loading="lazy" src="/assets/v340/duomo.webp" alt="Voyage · 04"><span>Voyage <b>↗</b></span></button>
+<button data-category="2" data-request="Fais de moi une figurine en blouson universitaire bleu canard et baskets sur fond bleu ciel." hidden><img loading="lazy" src="/assets/v340/figure.webp" alt="Personnage · 04"><span>Personnage <b>↗</b></span></button>
+<button data-category="3" data-request="Dans une pièce sombre, un rayon de soleil chaud éclaire un seul côté de mon visage." hidden><img loading="lazy" src="/assets/v340/moody.webp" alt="Portrait · 04"><span>Portrait <b>↗</b></span></button>
   </div>
   <div class="controls">
   <button class="prev round" aria-label="Précédent">←</button><output>01 / 04</output><button class="next round" aria-label="Suivant">→</button>
@@ -101,17 +102,17 @@
   <div class="wrap walkthrough">
     <div class="steps">
       <div class="edition" id="app-preview-heading">Mode d’emploi</div>
-      <h2>Dans le studio</h2>
-      <div class="step-list"><button data-image="/assets/v340/shots/en-US-01.webp" aria-pressed="true"><span>01</span>Choisissez parmi trois concepts ou demandez trois nouvelles suggestions.</button>
-<button data-image="/assets/v340/shots/en-US-02.webp" aria-pressed="false"><span>02</span>Gardez le style proposé ou modifiez quelques détails.</button>
-<button data-image="/assets/v340/shots/en-US-03.webp" aria-pressed="false" id="hair-detail"><span>03</span>Essayez une coupe ou une couleur de cheveux.</button>
-<button data-image="/assets/v340/shots/en-US-05.webp" aria-pressed="false"><span>04</span>Choisissez un décor et ajustez sa couleur.</button>
-<button data-image="/assets/v340/shots/en-US-07.webp" aria-pressed="false"><span>05</span>Transformez votre photo en personnage ou en figurine.</button>
-<button data-image="/assets/v340/shots/en-US-04.webp" aria-pressed="false"><span>06</span>Retouchez votre portrait, enregistrez-le ou partagez-le.</button>
-<button data-image="/assets/v340/shots/en-US-06.webp" aria-pressed="false"><span>07</span>Retrouvez l’original, le résultat et vos choix dans Mes photos.</button></div>
+      <h2>Tout part d’un selfie</h2>
+      <div class="step-list"><button data-image="/assets/v340/shots/en-US-01.webp" aria-pressed="true"><span>01</span>Appuyez longuement sur une photo pour l’agrandir. Découvrez trois autres idées gratuitement.</button>
+<button data-image="/assets/v340/shots/en-US-02.webp" aria-pressed="false"><span>02</span>Juste le pull blanc ? Gardez la tenue du modèle et reprenez le reste de votre selfie.</button>
+<button data-image="/assets/v340/shots/en-US-03.webp" aria-pressed="false" id="hair-detail"><span>03</span>Envie d’un carré ? Essayez une coupe ou changez simplement la couleur.</button>
+<button data-image="/assets/v340/shots/en-US-05.webp" aria-pressed="false"><span>04</span>Pour une photo de profil sobre, choisissez un fond uni dans la couleur de votre choix.</button>
+<button data-image="/assets/v340/shots/en-US-07.webp" aria-pressed="false"><span>05</span>Et si vous étiez un chat ? Imaginez-vous en animal ou en figurine miniature.</button>
+<button data-image="/assets/v340/shots/en-US-04.webp" aria-pressed="false"><span>06</span>Un coup de cœur ? Enregistrez la photo sur votre téléphone ou envoyez-la à un proche.</button>
+<button data-image="/assets/v340/shots/en-US-06.webp" aria-pressed="false"><span>07</span>Dans votre historique, retrouvez le selfie, la photo finale et les options choisies.</button></div>
     </div>
     <figure>
-      <img id="screen" loading="lazy" src="/assets/v340/shots/en-US-01.webp" alt="Choisissez parmi trois concepts ou demandez trois nouvelles suggestions.">
+      <img id="screen" loading="lazy" src="/assets/v340/shots/en-US-01.webp" alt="Appuyez longuement sur une photo pour l’agrandir. Découvrez trois autres idées gratuitement.">
       <div class="controls">
   <button class="prev round" aria-label="Précédent">←</button><output>01 / 07</output><button class="next round" aria-label="Suivant">→</button>
 </div>
@@ -119,30 +120,37 @@
   </div>
 </section>
 <section class="wrap block" id="faq"><h2>FAQ</h2>
-  <div><details><summary>Puis-je décrire mes envies ?</summary><p>Oui. Écrivez ou dictez une courte demande et modifiez-la avant de créer le portrait.</p></details>
-<details><summary>Combien coûte un portrait ?</summary><p>L’application indique le coût en jetons et les éventuelles options de visionnage publicitaire avant la création.</p></details>
-<details><summary>Puis-je utiliser le portrait pour une pièce d’identité ?</summary><p>Un portrait IA peut différer de votre apparence. Vérifiez les exigences officielles avant toute démarche.</p></details></div>
+  <div><details><summary>Quel selfie choisir ?</summary><p>Placez-vous face à une fenêtre, l’appareil à hauteur des yeux. Choisissez une photo nette où l’on voit tout votre visage. Une photo de votre galerie convient aussi.</p></details>
+<details><summary>Comment décrire mon idée ?</summary><p>Choisissez un style, touchez le micro et dites « Garde ma frange et mets-moi une chemise bleu clair ». Vous pouvez aussi écrire votre idée ou coller une phrase du lookbook et la modifier avant de créer la photo.</p></details>
+<details><summary>Puis-je créer une photo gratuitement ?</summary><p>Les exemples sont en libre accès. Si l’option apparaît, regardez une publicité en entier pour créer une photo sans dépenser de jetons. Si vous préférez les jetons, leur nombre est indiqué avant de commencer. Enregistrer et partager la photo est gratuit.</p></details>
+<details><summary>J’ai quitté l’écran. Où est ma photo ?</summary><p>Consultez l’avancement dans la rubrique de vos photos. Une fois la photo prête, ouvrez-la pour la comparer à l’original. Les options choisies ne sont pas toujours disponibles pour les anciennes photos.</p></details>
+<details><summary>Puis-je l’utiliser pour une pièce d’identité ?</summary><p>Une photo créée par IA peut différer de votre apparence réelle. Vérifiez auprès de l’organisme si les photos générées par IA sont acceptées et quel format et quel fond sont requis.</p></details></div>
 </section>
 <section id="download" aria-label="Télécharger myme studio">
   <div class="wrap"><div class="brand"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></div>
-  <h2>Essayez avec votre selfie.</h2><div class="stores">
+  <h2>Par quelle photo commencer ?</h2><div class="stores">
   <a href="https://apps.apple.com/app/id6759363960"><img src="/myme_Design%20Asset/svg/apple-store.svg" alt="">App Store</a>
   <a href="https://play.google.com/store/apps/details?id=com.mymecorp.myme"><img src="/myme_Design%20Asset/svg/google-play.svg" alt="">Google Play</a>
-</div><small>La disponibilité varie selon la plateforme et le pays.</small></div>
+</div><small>Les fonctionnalités varient selon l’appareil et la région.</small></div>
 </section>
 </main>
 <footer class="wrap">
   <div class="row"><a class="brand" href="#top"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></a><div class="legal"><a href="/privacy/">Politique de confidentialité</a><a href="/legal/">Conditions d’utilisation</a><a href="/account-deletion/">Suppression du compte</a></div></div>
   <p>Besoin d’aide ou une suggestion ?<br>E-mail : <a href="mailto:myme@mymecorp.xyz">myme@mymecorp.xyz</a></p><p>Raison sociale : myme Corp. OÜ | Pays d’enregistrement : Estonie | Forme juridique : Limited company | Code registre : 17506092<br>Adresse : Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia</p><small>© 2026 myme studio. Tous droits réservés.</small>
 </footer>
-<dialog id="viewer" aria-label="Exemples IA">
+<dialog id="viewer" aria-label="Exemples de photos IA">
   <button class="close round" aria-label="Fermer">×</button>
-  <div class="pictures"><figure><img src="/assets/v340/look-0.webp" alt=""><figcaption>Selfie original</figcaption></figure><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div class="pictures"><figure><img src="/assets/v340/look-0.webp" alt=""><figcaption>Selfie d’origine</figcaption></figure><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div id="example" hidden>
+    <small>Choisissez un style dans l’appli et collez la phrase dans le champ de texte.</small>
+    <p id="request" aria-live="polite"></p>
+    <button id="copy-line" data-done="Phrase copiée !" data-manual="Texte sélectionné. Touchez « Copier »." aria-live="polite">Copier la phrase</button>
+  </div>
   <div class="controls">
   <button class="prev round" aria-label="Précédent">←</button><output></output><button class="next round" aria-label="Suivant">→</button>
 </div>
 </dialog>
-<dialog id="film" aria-label="Voir le film">
+<dialog id="film" aria-label="Voir la vidéo">
   <button class="close round" aria-label="Fermer">×</button>
   <video playsinline controls preload="none" src="/assets/v340/your-best-shot.mp4"></video>
 </dialog>

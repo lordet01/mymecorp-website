@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>myme studio — 一张自拍， 专属你的大片。</title>
-<meta name="description" content="选择一个主题，让发型、服装、背景和妆容在一张 AI 写真里自然融合。">
+<meta name="description" content="“发型不变，背景换成日落时的海边。” 选一张自拍，把你想拍的画面说出来，或打字告诉我们。">
 <meta name="theme-color" content="#0e0e10">
 <link rel="canonical" href="https://mymecorp.xyz/zh-cn/">
 <link rel="alternate" hreflang="x-default" href="https://mymecorp.xyz/">
@@ -21,16 +21,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mymecorp.xyz/zh-cn/">
 <meta property="og:title" content="myme studio — 一张自拍， 专属你的大片。">
-<meta property="og:description" content="选择一个主题，让发型、服装、背景和妆容在一张 AI 写真里自然融合。">
+<meta property="og:description" content="“发型不变，背景换成日落时的海边。” 选一张自拍，把你想拍的画面说出来，或打字告诉我们。">
 <meta property="og:image" content="https://mymecorp.xyz/assets/v340/share-zh-cn.jpg?best-shot">
-<meta property="og:image:alt" content="原始自拍 · 时尚大片 · 旅行 · 角色">
+<meta property="og:image:alt" content="自拍原图 · 时尚大片 · 旅行 · 角色">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mymecorp.xyz/assets/v340/share-zh-cn.jpg?best-shot">
 <link rel="icon" href="/myme_Design%20Asset/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="/myme_Design%20Asset/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/v340/site.css?best-shot">
-<script src="/assets/v340/site.js" defer></script>
+<link rel="stylesheet" href="/assets/v340/site.css?lookbook-lines">
+<script src="/assets/v340/site.js?lookbook-lines" defer></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -47,7 +47,7 @@
 <section class="hero wrap">
   <div class="intro">
     <h1>一张自拍，<br><em>专属你的大片。</em></h1>
-    <p>选择一个主题，让发型、服装、背景和妆容在一张 AI 写真里自然融合。</p>
+    <p>“发型不变，背景换成日落时的海边。” 选一张自拍，把你想拍的画面说出来，或打字告诉我们。</p>
   </div>
   <div class="showcase">
     <div class="fan">
@@ -60,38 +60,39 @@
         <img src="/assets/v340/look-3.webp" fetchpriority="high" alt="">角色</button>
     </div>
     <div class="controls">
-  <button class="prev round" aria-label="上一张">←</button><button id="compare"><img src="/assets/v340/look-0.webp" alt="">原始自拍 <span>↗</span></button><button class="next round" aria-label="下一张">→</button>
+  <button class="prev round" aria-label="上一张">←</button><button id="compare"><img src="/assets/v340/look-0.webp" alt="">和自拍原图对比 <span>↗</span></button><button class="next round" aria-label="下一张">→</button>
 </div>
-    <small>使用虚拟模特生成的 AI 示例</small>
+    <small>这些 AI 示例基于虚拟模特的自拍制作。</small>
   </div>
   <div class="try">
     <div class="stores">
   <a href="https://apps.apple.com/app/id6759363960"><img src="/myme_Design%20Asset/svg/apple-store.svg" alt="">App Store</a>
   <a href="https://play.google.com/store/apps/details?id=com.mymecorp.myme"><img src="/myme_Design%20Asset/svg/google-play.svg" alt="">Google Play</a>
 </div>
-    <button id="play"><span>▶</span> 观看短片 <small>9.6 s</small></button>
+    <button id="play"><span>▶</span> 看短片 <small>9.6 s</small></button>
   </div>
 </section>
 <section id="looks" class="wrap block">
-  <div class="row"><h2 id="mode-heading">找到适合你的风格</h2><small>AI 示例</small></div>
+  <h2 id="mode-heading">今天想拍哪种风格？</h2>
+  <p class="hint">点开照片，复制一句到应用里试试。</p>
   <div class="tabs"><button data-group="4" aria-pressed="true">全部</button><button data-group="0" aria-pressed="false">时尚大片</button><button data-group="1" aria-pressed="false">旅行</button><button data-group="2" aria-pressed="false">角色</button><button data-group="3" aria-pressed="false">肖像</button></div>
   <div class="gallery">
-    <button data-category="0"><img loading="lazy" src="/assets/v340/tailored.webp" alt="时尚大片 · 01"><span>时尚大片 <b>↗</b></span></button>
-<button data-category="1"><img loading="lazy" src="/assets/v340/coast.webp" alt="旅行 · 01"><span>旅行 <b>↗</b></span></button>
-<button data-category="2"><img loading="lazy" src="/assets/v340/toy.webp" alt="角色 · 01"><span>角色 <b>↗</b></span></button>
-<button data-category="3"><img loading="lazy" src="/assets/v340/gallery.webp" alt="肖像 · 01"><span>肖像 <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/night.webp" alt="时尚大片 · 02"><span>时尚大片 <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/lake.webp" alt="旅行 · 02"><span>旅行 <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/rabbit.webp" alt="角色 · 02"><span>角色 <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/garden.webp" alt="肖像 · 02"><span>肖像 <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/red.webp" alt="时尚大片 · 03"><span>时尚大片 <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/alley.webp" alt="旅行 · 03"><span>旅行 <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/cat.webp" alt="角色 · 03"><span>角色 <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/classic.webp" alt="肖像 · 03"><span>肖像 <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/velvet.webp" alt="时尚大片 · 04"><span>时尚大片 <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/duomo.webp" alt="旅行 · 04"><span>旅行 <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/figure.webp" alt="角色 · 04"><span>角色 <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/moody.webp" alt="肖像 · 04"><span>肖像 <b>↗</b></span></button>
+    <button data-category="0" data-request="穿一身墨绿色西装，在窗边的自然光下整理袖口，拍出杂志感。"><img loading="lazy" src="/assets/v340/tailored.webp" alt="时尚大片 · 01"><span>时尚大片 <b>↗</b></span></button>
+<button data-category="1" data-request="穿米白色衬衫，靠在海边的栏杆上，身后是日落。"><img loading="lazy" src="/assets/v340/coast.webp" alt="旅行 · 01"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="把我做成戴粉色耳机、穿淡紫色夹克的迷你手办。"><img loading="lazy" src="/assets/v340/toy.webp" alt="角色 · 01"><span>角色 <b>↗</b></span></button>
+<button data-category="3" data-request="穿白色针织衫，在明亮的画廊里微笑，拍一张头像。"><img loading="lazy" src="/assets/v340/gallery.webp" alt="肖像 · 01"><span>肖像 <b>↗</b></span></button>
+<button data-category="0" data-request="穿橙色连帽衫，在雨后映着霓虹灯的街头回头看镜头。" hidden><img loading="lazy" src="/assets/v340/night.webp" alt="时尚大片 · 02"><span>时尚大片 <b>↗</b></span></button>
+<button data-category="1" data-request="穿象牙白毛衣，在薄雾笼罩的湖边自然地笑。" hidden><img loading="lazy" src="/assets/v340/lake.webp" alt="旅行 · 02"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="把我变成系着绿色围裙、抱着花束的兔子花艺师。" hidden><img loading="lazy" src="/assets/v340/rabbit.webp" alt="角色 · 02"><span>角色 <b>↗</b></span></button>
+<button data-category="3" data-request="在洒满阳光的郁金香花园里，拍下我灿烂的笑容。" hidden><img loading="lazy" src="/assets/v340/garden.webp" alt="肖像 · 02"><span>肖像 <b>↗</b></span></button>
+<button data-category="0" data-request="穿黑色露肩上衣，以深红色为背景拍一张特写。" hidden><img loading="lazy" src="/assets/v340/red.webp" alt="时尚大片 · 03"><span>时尚大片 <b>↗</b></span></button>
+<button data-category="1" data-request="穿驼色大衣漫步在冬日的韩屋小巷，像旅行随拍。" hidden><img loading="lazy" src="/assets/v340/alley.webp" alt="旅行 · 03"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="把我变成一只在窗台上晒太阳、尾巴翘得高高的橘猫。" hidden><img loading="lazy" src="/assets/v340/cat.webp" alt="角色 · 03"><span>角色 <b>↗</b></span></button>
+<button data-category="3" data-request="灰色背景、黑色西装外套、白衬衫，正面拍一张职业头像。" hidden><img loading="lazy" src="/assets/v340/classic.webp" alt="肖像 · 03"><span>肖像 <b>↗</b></span></button>
+<button data-category="0" data-request="穿黑色丝绒连衣裙坐着，身后的圣诞灯光柔和朦胧。" hidden><img loading="lazy" src="/assets/v340/velvet.webp" alt="时尚大片 · 04"><span>时尚大片 <b>↗</b></span></button>
+<button data-category="1" data-request="把头发盘起来，穿着砖红色毛衣站在能看见红色穹顶的天台上。" hidden><img loading="lazy" src="/assets/v340/duomo.webp" alt="旅行 · 04"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="把我做成穿蓝绿色棒球夹克和运动鞋的迷你手办，背景用天蓝色。" hidden><img loading="lazy" src="/assets/v340/figure.webp" alt="角色 · 04"><span>角色 <b>↗</b></span></button>
+<button data-category="3" data-request="房间里光线偏暗，让暖阳只照在我脸的一侧。" hidden><img loading="lazy" src="/assets/v340/moody.webp" alt="肖像 · 04"><span>肖像 <b>↗</b></span></button>
   </div>
   <div class="controls">
   <button class="prev round" aria-label="上一张">←</button><output>01 / 04</output><button class="next round" aria-label="下一张">→</button>
@@ -101,17 +102,17 @@
   <div class="wrap walkthrough">
     <div class="steps">
       <div class="edition" id="app-preview-heading">使用方法</div>
-      <h2>走进工作室</h2>
-      <div class="step-list"><button data-image="/assets/v340/shots/zh-Hans-01.webp" aria-pressed="true"><span>01</span>从三个主题中选一个，或换一组看看。</button>
-<button data-image="/assets/v340/shots/zh-Hans-02.webp" aria-pressed="false"><span>02</span>保留整套造型，或只改你想改的细节。</button>
-<button data-image="/assets/v340/shots/zh-Hans-03.webp" aria-pressed="false" id="hair-detail"><span>03</span>试试新的发型或发色。</button>
-<button data-image="/assets/v340/shots/zh-Hans-05.webp" aria-pressed="false"><span>04</span>选择背景并调整颜色。</button>
-<button data-image="/assets/v340/shots/zh-Hans-07.webp" aria-pressed="false"><span>05</span>将照片变成卡通角色或收藏手办。</button>
-<button data-image="/assets/v340/shots/zh-Hans-04.webp" aria-pressed="false"><span>06</span>微调照片，然后保存或分享。</button>
-<button data-image="/assets/v340/shots/zh-Hans-06.webp" aria-pressed="false"><span>07</span>在“我的照片”中查看原图、成片和选择的风格。</button></div>
+      <h2>从一张自拍开始</h2>
+      <div class="step-list"><button data-image="/assets/v340/shots/zh-Hans-01.webp" aria-pressed="true"><span>01</span>长按推荐图可以放大看。想换一批？还能免费再看三张。</button>
+<button data-image="/assets/v340/shots/zh-Hans-02.webp" aria-pressed="false"><span>02</span>只想试试白色针织衫？服装跟着示例走，发型、妆容和背景保留原样。</button>
+<button data-image="/assets/v340/shots/zh-Hans-03.webp" aria-pressed="false" id="hair-detail"><span>03</span>想试试短发？可以换个发型，也可以只换发色。</button>
+<button data-image="/assets/v340/shots/zh-Hans-05.webp" aria-pressed="false"><span>04</span>想拍简洁的头像，选纯色背景，再挑一个喜欢的颜色。</button>
+<button data-image="/assets/v340/shots/zh-Hans-07.webp" aria-pressed="false"><span>05</span>如果你是一只猫，会是什么模样？试试动物造型或迷你手办。</button>
+<button data-image="/assets/v340/shots/zh-Hans-04.webp" aria-pressed="false"><span>06</span>选好最喜欢的一张，存到相册，或直接发给朋友。</button>
+<button data-image="/assets/v340/shots/zh-Hans-06.webp" aria-pressed="false"><span>07</span>在“我的照片”里查看原图、成片和当时选的搭配。</button></div>
     </div>
     <figure>
-      <img id="screen" loading="lazy" src="/assets/v340/shots/zh-Hans-01.webp" alt="从三个主题中选一个，或换一组看看。">
+      <img id="screen" loading="lazy" src="/assets/v340/shots/zh-Hans-01.webp" alt="长按推荐图可以放大看。想换一批？还能免费再看三张。">
       <div class="controls">
   <button class="prev round" aria-label="上一张">←</button><output>01 / 07</output><button class="next round" aria-label="下一张">→</button>
 </div>
@@ -119,30 +120,37 @@
   </div>
 </section>
 <section class="wrap block" id="faq"><h2>常见问题</h2>
-  <div><details><summary>可以说出我想要的效果吗？</summary><p>可以。用文字或语音输入简短要求，生成前还可以修改。</p></details>
-<details><summary>制作照片要花多少钱？</summary><p>生成前可在应用内查看所需代币和可用的观看广告选项。</p></details>
-<details><summary>可以用作证件照吗？</summary><p>AI 生成的照片可能与本人有差异。提交前请查看有关机构的照片要求。</p></details></div>
+  <div><details><summary>什么样的自拍效果好？</summary><p>在窗边等光线充足的地方，把镜头举到和眼睛一样高。选一张能看清整张脸的照片就好，相册里的照片也可以。</p></details>
+<details><summary>我该怎么描述？</summary><p>选好风格后，点麦克风说一句“保留我的刘海，把衬衫换成浅蓝色”。也可以打字，或从灵感图库复制一句粘贴过来，生成前还能再改。</p></details>
+<details><summary>可以免费做一张吗？</summary><p>浏览示例免费。如果看到观看广告的选项，看完一条广告就能免费做一张，不消耗代币。使用代币时，生成前会显示所需数量。保存和分享都免费。</p></details>
+<details><summary>中途退出了，去哪里找照片？</summary><p>在“我的照片”里可以看进度。完成后点开照片，就能对比原图和成片。部分旧照片可能没有保留搭配记录。</p></details>
+<details><summary>能用来办证吗？</summary><p>AI 照片可能和本人有差别。提交前，请向受理机构确认是否接受 AI 照片，以及尺寸和背景要求。</p></details></div>
 </section>
 <section id="download" aria-label="下载 myme studio">
   <div class="wrap"><div class="brand"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></div>
-  <h2>用你的自拍试试吧。</h2><div class="stores">
+  <h2>第一张想怎么拍？</h2><div class="stores">
   <a href="https://apps.apple.com/app/id6759363960"><img src="/myme_Design%20Asset/svg/apple-store.svg" alt="">App Store</a>
   <a href="https://play.google.com/store/apps/details?id=com.mymecorp.myme"><img src="/myme_Design%20Asset/svg/google-play.svg" alt="">Google Play</a>
-</div><small>功能上线时间因平台和地区而异。</small></div>
+</div><small>可用功能因设备和地区而异。</small></div>
 </section>
 </main>
 <footer class="wrap">
   <div class="row"><a class="brand" href="#top"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></a><div class="legal"><a href="/privacy/">隐私政策</a><a href="/legal/">服务条款</a><a href="/account-deletion/">删除账户</a></div></div>
   <p>需要帮助或有建议？<br>邮箱：<a href="mailto:myme@mymecorp.xyz">myme@mymecorp.xyz</a></p><p>商号：myme Corp. OÜ | 注册国家：爱沙尼亚 | 法律形式：有限公司 | 注册号：17506092<br>地址：Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia</p><small>© 2026 myme studio. 保留所有权利。</small>
 </footer>
-<dialog id="viewer" aria-label="AI 示例">
+<dialog id="viewer" aria-label="AI 照片示例">
   <button class="close round" aria-label="关闭">×</button>
-  <div class="pictures"><figure><img src="/assets/v340/look-0.webp" alt=""><figcaption>原始自拍</figcaption></figure><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div class="pictures"><figure><img src="/assets/v340/look-0.webp" alt=""><figcaption>自拍原图</figcaption></figure><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div id="example" hidden>
+    <small>在应用里选好风格，把这句话粘贴到输入框。</small>
+    <p id="request" aria-live="polite"></p>
+    <button id="copy-line" data-done="已复制" data-manual="已选中文字，请点“复制”。" aria-live="polite">复制描述</button>
+  </div>
   <div class="controls">
   <button class="prev round" aria-label="上一张">←</button><output></output><button class="next round" aria-label="下一张">→</button>
 </div>
 </dialog>
-<dialog id="film" aria-label="观看短片">
+<dialog id="film" aria-label="看短片">
   <button class="close round" aria-label="关闭">×</button>
   <video playsinline controls preload="none" src="/assets/v340/your-best-shot.mp4"></video>
 </dialog>

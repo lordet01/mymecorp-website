@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>myme studio — 自撮り1枚で、 最高の一枚を。</title>
-<meta name="description" content="コンセプトを選ぶと、髪型、服、背景、メイクを組み合わせたAIポートレートが完成します。">
+<meta name="description" content="「髪はそのまま、背景は夕暮れの海に」。自撮りを選んだら、思い描いた一枚を声や文字で伝えてみてください。">
 <meta name="theme-color" content="#0e0e10">
 <link rel="canonical" href="https://mymecorp.xyz/ja/">
 <link rel="alternate" hreflang="x-default" href="https://mymecorp.xyz/">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mymecorp.xyz/ja/">
 <meta property="og:title" content="myme studio — 自撮り1枚で、 最高の一枚を。">
-<meta property="og:description" content="コンセプトを選ぶと、髪型、服、背景、メイクを組み合わせたAIポートレートが完成します。">
+<meta property="og:description" content="「髪はそのまま、背景は夕暮れの海に」。自撮りを選んだら、思い描いた一枚を声や文字で伝えてみてください。">
 <meta property="og:image" content="https://mymecorp.xyz/assets/v340/share-ja.jpg?best-shot">
 <meta property="og:image:alt" content="元の自撮り · 雑誌風 · 旅行 · キャラクター">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,8 +29,8 @@
 <link rel="icon" href="/myme_Design%20Asset/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="/myme_Design%20Asset/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/v340/site.css?best-shot">
-<script src="/assets/v340/site.js" defer></script>
+<link rel="stylesheet" href="/assets/v340/site.css?lookbook-lines">
+<script src="/assets/v340/site.js?lookbook-lines" defer></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -40,14 +40,14 @@
     <label class="language"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
     JA<span>⌄</span>
     <select aria-label="言語" id="lang-select"><option value="en">English</option><option value="ko">한국어</option><option value="ja" selected>日本語</option><option value="zh-cn">简体中文</option><option value="zh-tw">繁體中文</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="et">Eesti</option><option value="fr">Français</option></select></label>
-    <a class="download" href="#download" aria-label="アプリを入手"><span>アプリを入手</span> ↓</a>
+    <a class="download" href="#download" aria-label="ダウンロード"><span>ダウンロード</span> ↓</a>
   </div>
 </header>
 <main>
 <section class="hero wrap">
   <div class="intro">
     <h1>自撮り1枚で、<br><em>最高の一枚を。</em></h1>
-    <p>コンセプトを選ぶと、髪型、服、背景、メイクを組み合わせたAIポートレートが完成します。</p>
+    <p>「髪はそのまま、背景は夕暮れの海に」。自撮りを選んだら、思い描いた一枚を声や文字で伝えてみてください。</p>
   </div>
   <div class="showcase">
     <div class="fan">
@@ -60,9 +60,9 @@
         <img src="/assets/v340/look-3.webp" fetchpriority="high" alt="">キャラクター</button>
     </div>
     <div class="controls">
-  <button class="prev round" aria-label="前へ">←</button><button id="compare"><img src="/assets/v340/look-0.webp" alt="">元の自撮り <span>↗</span></button><button class="next round" aria-label="次へ">→</button>
+  <button class="prev round" aria-label="前へ">←</button><button id="compare"><img src="/assets/v340/look-0.webp" alt="">自撮りと見比べる <span>↗</span></button><button class="next round" aria-label="次へ">→</button>
 </div>
-    <small>架空のモデルを使ったAIの作例です</small>
+    <small>架空のモデルの自撮りをもとにしたAI作例です。</small>
   </div>
   <div class="try">
     <div class="stores">
@@ -73,25 +73,26 @@
   </div>
 </section>
 <section id="looks" class="wrap block">
-  <div class="row"><h2 id="mode-heading">お気に入りのルックを探す</h2><small>AIの作例</small></div>
+  <h2 id="mode-heading">今日はどんな一枚に？</h2>
+  <p class="hint">写真を開くと、アプリで使えるリクエストの例が見られます。</p>
   <div class="tabs"><button data-group="4" aria-pressed="true">すべて</button><button data-group="0" aria-pressed="false">雑誌風</button><button data-group="1" aria-pressed="false">旅行</button><button data-group="2" aria-pressed="false">キャラクター</button><button data-group="3" aria-pressed="false">ポートレート</button></div>
   <div class="gallery">
-    <button data-category="0"><img loading="lazy" src="/assets/v340/tailored.webp" alt="雑誌風 · 01"><span>雑誌風 <b>↗</b></span></button>
-<button data-category="1"><img loading="lazy" src="/assets/v340/coast.webp" alt="旅行 · 01"><span>旅行 <b>↗</b></span></button>
-<button data-category="2"><img loading="lazy" src="/assets/v340/toy.webp" alt="キャラクター · 01"><span>キャラクター <b>↗</b></span></button>
-<button data-category="3"><img loading="lazy" src="/assets/v340/gallery.webp" alt="ポートレート · 01"><span>ポートレート <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/night.webp" alt="雑誌風 · 02"><span>雑誌風 <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/lake.webp" alt="旅行 · 02"><span>旅行 <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/rabbit.webp" alt="キャラクター · 02"><span>キャラクター <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/garden.webp" alt="ポートレート · 02"><span>ポートレート <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/red.webp" alt="雑誌風 · 03"><span>雑誌風 <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/alley.webp" alt="旅行 · 03"><span>旅行 <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/cat.webp" alt="キャラクター · 03"><span>キャラクター <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/classic.webp" alt="ポートレート · 03"><span>ポートレート <b>↗</b></span></button>
-<button data-category="0" hidden><img loading="lazy" src="/assets/v340/velvet.webp" alt="雑誌風 · 04"><span>雑誌風 <b>↗</b></span></button>
-<button data-category="1" hidden><img loading="lazy" src="/assets/v340/duomo.webp" alt="旅行 · 04"><span>旅行 <b>↗</b></span></button>
-<button data-category="2" hidden><img loading="lazy" src="/assets/v340/figure.webp" alt="キャラクター · 04"><span>キャラクター <b>↗</b></span></button>
-<button data-category="3" hidden><img loading="lazy" src="/assets/v340/moody.webp" alt="ポートレート · 04"><span>ポートレート <b>↗</b></span></button>
+    <button data-category="0" data-request="深緑のスーツで袖口を整えているところを、窓からの光で雑誌風に。"><img loading="lazy" src="/assets/v340/tailored.webp" alt="雑誌風 · 01"><span>雑誌風 <b>↗</b></span></button>
+<button data-category="1" data-request="夕暮れの海辺で、クリーム色のシャツを着て手すりに寄りかかる姿に。"><img loading="lazy" src="/assets/v340/coast.webp" alt="旅行 · 01"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="ピンクのヘッドホンと薄紫のジャケットを着けたミニフィギュアにして。"><img loading="lazy" src="/assets/v340/toy.webp" alt="キャラクター · 01"><span>キャラクター <b>↗</b></span></button>
+<button data-category="3" data-request="明るいギャラリーで白いニットを着て、少しほほ笑むプロフィール写真に。"><img loading="lazy" src="/assets/v340/gallery.webp" alt="ポートレート · 01"><span>ポートレート <b>↗</b></span></button>
+<button data-category="0" data-request="雨上がりのネオン街で、オレンジのパーカーを着て振り返る姿に。" hidden><img loading="lazy" src="/assets/v340/night.webp" alt="雑誌風 · 02"><span>雑誌風 <b>↗</b></span></button>
+<button data-category="1" data-request="霧のかかった湖のほとりで、アイボリーのニットを着て自然に笑っているところを。" hidden><img loading="lazy" src="/assets/v340/lake.webp" alt="旅行 · 02"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="緑のエプロンを着て花束を抱えた、ウサギのお花屋さんにして。" hidden><img loading="lazy" src="/assets/v340/rabbit.webp" alt="キャラクター · 02"><span>キャラクター <b>↗</b></span></button>
+<button data-category="3" data-request="日差しの中、チューリップに囲まれて思いきり笑っている写真に。" hidden><img loading="lazy" src="/assets/v340/garden.webp" alt="ポートレート · 02"><span>ポートレート <b>↗</b></span></button>
+<button data-category="0" data-request="深い赤の背景で、黒のオフショルダーを着た顔のアップに。" hidden><img loading="lazy" src="/assets/v340/red.webp" alt="雑誌風 · 03"><span>雑誌風 <b>↗</b></span></button>
+<button data-category="1" data-request="冬の韓屋通りをキャメルのコートで散策する旅の一枚に。" hidden><img loading="lazy" src="/assets/v340/alley.webp" alt="旅行 · 03"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="日当たりのいい窓辺でしっぽを立てた茶トラ猫にして。" hidden><img loading="lazy" src="/assets/v340/cat.webp" alt="キャラクター · 03"><span>キャラクター <b>↗</b></span></button>
+<button data-category="3" data-request="グレーの背景に黒のジャケットと白いシャツで、正面からのプロフィール写真に。" hidden><img loading="lazy" src="/assets/v340/classic.webp" alt="ポートレート · 03"><span>ポートレート <b>↗</b></span></button>
+<button data-category="0" data-request="クリスマスの灯りを背に、黒いベルベットのワンピースで座っている姿に。" hidden><img loading="lazy" src="/assets/v340/velvet.webp" alt="雑誌風 · 04"><span>雑誌風 <b>↗</b></span></button>
+<button data-category="1" data-request="赤いドーム屋根を望む屋上で、髪をまとめてレンガ色のニットを着た姿に。" hidden><img loading="lazy" src="/assets/v340/duomo.webp" alt="旅行 · 04"><span>旅行 <b>↗</b></span></button>
+<button data-category="2" data-request="水色の背景に、青緑のスタジャンとスニーカーのミニフィギュアを。" hidden><img loading="lazy" src="/assets/v340/figure.webp" alt="キャラクター · 04"><span>キャラクター <b>↗</b></span></button>
+<button data-category="3" data-request="暗い部屋で顔の片側だけにあたたかい日が差すポートレートに。" hidden><img loading="lazy" src="/assets/v340/moody.webp" alt="ポートレート · 04"><span>ポートレート <b>↗</b></span></button>
   </div>
   <div class="controls">
   <button class="prev round" aria-label="前へ">←</button><output>01 / 04</output><button class="next round" aria-label="次へ">→</button>
@@ -101,17 +102,17 @@
   <div class="wrap walkthrough">
     <div class="steps">
       <div class="edition" id="app-preview-heading">使い方</div>
-      <h2>スタジオの使い方</h2>
-      <div class="step-list"><button data-image="/assets/v340/shots/ja-01.webp" aria-pressed="true"><span>01</span>3つの候補から選ぶか、シャッフルして新しい候補を表示します。</button>
-<button data-image="/assets/v340/shots/ja-02.webp" aria-pressed="false"><span>02</span>そのまま使うことも、一部だけ変えることもできます。</button>
-<button data-image="/assets/v340/shots/ja-03.webp" aria-pressed="false" id="hair-detail"><span>03</span>髪型や髪色を試してみましょう。</button>
-<button data-image="/assets/v340/shots/ja-05.webp" aria-pressed="false"><span>04</span>背景を選び、色を調整します。</button>
-<button data-image="/assets/v340/shots/ja-07.webp" aria-pressed="false"><span>05</span>写真をキャラクターやフィギュアに変えてみましょう。</button>
-<button data-image="/assets/v340/shots/ja-04.webp" aria-pressed="false"><span>06</span>仕上がりを調整し、保存またはシェアします。</button>
-<button data-image="/assets/v340/shots/ja-06.webp" aria-pressed="false"><span>07</span>マイフォトで元の写真、完成した写真、選んだスタイルを確認できます。</button></div>
+      <h2>自撮りから始めよう</h2>
+      <div class="step-list"><button data-image="/assets/v340/shots/ja-01.webp" aria-pressed="true"><span>01</span>気になる写真は長押しで拡大。別の3枚も無料で見られます。</button>
+<button data-image="/assets/v340/shots/ja-02.webp" aria-pressed="false"><span>02</span>白いニットだけ試したい？ 服は見本に合わせて、髪もメイクも背景も元のままに。</button>
+<button data-image="/assets/v340/shots/ja-03.webp" aria-pressed="false" id="hair-detail"><span>03</span>ボブにしてみる？ 髪色だけでも雰囲気が変わります。</button>
+<button data-image="/assets/v340/shots/ja-05.webp" aria-pressed="false"><span>04</span>すっきりしたプロフィール写真なら、無地の背景を選んで好きな色に。</button>
+<button data-image="/assets/v340/shots/ja-07.webp" aria-pressed="false"><span>05</span>もしも自分が猫だったら？ 動物やミニフィギュアに変身してみましょう。</button>
+<button data-image="/assets/v340/shots/ja-04.webp" aria-pressed="false"><span>06</span>お気に入りはスマホに保存。そのまま友だちにも送れます。</button>
+<button data-image="/assets/v340/shots/ja-06.webp" aria-pressed="false"><span>07</span>「マイ写真」を開くと、元の写真と仕上がり、選んだ組み合わせを見返せます。</button></div>
     </div>
     <figure>
-      <img id="screen" loading="lazy" src="/assets/v340/shots/ja-01.webp" alt="3つの候補から選ぶか、シャッフルして新しい候補を表示します。">
+      <img id="screen" loading="lazy" src="/assets/v340/shots/ja-01.webp" alt="気になる写真は長押しで拡大。別の3枚も無料で見られます。">
       <div class="controls">
   <button class="prev round" aria-label="前へ">←</button><output>01 / 07</output><button class="next round" aria-label="次へ">→</button>
 </div>
@@ -119,25 +120,32 @@
   </div>
 </section>
 <section class="wrap block" id="faq"><h2>よくある質問</h2>
-  <div><details><summary>希望を言葉で伝えられますか？</summary><p>はい。短いリクエストを文字や音声で入力し、作成前に編集できます。</p></details>
-<details><summary>作成にはいくらかかりますか？</summary><p>作成前に必要なトークン数や利用できる広告視聴のオプションをアプリで確認できます。</p></details>
-<details><summary>証明写真として使えますか？</summary><p>AIによる仕上がりは実際と異なる場合があります。提出先の規定をご確認ください。</p></details></div>
+  <div><details><summary>どんな自撮りがおすすめ？</summary><p>窓辺など明るい場所で、カメラを目の高さに。顔全体がはっきり写っていれば、スマホにある写真でも大丈夫です。</p></details>
+<details><summary>どう伝えたらいい？</summary><p>見本を選んでマイクをタップ。「前髪はそのまま、シャツは水色に」のように話してみてください。文字で入力したり、ルックブックの例文を貼り付けたりして、作成前に書き直せます。</p></details>
+<details><summary>無料で作れる？</summary><p>見本は無料で見られます。広告を見て作るボタンが表示されたら、最後まで見るとトークンを使わずに1枚作れます。必要なトークン数は作成前に確認できます。保存と共有は無料です。</p></details>
+<details><summary>途中で画面を閉じたら、どこで見られる？</summary><p>「マイ写真」で進み具合を確認できます。完成した写真を開くと、元の写真と見比べられます。以前の写真には選んだ組み合わせが残っていない場合があります。</p></details>
+<details><summary>証明写真として提出できる？</summary><p>AIで作った写真は実際の見た目と異なることがあります。AI写真を使えるか、サイズや背景に指定があるかを提出先にご確認ください。</p></details></div>
 </section>
 <section id="download" aria-label="myme studioをダウンロード">
   <div class="wrap"><div class="brand"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></div>
-  <h2>あなたの写真で試そう。</h2><div class="stores">
+  <h2>最初の一枚、どうする？</h2><div class="stores">
   <a href="https://apps.apple.com/app/id6759363960"><img src="/myme_Design%20Asset/svg/apple-store.svg" alt="">App Store</a>
   <a href="https://play.google.com/store/apps/details?id=com.mymecorp.myme"><img src="/myme_Design%20Asset/svg/google-play.svg" alt="">Google Play</a>
-</div><small>提供状況は端末や地域によって異なります。</small></div>
+</div><small>使える機能は端末や地域によって異なります。</small></div>
 </section>
 </main>
 <footer class="wrap">
   <div class="row"><a class="brand" href="#top"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></a><div class="legal"><a href="/privacy/">プライバシーポリシー</a><a href="/legal/">利用規約</a><a href="/account-deletion/">アカウント削除</a></div></div>
   <p>お困りですか？<br>お問い合わせ: <a href="mailto:myme@mymecorp.xyz">myme@mymecorp.xyz</a></p><p>事業者名: myme Corp. OÜ | 登録国: エストニア | 法人形態: 有限会社 | レジストリコード: 17506092<br>住所: Sepapaja tn 6, 15551 Tallinn, Harju Maakond, Estonia</p><small>© 2026 myme studio. All rights reserved.</small>
 </footer>
-<dialog id="viewer" aria-label="AIの作例">
+<dialog id="viewer" aria-label="AI作例">
   <button class="close round" aria-label="閉じる">×</button>
   <div class="pictures"><figure><img src="/assets/v340/look-0.webp" alt=""><figcaption>元の自撮り</figcaption></figure><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div id="example" hidden>
+    <small>アプリで見本を選び、リクエスト欄に貼り付けてください。</small>
+    <p id="request" aria-live="polite"></p>
+    <button id="copy-line" data-done="コピーしました" data-manual="文章を選択しました。「コピー」を押してください。" aria-live="polite">例文をコピー</button>
+  </div>
   <div class="controls">
   <button class="prev round" aria-label="前へ">←</button><output></output><button class="next round" aria-label="次へ">→</button>
 </div>

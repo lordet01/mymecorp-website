@@ -5,7 +5,7 @@
 <title>Looks from Instagram | myme studio</title>
 <meta property="og:title" content="myme studio — One selfie. Your best shot.">
 <meta property="og:image" content="https://mymecorp.xyz/assets/v340/share.jpg?best-shot">
-<meta name="description" content="One selfie. Your best shot. Try your favorite looks from Instagram in myme studio.">
+<meta name="description" content="Find a look you saw on Instagram or copy a photo idea from the myme studio lookbook.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="icon" href="/myme_Design%20Asset/favicon/favicon.ico">
 <style>
@@ -16,7 +16,7 @@
 h1 span{display:inline-block;color:#c4c8ce}
 </style>
 </head>
-<body><main><a class="brand" href="/"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></a><header><h1>One selfie. <span>Your best shot.</span></h1><p>Try an editorial portrait, a travel photo or a character. <a href="/get/" class="fallback">Get the app ↗</a></p><div class="samples"><img src="/assets/v340/look-0.webp" alt="Original selfie"><img src="/assets/v340/look-1.webp" alt="AI editorial"><img src="/assets/v340/look-2.webp" alt="AI travel portrait"><img src="/assets/v340/look-3.webp" alt="AI character"></div><h2>Looks from Instagram</h2><p>Pick a look from our posts and try it with your selfie.</p></header><div id="content" aria-live="polite"><p class="note">Loading looks…</p></div><p class="note">New to myme? <a class="fallback" href="https://mymecorp.xyz/get">Get the app</a>.</p></main>
+<body><main><a class="brand" href="/"><img src="/assets/v340/myme-studio.png" width="918" height="160" alt="myme studio"></a><header><h1>One selfie. <span>Your best shot.</span></h1><p>Same selfie, three ways. Which one would you try first? <a href="/get/" class="fallback">Get the app ↗</a></p><div class="samples"><img src="/assets/v340/look-0.webp" alt="Original selfie"><img src="/assets/v340/look-1.webp" alt="AI editorial"><img src="/assets/v340/look-2.webp" alt="AI travel portrait"><img src="/assets/v340/look-3.webp" alt="AI character"></div><h2>Looks from Instagram</h2><p>Spotted a favorite on our feed? Open the look below to try it with your selfie.</p></header><div id="content" aria-live="polite"><p class="note">Loading looks…</p></div><p class="note">Want to make it your own? <a class="fallback" href="/#looks">Copy a photo idea from the lookbook →</a></p></main>
 <script>
 (async function(){
  const base='https://myme-https.external.intflow.dev/api';
@@ -25,9 +25,9 @@ h1 span{display:inline-block;color:#c4c8ce}
  try {
   const response=await fetch(base+'/viral/styles',{cache:'no-store'}); if(!response.ok) throw Error('unavailable'); const data=await response.json();
   content.replaceChildren();
-  if(!data.cards || !data.cards.length){content.textContent='Looks are being prepared. Please check back soon.';return;}
+  if(!data.cards || !data.cards.length){content.textContent='There are no Instagram looks here yet. Try a photo idea from the lookbook below.';return;}
   const seen=new Set();
-  for(const card of data.cards){if(seen.has(card.id))continue; seen.add(card.id);const section=document.createElement('section');section.className='group';const title=document.createElement('h2');const match=String(card.id||'').match(/^(\d{4})(\d{2})(\d{2})/);title.textContent=match?`${match[1]}.${match[2]}.${match[3]}`:'Featured looks';section.append(title);const grid=document.createElement('div');grid.className='grid';for(const look of card.looks){if(!look.url || !look.preview) continue;const a=document.createElement('a');a.className='look';a.href=look.url;const img=document.createElement('img');img.src=look.preview;img.alt=look.label||'Style';img.loading='lazy';const label=document.createElement('div');label.className='label';label.textContent=look.label||'Look';const action=document.createElement('span');action.className='action';action.textContent='Make it yours →';label.append(action);a.append(img,label);grid.append(a)}section.append(grid);content.append(section)}
- }catch(e){content.innerHTML='<a class="fallback" href="/#looks">Explore the lookbook →</a>'}
+  for(const card of data.cards){if(seen.has(card.id))continue; seen.add(card.id);const section=document.createElement('section');section.className='group';const title=document.createElement('h2');const match=String(card.id||'').match(/^(\d{4})(\d{2})(\d{2})/);title.textContent=match?`${match[1]}.${match[2]}.${match[3]}`:'Featured looks';section.append(title);const grid=document.createElement('div');grid.className='grid';for(const look of card.looks){if(!look.url || !look.preview) continue;const a=document.createElement('a');a.className='look';a.href=look.url;const img=document.createElement('img');img.src=look.preview;img.alt=look.label||'Style';img.loading='lazy';const label=document.createElement('div');label.className='label';label.textContent=look.label||'Look';const action=document.createElement('span');action.className='action';action.textContent='Try this look →';label.append(action);a.append(img,label);grid.append(a)}section.append(grid);content.append(section)}
+ }catch(e){content.innerHTML='We couldn’t load these looks. You can still try the ideas in the lookbook.'}
 })();
 </script></body></html>
