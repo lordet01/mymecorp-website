@@ -349,6 +349,19 @@
             </div>
         </section>
 
+        <section class="panel" aria-labelledby="apple-ads-funnel-title">
+            <h2 id="apple-ads-funnel-title">한국 Apple Ads · iOS 유입</h2>
+            <p class="muted" id="apple-ads-funnel-note" aria-live="polite">운영 데이터 연결 대기</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>캠페인 ID</th><th>첫 실행</th><th>연결 계정</th>
+                        <th>첫 결과</th><th>D1 재방문</th><th>D7 재방문</th>
+                        <th>결제 시도 계정</th><th>구매 계정</th><th>토큰 지급</th></tr></thead>
+                    <tbody id="apple-ads-funnel-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
         <section class="panel" aria-labelledby="checkout-title">
             <h2 id="checkout-title">결제 시도별 진단 <span class="badge" id="checkout-count">—</span></h2>
             <p class="sub" id="checkout-note"></p>
@@ -760,6 +773,36 @@
             }
         }
 
+        function renderAppleAdsFunnel(data) {
+            const report = data.apple_ads_funnel;
+            const note = document.getElementById("apple-ads-funnel-note");
+            const body = document.getElementById("apple-ads-funnel-rows");
+            body.replaceChildren();
+            if (!report) {
+                note.textContent = "운영 데이터 연결 대기 중입니다.";
+                return;
+            }
+            if (!report.campaigns.length) {
+                note.textContent = "Apple이 확인한 한국 검색 광고 유입이 아직 없습니다.";
+                return;
+            }
+            note.textContent = "최근 " + report.days + "일 첫 실행 · 연결 계정의 첫 결과와 결제는 첫 실행 후 " +
+                report.outcome_days + "일 · 재방문은 관측 기간이 지난 기기 기준 · 토큰은 App Store 운영 원장 기준";
+            const returned = (count, eligible) => eligible ? fmtInt(count) + " / " + fmtInt(eligible) : "관측 중";
+            for (const campaign of report.campaigns) {
+                const row = document.createElement("tr");
+                for (const value of [campaign.campaign_id, fmtInt(campaign.first_opens), fmtInt(campaign.linked),
+                    fmtInt(campaign.first_results), returned(campaign.d1, campaign.d1_eligible),
+                    returned(campaign.d7, campaign.d7_eligible), fmtInt(campaign.checkout_users),
+                    fmtInt(campaign.paid_users), fmtInt(campaign.tokens) + " (" + fmtInt(campaign.grants) + "건)"]) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                }
+                body.appendChild(row);
+            }
+        }
+
         function renderCheckout(data) {
             const report = data.checkout_traces;
             const rows = document.getElementById("checkout-rows");
@@ -1046,6 +1089,7 @@
             }
             document.getElementById("data-source").textContent = srcLabel;
 
+            renderAppleAdsFunnel(data);
             renderCheckout(data);
             renderFunnel(data);
 
