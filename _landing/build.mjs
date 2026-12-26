@@ -145,7 +145,7 @@ ${Object.keys(names).map(k=>`<link rel="alternate" hreflang="${k}" href="${domai
 </dialog>
 <dialog id="film" aria-label="${hero[3]}">
   <button class="close round" aria-label="${cta[4]}">×</button>
-  <video playsinline controls preload="none" src="${path}your-best-shot.mp4"></video>
+  <video playsinline controls preload="none" src="${path}your-best-shot.mp4?studio-1226"></video>
 </dialog>
 </body>
 </html>
