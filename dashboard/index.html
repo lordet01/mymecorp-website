@@ -413,7 +413,7 @@
                         <tbody id="geo-detail"></tbody>
                     </table>
                 </div>
-                <p class="muted">첫 관측에는 기존 기기도 포함됩니다. 첫 결과와 공유는 관측 기간에 성공한 계정 수입니다. D1·D7은 한국 날짜 기준 재방문 기기 수와 관측이 끝난 기기 수입니다. 시도 ID가 없는 결제는 시도 건수에서 제외합니다.</p>
+                <p class="muted">첫 관측에는 기존 기기도 포함됩니다. 로그인으로 표시된 행은 기기 정보가 없는 앱 버전의 로그인 계정 기준입니다. 첫 결과와 공유는 관측 기간에 성공한 계정 수입니다. D1·D7은 한국 날짜 기준 재방문 수와 관측이 끝난 대상 수입니다. 시도 ID가 없는 결제는 시도 건수에서 제외합니다.</p>
             </details>
             <h3>홍보 링크에서 스토어로 이동</h3>
             <p class="muted" id="geo-clicks-note"></p>
@@ -888,7 +888,8 @@
             }
             const match = r => (!selected || (r.country || r.target) === selected) && (!platform || platform === r.platform);
             const os = k => k === "ios" ? "iOS" : "Android";
-            const label = r => geoName(r.country) + " · " + os(r.platform);
+            const signed = r => String(r.basis || "").startsWith("signed");
+            const label = r => geoName(r.country) + " · " + os(r.platform) + (signed(r) ? " · 로그인" : "");
             const total = (rows, key) => rows.reduce((n,r) => n + Number(r[key] || 0), 0);
             const add = (el,values) => {
                 const line = el.insertRow();
@@ -917,7 +918,7 @@
             for (const r of filtered) {
                 if (!grouped.has(label(r))) grouped.set(label(r),[]);
                 grouped.get(label(r)).push(r);
-                add(geoEl("detail"), [label(r), originText(r), r.locale, r.opens, r.existing, r.linked, r.signups, r.results, r.shares,
+                add(geoEl("detail"), [label(r), originText(r), r.locale, r.opens, signed(r) ? "—" : r.existing, r.linked, r.signups, r.results, r.shares,
                     returned(r,"d1"),returned(r,"d7"),r.checkout,r.attempts,r.paid,r.purchases,r.grants,r.tokens,r.refunds]);
             }
             for (const [name, rows] of grouped) {
@@ -929,7 +930,7 @@
             geoEl("note").textContent = report.unavailable ? "앱 기록 조회에 실패했습니다. 다음 갱신 때 다시 확인합니다." :
                 !data.country_journey ? "로그인한 운영 서버의 국가별 자료를 기다리고 있습니다." :
                 !filtered.length ? (cohorts.length ? "선택한 조건의 앱 기록이 없습니다." : "국가 추적 지원 버전의 첫 실행을 기다리고 있습니다. 이전 설치와 결제에 국가를 임의로 배정하지 않습니다.") :
-                "최근 " + report.days + "일 첫 관측 기기 기준 · 계정 연결 후 첫 관측일부터 " + report.window + "일 이내 활동 · 결제 시도는 계정 수, 결제와 지급은 환불·테스트를 제외한 거래 건수입니다. 국가는 Apple Ads 확인값 또는 앱 스토어 지역을 사용합니다.";
+                "최근 " + report.days + "일 기기 첫 관측 또는 로그인 계정 기준 · 계정 연결 후 첫 관측일부터 " + report.window + "일 이내 활동 · 결제 시도는 계정 수, 결제와 지급은 환불·테스트를 제외한 거래 건수입니다. 국가는 Apple Ads 확인값 또는 앱 스토어 지역을 사용합니다. 로그인 행은 기기별 집계와 구분합니다.";
             const moves = links.filter(match);
             geoEl("web").hidden = !moves.length;
             geoEl("clicks-note").textContent = (!moves.length ? "해당 링크 기록이 없습니다. " : "최근 " + report.days + "일 기준입니다. ") + "대상 국가는 홍보 링크의 설정값입니다. 이동 횟수에는 중복이 포함될 수 있으며 실제 설치·구매와 별도로 집계합니다.";
