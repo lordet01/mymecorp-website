@@ -355,8 +355,7 @@
 
     <script>
     (function () {
-        const SESSION_KEY = "myme_style_dash_ok";
-        const PASSWORD = "3121";
+        let password = "";
         const API_BASE = "https://myme-https.external.intflow.dev/api/corp/style-dashboard";
         const PAGE = 50;
         const NEED_LABELS = ["id","apply","profile","dating","wedding","graduation","kids","occasion","creative","k_photo"];
@@ -385,9 +384,9 @@
         let mutationsPending = 0;
         const REFRESH_MS = 120000;
 
-        function unlocked() { return sessionStorage.getItem(SESSION_KEY) === "1"; }
+        function unlocked() { return !!password && !dash.classList.contains("hidden"); }
         function showDash() {
-            gate.classList.add("hidden"); dash.classList.remove("hidden"); loadList();
+            gate.classList.add("hidden"); dash.classList.remove("hidden");
             if (refreshTimer) clearInterval(refreshTimer);
             refreshTimer = setInterval(autoRefresh, REFRESH_MS);
         }
@@ -396,6 +395,7 @@
                 drawer.classList.contains("hidden") && createModal.classList.contains("hidden")) loadList();
         }
         function showGate() {
+            password = ""; form.reset(); grid.replaceChildren(); lastCards = "";
             dash.classList.add("hidden");
             drawer.classList.add("hidden");
             createModal.classList.add("hidden");
@@ -407,17 +407,17 @@
         }
 
         function headers() {
-            return { "X-Corp-Dashboard-Password": PASSWORD, "Content-Type": "application/json" };
+            return { "X-Corp-Dashboard-Password": password, "Content-Type": "application/json" };
         }
 
         async function api(path, opts) {
-            const res = await fetch(API_BASE + path, Object.assign({ headers: headers(), cache: "no-store" }, opts || {}));
+            const res = await fetch(API_BASE + path, Object.assign({ headers: headers(), redirect: "error", cache: "no-store" }, opts || {}));
             const text = await res.text();
             let data = null;
             try { data = text ? JSON.parse(text) : null; } catch (_) { data = { detail: text }; }
             if (!res.ok) {
                 const detail = (data && data.detail) ? data.detail : res.status;
-                throw new Error(String(detail));
+                throw Object.assign(new Error(String(detail)), {status: res.status});
             }
             return data;
         }
@@ -517,8 +517,12 @@
                 metaStatus.textContent = "갱신 " + new Date(lastListAt).toLocaleTimeString("ko-KR") + " · 2분마다 자동 갱신";
                 const cards = (data.cards || []).map(cardHtml).join("") || '<p class="sub">카드가 없습니다.</p>';
                 if (cards !== lastCards) { grid.innerHTML = cards; lastCards = cards; }
+                return true;
             } catch (e) {
                 if (seq !== listSeq) return;
+                if (e.status === 401 || e.status === 403) {
+                    showGate(); err.textContent = "암호를 확인해 주세요.";
+                }
                 metaStatus.textContent = "갱신 실패 · 기존 목록 유지 · 다시 시도해 주세요";
             } finally {
                 clearTimeout(timeout);
@@ -731,7 +735,7 @@
         async function loadDraftPreviewBlob(draftId) {
             const res = await fetch(
                 API_BASE + "/create/drafts/" + encodeURIComponent(draftId) + "/preview",
-                { headers: { "X-Corp-Dashboard-Password": PASSWORD }, cache: "no-store" }
+                { headers: { "X-Corp-Dashboard-Password": password }, redirect: "error", cache: "no-store" }
             );
             if (!res.ok) throw new Error("preview " + res.status);
             const blob = await res.blob();
@@ -806,20 +810,30 @@
             }
         }
 
-        form.addEventListener("submit", function (e) {
+        form.addEventListener("submit", async function (e) {
             e.preventDefault();
-            const value = document.getElementById("password").value;
-            if (value === PASSWORD) {
-                sessionStorage.setItem(SESSION_KEY, "1");
-                err.textContent = "";
-                showDash();
-            } else {
-                err.textContent = "암호가 올바르지 않습니다.";
+            const field = document.getElementById("password");
+            const button = form.querySelector("button");
+            if (!field.value.trim() || button.disabled) return;
+            button.disabled = true;
+            password = field.value.trim();
+            err.textContent = "";
+            offset = 0;
+            try {
+                if (await loadList()) {
+                    field.value = "";
+                    showDash();
+                } else {
+                    password = "";
+                    if (!err.textContent) err.textContent = "운영 서버 연결을 확인해 주세요.";
+                }
+            } finally {
+                button.disabled = false;
             }
         });
 
         document.getElementById("btn-lock").addEventListener("click", function () {
-            sessionStorage.removeItem(SESSION_KEY); showGate();
+            showGate(); location.reload();
         });
         document.getElementById("btn-create").addEventListener("click", openCreateModal);
         document.getElementById("create-close").addEventListener("click", closeCreateModal);
@@ -919,8 +933,8 @@
             });
         });
 
-        if (unlocked()) showDash();
-        else showGate();
+
+        showGate();
     })();
     </script>
 </body>

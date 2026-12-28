@@ -41,6 +41,7 @@
 .brand img{width:min(50vw,184px);height:auto}
 h1 span{display:inline-block;color:#c4c8ce}
 </style>
+  <script src="/assets/v340/entry.js"></script>
   <script>
     (function () {
       var IOS = "https://apps.apple.com/app/id6759363960";
@@ -50,9 +51,9 @@ h1 span{display:inline-block;color:#c4c8ce}
       var isAndroid = /Android/i.test(ua);
       // Immediate redirect on phone; desktop keeps both buttons below.
       if (isIOS) {
-        window.location.replace(IOS);
+        window.location.replace(window.mymeStoreRedirect ? window.mymeStoreRedirect(IOS) : IOS);
       } else if (isAndroid) {
-        window.location.replace(ANDROID);
+        window.location.replace(window.mymeStoreRedirect ? window.mymeStoreRedirect(ANDROID) : ANDROID);
       }
       window.__MYME_STORE__ = { ios: IOS, android: ANDROID };
     })();

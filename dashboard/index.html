@@ -151,6 +151,33 @@
             .kpis, .kpis.five, .kpis.six { grid-template-columns: 1fr; }
             .funnel-row { grid-template-columns: 88px 1fr 52px; }
         }
+        #country-journey { scroll-margin-top: 16px; }
+        @media (min-width:561px) { .geo-swipe { display:none; } }
+        #country-journey .muted { color: var(--text-regular); font-size: .82rem; line-height: 1.65; margin: 8px 0 14px; }
+        #country-journey h2, #country-journey h3 { margin: 0; }
+        #country-journey h3 { margin-top: 26px; font-size: 1.02rem; }
+        #country-journey summary { cursor: pointer; color: var(--studio-rose); font-size: .9rem; padding: 14px 0 5px; }
+        #country-journey select { color-scheme: dark; background: #212125; border: 1px solid var(--border); border-radius: 9px; color: var(--text-dark); font: inherit; font-size: .83rem; padding: 8px 12px; max-width: 100%; }
+        .geo-head,.geo-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+        .geo-scroll { max-height: 345px; overflow: auto; }
+        .geo-scroll th { position: sticky; top: 0; z-index: 1; background: var(--bg-panel); }
+        .geo-scroll td:first-child,.geo-scroll th:first-child { position: sticky; left: 0; background: var(--bg-panel); }
+        .geo-scroll th:first-child { z-index: 2; }
+        .geo-scroll td:first-child { font-weight: 600; color: var(--text-dark); }
+        #geo-totals { display: grid; gap: 10px; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 12px 0; }
+        #geo-totals div { background: #202024; padding: 12px 14px; border-radius: 12px; color: var(--ios); font-size: .82rem; }
+        #geo-totals div:last-child { color: var(--android); }
+        #geo-totals strong { display: block; font-size: 1.55rem; padding-top: 4px; color: var(--text-dark); }
+        #geo-funnel td:nth-child(9).warn { color: var(--accent); font-weight: 700; }
+        @media (max-width: 560px) {
+            #geo-totals { gap: 5px; }
+            #country-journey table[aria-label="국가별 공식 스토어 수치"] :is(td,th) { padding: 9px 3px; letter-spacing: 0; text-transform: none; }
+            #geo-store td { font-size: .78rem; }
+            .geo-swipe { display:block; font-size: .72rem; color: var(--text-regular); margin: 8px 0; }
+            #geo-totals div { font-size: .71rem; padding: 10px 7px; word-break: keep-all; }
+            .geo-filters { flex: 1 1 100%; justify-content: flex-start; }
+            #country-journey select { padding: 8px; max-width: 55%; }
+        }
     </style>
 </head>
 <body>
@@ -176,6 +203,7 @@
                 <p class="sub" style="margin-bottom:0">누적 총계 · 일간 변화 · 퍼널 · 리텐션 · 플랫폼 성과</p>
             </div>
             <div class="top-actions">
+                <a class="btn secondary" href="#country-journey" style="text-decoration:none">국가별 유입</a>
                 <button type="button" class="btn secondary" id="refresh">새로고침</button>
                 <button type="button" class="btn secondary" id="logout">잠금</button>
             </div>
@@ -349,12 +377,60 @@
             </div>
         </section>
 
+        <section id="country-journey" class="panel" aria-labelledby="country-title">
+            <div class="geo-head">
+                <h2 id="country-title">국가별 유입과 결제</h2>
+                <div class="geo-filters">
+                    <select id="geo-country" aria-label="국가 필터"><option value="">전체 국가</option></select>
+                    <select id="geo-os" aria-label="운영체제 필터"><option value="">모든 OS</option><option value="ios">iOS</option><option value="android">Android</option></select>
+                </div>
+            </div>
+            <p id="geo-dates" class="muted" aria-live="polite"></p>
+            <div id="geo-totals"></div>
+            <div class="geo-scroll">
+                <table aria-label="국가별 공식 스토어 수치">
+                    <thead><tr><th>국가</th><th>iOS 최초</th><th>iOS 재다운</th><th>Play 설치</th></tr></thead>
+                    <tbody id="geo-store"></tbody>
+                </table>
+            </div>
+            <h3>앱 첫 관측부터 토큰 지급까지</h3>
+            <p class="muted" id="geo-note"></p>
+            <div class="geo-scroll" id="geo-progress">
+                <span class="geo-swipe">표를 옆으로 밀면 지급 내역까지 볼 수 있습니다.</span>
+                <table aria-label="앱 첫 관측 이후 국가별 전환">
+                    <thead><tr><th>국가 · OS</th><th>첫 관측</th><th>계정 연결</th><th>신규 가입</th><th>첫 결과</th><th>결제 시도</th>
+                        <th>결제</th><th>지급 확인</th><th>지급 미확인</th><th>지급 토큰</th></tr></thead>
+                    <tbody id="geo-funnel"></tbody>
+                </table>
+            </div>
+            <details id="geo-details">
+                <summary>유입 경로별 공유 · 재방문 · 거래 상세</summary>
+                <div class="geo-scroll">
+                    <table aria-label="유입 경로별 전환 상세">
+                        <thead><tr><th>국가 · OS</th><th>유입 경로 · 캠페인</th><th>앱 언어</th><th>첫 관측</th><th>기존 기기</th>
+                            <th>계정 연결</th><th>가입</th><th>첫 결과</th><th>공유</th><th>D1</th><th>D7</th><th>시도 계정</th>
+                            <th>시도 ID</th><th>결제 계정</th><th>결제 건</th><th>지급 건</th><th>지급 토큰</th><th>환불·보류</th></tr></thead>
+                        <tbody id="geo-detail"></tbody>
+                    </table>
+                </div>
+                <p class="muted">첫 관측에는 기존 기기도 포함됩니다. 첫 결과와 공유는 관측 기간에 성공한 계정 수입니다. D1·D7은 한국 날짜 기준 재방문 기기 수와 관측이 끝난 기기 수입니다. 시도 ID가 없는 결제는 시도 건수에서 제외합니다.</p>
+            </details>
+            <h3>홍보 링크에서 스토어로 이동</h3>
+            <p class="muted" id="geo-clicks-note"></p>
+            <div class="geo-scroll" id="geo-web">
+                <table aria-label="국가별 홍보 링크 이동">
+                    <thead><tr><th>대상 국가</th><th>OS</th><th>채널</th><th>캠페인</th><th>이동 횟수</th></tr></thead>
+                    <tbody id="geo-links"></tbody>
+                </table>
+            </div>
+        </section>
+
         <section class="panel" aria-labelledby="apple-ads-funnel-title">
-            <h2 id="apple-ads-funnel-title">한국 Apple Ads · iOS 유입</h2>
+            <h2 id="apple-ads-funnel-title">Apple Ads · 국가별 iOS 유입</h2>
             <p class="muted" id="apple-ads-funnel-note" aria-live="polite">운영 데이터 연결 대기</p>
             <div style="overflow-x:auto">
                 <table>
-                    <thead><tr><th>캠페인 ID</th><th>첫 실행</th><th>연결 계정</th>
+                    <thead><tr><th>국가 · 캠페인 ID</th><th>첫 실행</th><th>연결 계정</th>
                         <th>첫 결과</th><th>D1 재방문</th><th>D7 재방문</th>
                         <th>결제 시도 계정</th><th>구매 계정</th><th>토큰 지급</th></tr></thead>
                     <tbody id="apple-ads-funnel-rows"></tbody>
@@ -367,7 +443,7 @@
             <p class="sub" id="checkout-note"></p>
             <div style="overflow-x:auto">
                 <table>
-                    <thead><tr><th>마지막 기록</th><th>OS</th><th>상품</th><th>시도 ID</th><th>마지막 확인 단계</th><th>토큰</th></tr></thead>
+                    <thead><tr><th>마지막 기록</th><th>OS</th><th>국가 · 유입</th><th>상품</th><th>시도 ID</th><th>마지막 확인 단계</th><th>토큰</th></tr></thead>
                     <tbody id="checkout-rows"></tbody>
                 </table>
             </div>
@@ -464,8 +540,7 @@
 
     <script>
     (function () {
-        const SESSION_KEY = "myme_corp_dash_ok";
-        const PASSWORD = "3121";
+        let password = "";
         const LIVE_API = "https://myme-https.external.intflow.dev/api/corp/dashboard/metrics";
         const SNAPSHOT_URL = "./metrics.json";
         // Live API is authoritative; poll while the tab is open (server TTL cache ≈0.3s warm).
@@ -485,23 +560,38 @@
         let livePending = false;
         let lastLiveAt = 0;
         let firstLiveHint = "";
-        const initialNavigation = sessionStorage.getItem(SESSION_KEY) === "1";
         let openedAt = 0;
         document.getElementById("chart-lib").addEventListener("load", function () {
             if (lastData && unlocked()) renderChart(lastData);
         });
 
-        function unlocked() { return sessionStorage.getItem(SESSION_KEY) === "1"; }
-        function showDash() {
+        function unlocked() { return !!password; }
+        function showDash(data) {
+            liveSynced = true;
+            lastLiveAt = Date.now();
+            firstLiveHint = " · 첫 데이터 " + ((performance.now()-openedAt)/1000).toFixed(2) + "초";
             gate.classList.add("hidden");
             dash.classList.remove("hidden");
-            liveSynced = false;
-            openedAt = initialNavigation && !lastData ? 0 : performance.now();
-            firstLiveHint = "";
-            loadMetrics({ placeholder: true });
+            render(data);
+            if (location.hash === "#country-journey") document.getElementById("country-journey").scrollIntoView();
+            const stale = data.cache && data.cache.stale;
+            setLoadHint((stale ? "서버에서 최신 자료 수집 중" : HINT_LIVE) + firstLiveHint);
+            if (stale) {
+                const seq = loadSeq;
+                setTimeout(() => {
+                    if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({followUp: true});
+                }, 12000);
+            }
             startAutoRefresh();
         }
         function showGate() {
+            password = ""; lastData = null; liveSynced = false;
+            if (chart) { chart.destroy(); chart = null; }
+            for (const id of ["store","detail","links","funnel","totals"]) geoEl(id).replaceChildren();
+            geoEl("country").replaceChildren(new Option("전체 국가",""));
+            geoEl("os").value = "";
+            document.getElementById("checkout-rows").replaceChildren();
+            form.reset();
             dash.classList.add("hidden"); gate.classList.remove("hidden");
             if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
             ++loadSeq;
@@ -594,9 +684,9 @@
 
         async function fetchOne(url, opts) {
             const headers = {};
-            if (!String(url).endsWith(".json")) headers["X-Corp-Dashboard-Password"] = PASSWORD;
-            const res = await fetch(url, { headers: headers, cache: "no-store", signal: opts && opts.signal });
-            if (!res.ok) throw new Error(url + " " + res.status);
+            if (!String(url).endsWith(".json")) headers["X-Corp-Dashboard-Password"] = opts && opts.login || password;
+            const res = await fetch(url, { headers: headers, redirect: "error", cache: "no-store", signal: opts && opts.signal });
+            if (!res.ok) throw Object.assign(new Error("request failed"), {status: res.status});
             const data = await res.json();
             if (!data.totals || !Object.prototype.hasOwnProperty.call(data.totals, "arppu_usd")) {
                 throw new Error("이전 집계 형식입니다. 최신 운영 집계를 기다립니다.");
@@ -773,6 +863,82 @@
             }
         }
 
+        const geoEl = name => document.getElementById("geo-" + name);
+        const geoName = (() => {
+            let names;
+            try { names = new Intl.DisplayNames(["ko"], {type: "region"}); } catch (_) {}
+            return cc => {
+                if (cc === "WW") return "전 세계 공통";
+                if (!/^[A-Z]{2}$/.test(cc) || cc === "ZZ") return "국가 미확인";
+                return names ? names.of(cc) + " " + cc : cc;
+            };
+        })();
+        const originText = row => [row.channel === "apple_ads" ? "Apple Ads" : row.channel || "경로 미확인", row.campaign].filter(Boolean).join(" · ");
+        function renderCountryJourney(data) {
+            const report = data.country_journey || {};
+            const store = report.stores || {}, coverage = store.coverage || {};
+            const stores = store.rows || [], cohorts = report.cohorts || [], links = report.links || [];
+            const selector = geoEl("country"), platform = geoEl("os").value, selected = selector.value;
+            const countries = new Set([...stores,...cohorts,...links].map(x => x.country || x.target));
+            if (selected) countries.add(selected);
+            const options = [...countries].sort((a,b) => geoName(a).localeCompare(geoName(b), "ko"));
+            if (Array.from(selector.options).slice(1).map(o => o.value).join() !== options.join()) {
+                selector.replaceChildren(new Option("전체 국가",""), ...options.map(cc => new Option(geoName(cc), cc)));
+                selector.value = selected;
+            }
+            const match = r => (!selected || (r.country || r.target) === selected) && (!platform || platform === r.platform);
+            const os = k => k === "ios" ? "iOS" : "Android";
+            const label = r => geoName(r.country) + " · " + os(r.platform);
+            const total = (rows, key) => rows.reduce((n,r) => n + Number(r[key] || 0), 0);
+            const add = (el,values) => {
+                const line = el.insertRow();
+                for (const v of values) line.insertCell().textContent = typeof v === "number" ? fmtInt(v) : v;
+                return line;
+            };
+            const range = k => coverage[k] ? os(k) + " " + coverage[k].from + " ~ " + coverage[k].through + " (" + coverage[k].days + "일분)" : os(k) + " 보고서 대기";
+            geoEl("dates").textContent = "최근 30일 공식 보고서 중 수집된 기간  ·  " + (platform ? range(platform) : range("ios") + "  /  " + range("android"));
+            const visible = stores.filter(r => (!selected || r.country === selected) && (!platform || (platform === "ios" ? r.ios_first + r.ios_repeat : r.android_devices)));
+            const columns = [["ios","ios_first","iOS 최초 다운로드"],["ios","ios_repeat","iOS 재다운로드"],["android","android_devices","Play 기기 설치"]];
+            const available = k => coverage[k] && (!platform || platform === k);
+            const totals = geoEl("totals");
+            totals.replaceChildren();
+            for (const [k,key,caption] of columns) {
+                const card = document.createElement("div"), n = document.createElement("strong");
+                n.textContent = available(k) ? fmtInt(total(visible,key)) : "—";
+                card.append(caption,n);
+                totals.append(card);
+            }
+            for (const k of ["store","funnel","detail","links"]) geoEl(k).replaceChildren();
+            for (const r of visible) add(geoEl("store"),[geoName(r.country), ...columns.map(([k,key]) => available(k) ? r[key] : "—")]);
+            if (!visible.length) add(geoEl("store"), ["표시할 스토어 기록 없음","—","—","—"]);
+            const filtered = cohorts.filter(match);
+            const grouped = new Map();
+            const returned = (r,k) => r[k+"_eligible"] ? fmtInt(r[k]) + " / " + fmtInt(r[k+"_eligible"]) : "관측 중";
+            for (const r of filtered) {
+                if (!grouped.has(label(r))) grouped.set(label(r),[]);
+                grouped.get(label(r)).push(r);
+                add(geoEl("detail"), [label(r), originText(r), r.locale, r.opens, r.existing, r.linked, r.signups, r.results, r.shares,
+                    returned(r,"d1"),returned(r,"d7"),r.checkout,r.attempts,r.paid,r.purchases,r.grants,r.tokens,r.refunds]);
+            }
+            for (const [name, rows] of grouped) {
+                const missing = total(rows,"purchases") - total(rows,"grants");
+                const line = add(geoEl("funnel"),[name, ...["opens","linked","signups","results","checkout","purchases","grants"].map(k => total(rows,k)),missing,total(rows,"tokens")]);
+                if (missing > 0) line.cells[8].className = "warn";
+            }
+            geoEl("progress").hidden = geoEl("details").hidden = !filtered.length;
+            geoEl("note").textContent = report.unavailable ? "앱 기록 조회에 실패했습니다. 다음 갱신 때 다시 확인합니다." :
+                !data.country_journey ? "로그인한 운영 서버의 국가별 자료를 기다리고 있습니다." :
+                !filtered.length ? (cohorts.length ? "선택한 조건의 앱 기록이 없습니다." : "국가 추적 지원 버전의 첫 실행을 기다리고 있습니다. 이전 설치와 결제에 국가를 임의로 배정하지 않습니다.") :
+                "최근 " + report.days + "일 첫 관측 기기 기준 · 계정 연결 후 첫 관측일부터 " + report.window + "일 이내 활동 · 결제 시도는 계정 수, 결제와 지급은 환불·테스트를 제외한 거래 건수입니다. 국가는 Apple Ads 확인값 또는 앱 스토어 지역을 사용합니다.";
+            const moves = links.filter(match);
+            geoEl("web").hidden = !moves.length;
+            geoEl("clicks-note").textContent = (!moves.length ? "해당 링크 기록이 없습니다. " : "최근 " + report.days + "일 기준입니다. ") + "대상 국가는 홍보 링크의 설정값입니다. 이동 횟수에는 중복이 포함될 수 있으며 실제 설치·구매와 별도로 집계합니다.";
+            for (const r of moves) add(geoEl("links"), [geoName(r.target),os(r.platform),r.channel,r.campaign,r.clicks]);
+        }
+        for (const key of ["country","os"]) geoEl(key).addEventListener("change", () => {
+            if (lastData && unlocked()) renderCountryJourney(lastData);
+        });
+
         function renderAppleAdsFunnel(data) {
             const report = data.apple_ads_funnel;
             const note = document.getElementById("apple-ads-funnel-note");
@@ -782,16 +948,17 @@
                 note.textContent = "운영 데이터 연결 대기 중입니다.";
                 return;
             }
-            if (!report.campaigns.length) {
-                note.textContent = "Apple이 확인한 한국 검색 광고 유입이 아직 없습니다.";
+            const campaigns = report.markets || report.campaigns || [];
+            if (!campaigns.length) {
+                note.textContent = "Apple이 확인한 검색 광고 유입이 아직 없습니다.";
                 return;
             }
             note.textContent = "최근 " + report.days + "일 첫 실행 · 연결 계정의 첫 결과와 결제는 첫 실행 후 " +
                 report.outcome_days + "일 · 재방문은 관측 기간이 지난 기기 기준 · 토큰은 App Store 운영 원장 기준";
             const returned = (count, eligible) => eligible ? fmtInt(count) + " / " + fmtInt(eligible) : "관측 중";
-            for (const campaign of report.campaigns) {
+            for (const campaign of campaigns) {
                 const row = document.createElement("tr");
-                for (const value of [campaign.campaign_id, fmtInt(campaign.first_opens), fmtInt(campaign.linked),
+                for (const value of [(campaign.market ? geoName(campaign.market) + " · " : "") + campaign.campaign_id, fmtInt(campaign.first_opens), fmtInt(campaign.linked),
                     fmtInt(campaign.first_results), returned(campaign.d1, campaign.d1_eligible),
                     returned(campaign.d7, campaign.d7_eligible), fmtInt(campaign.checkout_users),
                     fmtInt(campaign.paid_users), fmtInt(campaign.tokens) + " (" + fmtInt(campaign.grants) + "건)"]) {
@@ -835,7 +1002,7 @@
                 const stage = label + (row.detail ? " · " + (reasons[row.detail] || row.detail) : "");
                 const os = {ios: "iOS", android: "Android"}[row.platform] || "미기록";
                 const amount = row.tokens == null ? "—" : Number(row.tokens).toLocaleString("ko-KR");
-                for (const value of [row.last_at.replace("T", " "), os, row.product || "—", row.attempt_id || (row.ledger_only ? "연결 정보 없음" : "미기록"),
+                for (const value of [row.last_at.replace("T", " "), os, row.country ? geoName(row.country) + " · " + originText(row) : "—", row.product || "—", row.attempt_id || (row.ledger_only ? "연결 정보 없음" : "미기록"),
                     stage + (row.environment === "SANDBOX" ? " (스토어 테스트)" : ""), amount]) {
                     const cell = document.createElement("td");
                     cell.textContent = value;
@@ -1089,6 +1256,7 @@
             }
             document.getElementById("data-source").textContent = srcLabel;
 
+            renderCountryJourney(data);
             renderAppleAdsFunnel(data);
             renderCheckout(data);
             renderFunnel(data);
@@ -1217,6 +1385,9 @@
                 }
             } catch (e) {
                 if (seq !== loadSeq) return;
+                if (e.status === 401 || e.status === 403) {
+                    showGate(); err.textContent = "다시 로그인해 주세요."; return;
+                }
                 if (!lastData) {
                     try {
                         const snap = await fetchOne(SNAPSHOT_URL);
@@ -1243,19 +1414,34 @@
             }
         }
 
-        form.addEventListener("submit", function (e) {
+        form.addEventListener("submit", async function (e) {
             e.preventDefault();
-            const value = (document.getElementById("password").value || "").trim();
-            if (value === PASSWORD) {
-                sessionStorage.setItem(SESSION_KEY, "1");
+            const field = document.getElementById("password");
+            const value = field.value.trim();
+            const button = form.querySelector("button");
+            if (!value || button.disabled) return;
+            button.disabled = true;
+            err.textContent = "운영 서버 확인 중…";
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 30000);
+            openedAt = performance.now();
+            try {
+                const data = await fetchOne(LIVE_API, {login: value, signal: controller.signal});
+                password = value;
+                field.value = "";
                 err.textContent = "";
-                showDash();
-            } else {
-                err.textContent = "암호가 올바르지 않습니다.";
+                showDash(data);
+            } catch (e) {
+                showGate();
+                err.textContent = e.status === 401 || e.status === 403 ? "암호가 올바르지 않습니다." : "운영 서버에 연결할 수 없습니다. 다시 시도해 주세요.";
+            } finally {
+                clearTimeout(timeout);
+                button.disabled = false;
             }
         });
         document.getElementById("logout").addEventListener("click", function () {
-            sessionStorage.removeItem(SESSION_KEY); showGate();
+            showGate();
+            location.reload();
         });
         document.getElementById("refresh").addEventListener("click", function () {
             loadMetrics({ placeholder: false, forceRefresh: true });
@@ -1273,7 +1459,7 @@
                 if (lastData) renderChart(lastData);
             });
         });
-        if (unlocked()) showDash();
+
     })();
     </script>
 </body>
