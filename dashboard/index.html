@@ -178,6 +178,34 @@
             .geo-filters { flex: 1 1 100%; justify-content: flex-start; }
             #country-journey select { padding: 8px; max-width: 55%; }
         }
+        #freshness { border-left: 3px solid var(--android); padding: 4px 14px; margin: 0 0 20px; color: var(--text-regular); font-size: .86rem; line-height: 1.7; }
+        #freshness.warn { border-color: #f6bd79; }
+        #freshness strong { color: var(--text-dark); }
+        #freshness .late { color: #f6bd79; }
+        #activation { scroll-margin-top: 16px; }
+        .act-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+        .act-head h2 { margin:0; }
+        #act-range { color-scheme:dark; border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:#212125; color:var(--text-dark); font:inherit; font-size:.87rem; }
+        .act-note { margin:10px 0 0; font-size:.83rem; color:var(--text-regular); line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+        .act-grid,.act-split,.act-signals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; }
+        .act-grid { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:16px; gap:10px; }
+        .act-grid .rate-card .k { font-size:.83rem; }
+        .act-grid .rate-card .v { line-height:1.5; font-size:1.44rem; }
+        .act-grid .rate-card:last-child .v { color:var(--android); }
+        #activation h3 { font-size:.98rem; margin:22px 0 10px; }
+        #activation details { margin-top:18px; border-top:1px solid var(--border); padding-top:14px; font-size:.86rem; }
+        #activation summary { cursor:pointer; color:var(--studio-rose); }
+        .act-scroll { overflow-x:auto; }
+        .act-line { display:flex; align-items:center; justify-content:space-between; font-size:.87rem; gap:8px; padding:5px 0; }
+        .act-line b { white-space:nowrap; font-variant-numeric:tabular-nums; }
+        #act-stops .act-line { background:linear-gradient(90deg, #7eb6ff24 var(--fill),transparent var(--fill)); padding:8px 10px; margin-bottom:5px; border-radius:6px; }
+        #act-stops .done { color:var(--android); }
+        .act-signals { gap:0 16px; }
+        .act-signals .act-line { border-bottom:1px solid var(--border); font-size:.8rem; }
+        .top-actions { flex-wrap:wrap; }
+        @media (max-width:830px) { .act-split { grid-template-columns:minmax(0,1fr); } .act-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (max-width:480px) { .act-signals { grid-template-columns:minmax(0,1fr); } #activation { padding:14px; } #activation th,#activation td { padding:8px 5px; font-size:.79rem; } }
+
     </style>
 </head>
 <body>
@@ -203,12 +231,14 @@
                 <p class="sub" style="margin-bottom:0">누적 총계 · 일간 변화 · 퍼널 · 리텐션 · 플랫폼 성과</p>
             </div>
             <div class="top-actions">
+                <a class="btn secondary" href="#activation" style="text-decoration:none">첫 사진 분석</a>
                 <a class="btn secondary" href="#country-journey" style="text-decoration:none">국가별 유입</a>
                 <button type="button" class="btn secondary" id="refresh">새로고침</button>
                 <button type="button" class="btn secondary" id="logout">잠금</button>
             </div>
         </div>
 
+        <div id="freshness" aria-live="polite"></div>
         <p class="section-label">누적 총계</p>
         <div class="kpis six">
             <article class="kpi emphasis">
@@ -301,6 +331,50 @@
             </section>
         </div>
 
+        <section class="panel" id="activation" aria-labelledby="act-title">
+            <div class="act-head">
+                <h2 id="act-title">신규 가입부터 첫 사진까지</h2>
+                <select id="act-range" aria-label="가입일 기준 기간">
+                    <option value="today">오늘</option>
+                    <option value="completed7" selected>어제까지 7일</option>
+                    <option value="rolling30">오늘 포함 30일</option>
+                </select>
+            </div>
+            <p class="act-note" id="act-period" aria-live="polite"></p>
+            <div id="act-body" hidden>
+                <div class="act-grid" id="act-counts"></div>
+                <div class="act-split">
+                    <div>
+                        <h3>어디까지 진행했나</h3>
+                        <div id="act-stops"></div>
+                        <p class="act-note" id="act-wait"></p>
+                    </div>
+                    <div>
+                        <h3>누가 이미지를 생성했나</h3>
+                        <div class="act-scroll"><table>
+                            <thead><tr><th>구분</th><th>계정</th><th>추정 호출</th><th>추정 비용</th></tr></thead>
+                            <tbody id="act-usage"></tbody>
+                        </table></div>
+                        <p class="act-note" id="act-price"></p>
+                    </div>
+                </div>
+                <details id="act-details">
+                    <summary>단계별 신호 · 오류 · 국가와 OS 보기</summary>
+                    <div class="act-split">
+                        <div><h3>확인된 기록</h3><div id="act-steps" class="act-signals"></div></div>
+                        <div>
+                            <h3>가입 계정별 스토어 정보</h3>
+                            <div class="act-scroll"><table>
+                                <thead><tr><th>OS · 국가</th><th>가입</th><th>사진 접수</th><th>작업 등록</th><th>완성</th></tr></thead>
+                                <tbody id="act-os"></tbody>
+                            </table></div>
+                        </div>
+                    </div>
+                    <p class="act-note">2027년 1월 2일 02시 44분 이전에는 상태 조회와 생성 요청 등 일부 서버 신호가 수집되지 않았습니다. 당시 0명은 미기록을 포함합니다. 이벤트는 중복될 수 있습니다. 오류와 결제 화면 조회는 첫 사진 미완성 계정 기준입니다. 제작 홈과 촬영 버튼은 해당 경로를 거친 경우에만 잡힙니다. 품질 검사 응답은 통과 여부와 별개입니다. 가입 후 앱을 바로 닫았거나 이벤트가 빠진 경우를 구별할 수 없습니다. 스토어 국가와 OS는 연결 근거가 있을 때만 표시합니다.</p>
+                </details>
+            </div>
+        </section>
+
         <p class="section-label">최근 생성 활동과 누적 스토어 매출</p>
         <div class="kpis">
             <article class="kpi emphasis">
@@ -331,7 +405,7 @@
             <div class="rate-grid" id="api-spend-causes"></div>
             <div class="plat-stats" style="margin-top:16px; grid-template-columns: repeat(4, minmax(0, 1fr));">
                 <div><div class="k">오늘 스타일카드</div><div class="v" id="api-today-style">—</div></div>
-                <div><div class="k">오늘 고객 생성</div><div class="v" id="api-today-cust">—</div></div>
+                <div><div class="k">오늘 앱 생성 (내부 포함)</div><div class="v" id="api-today-cust">—</div></div>
                 <div><div class="k">7일 스타일카드</div><div class="v" id="api-7d-style">—</div></div>
                 <div><div class="k">7일 고객 생성</div><div class="v" id="api-7d-cust">—</div></div>
             </div>
@@ -343,7 +417,7 @@
                             <th>날짜</th>
                             <th>스타일카드 $</th>
                             <th>틱 / 발행</th>
-                            <th>고객생성 $</th>
+                            <th>앱 생성 $ (내부 포함)</th>
                             <th>완료 생성</th>
                             <th>합계 $ (내부 포함)</th>
                         </tr>
@@ -542,7 +616,7 @@
     (function () {
         let password = "";
         const LIVE_API = "https://myme-https.external.intflow.dev/api/corp/dashboard/metrics";
-        const SNAPSHOT_URL = "./metrics.json";
+
         // Live API is authoritative; poll while the tab is open (server TTL cache ≈0.3s warm).
         const REFRESH_MS = 60 * 1000;
         const HINT_LIVE = "Live 확인 · 1분마다 갱신";
@@ -573,14 +647,14 @@
             gate.classList.add("hidden");
             dash.classList.remove("hidden");
             render(data);
-            if (location.hash === "#country-journey") document.getElementById("country-journey").scrollIntoView();
+            if (["#country-journey","#activation"].includes(location.hash)) el(location.hash.slice(1)).scrollIntoView();
             const stale = data.cache && data.cache.stale;
             setLoadHint((stale ? "서버에서 최신 자료 수집 중" : HINT_LIVE) + firstLiveHint);
             if (stale) {
                 const seq = loadSeq;
                 setTimeout(() => {
                     if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({followUp: true});
-                }, 12000);
+                }, 2200);
             }
             startAutoRefresh();
         }
@@ -591,6 +665,10 @@
             geoEl("country").replaceChildren(new Option("전체 국가",""));
             geoEl("os").value = "";
             document.getElementById("checkout-rows").replaceChildren();
+            el("freshness").replaceChildren();
+            el("act-range").value="completed7";
+            el("act-details").open=false;
+            renderActivation({});
             form.reset();
             dash.classList.add("hidden"); gate.classList.remove("hidden");
             if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
@@ -684,14 +762,14 @@
 
         async function fetchOne(url, opts) {
             const headers = {};
-            if (!String(url).endsWith(".json")) headers["X-Corp-Dashboard-Password"] = opts && opts.login || password;
+            headers["X-Corp-Dashboard-Password"] = opts && opts.login || password;
             const res = await fetch(url, { headers: headers, redirect: "error", cache: "no-store", signal: opts && opts.signal });
             if (!res.ok) throw Object.assign(new Error("request failed"), {status: res.status});
             const data = await res.json();
             if (!data.totals || !Object.prototype.hasOwnProperty.call(data.totals, "arppu_usd")) {
                 throw new Error("이전 집계 형식입니다. 최신 운영 집계를 기다립니다.");
             }
-            data._source = String(url).indexOf("metrics.json") >= 0 ? "snapshot" : "live";
+            data._source = "live";
             if (opts && opts.cacheHit != null) data._cacheHit = opts.cacheHit;
             return data;
         }
@@ -1134,8 +1212,109 @@
             });
         }
 
+        const el = id => document.getElementById(id);
+        function addText(parent, tag, value, css) {
+            const child = document.createElement(tag);
+            if (css) child.className=css;
+            child.textContent=value;
+            parent.appendChild(child);
+            return child;
+        }
+        function kst(stamp) {
+            if (!stamp) return "미확인";
+            const value = String(stamp).trim().replace(" ","T");
+            const ms = Date.parse(value + (/(Z|[+-]\d\d:\d\d)$/i.test(value) ? "" : "+09:00"));
+            return Number.isFinite(ms) ? new Date(ms + 32400000).toISOString().slice(0,16).replace("T"," ") : "미확인";
+        }
+        function showFreshness(data) {
+            const p = el("freshness"), s = data.sources || {}, cache=data.cache || {};
+            p.replaceChildren();
+            p.classList.toggle("warn", !!cache.stale);
+            const when=kst(data.updated_at);
+            addText(p,"strong",(cache.stale ? "이전 집계 · 다시 확인 중" : "대시보드 집계") + " " + when + " KST");
+            addText(p,"span","　마지막 앱 설치 신고 " + kst(s.last_install_report));
+            for (const os of ["ios","android"]) {
+                const end=s[os+"_downloads_latest_day"], stamp=s[os+"_downloads_collected_at"];
+                const lag=Math.round((Date.parse(when.slice(0,10))-Date.parse(end))/86400000);
+                const late=!end || lag>1 || !stamp || Date.parse(data.updated_at)-Date.parse(stamp)>36*3600000;
+                if (late) p.classList.add("warn");
+                const label=os==="ios" ? "App Store" : "Google Play";
+                const until=end ? "마지막 기록 "+end : "마지막 기록 미확인";
+                const line=addText(p,"div",label+"　"+until+" · 수집 성공 "+kst(stamp));
+                if (lag>1) addText(line,"span"," · 이후 "+(lag-1)+"일과 오늘 미집계","late");
+                else if (late) addText(line,"span"," · 수집 시각 확인 필요","late");
+            }
+            if (s.play_history_started) {
+                const rev=s.play_revision;
+                const latest = rev ? "최근 조정 "+kst(rev.at)+" · "+rev.count+"일분 · 순증감 "+(rev.net>0?"+":"")+rev.net+"건" :
+                    "보관 시작 후 이전 날짜 변경 없음";
+                const details = addText(p,"details","");
+                addText(details,"summary","Play 원본 이력 · "+latest);
+                addText(details,"div",kst(s.play_history_started)+"부터 변경 전 일별 수치를 보관합니다.");
+                if (rev) for (const r of rev.days) addText(details,"div",r.day+"　"+r.before+"건 → "+r.after+"건");
+            }
+        }
+        const stageNames = {
+            signup:"가입", state:"로그인 후 실행·상태 조회", home:"제작 홈", shoot:"촬영 버튼",
+            session:"촬영 세션",upload:"사진 접수",quality:"품질 검사 응답",consult:"상담",concepts:"콘셉트",
+            drafts:"시안",brief:"설정 확인",generate:"생성 요청 접수",task:"생성 작업 등록",
+            complete:"첫 사진 완성",view:"결과 화면 조회",paywall:"결제 화면 조회",
+            state_error:"상태 조회 오류",session_error:"세션 생성 오류",upload_error:"사진 접수 오류",
+            quality_error:"검사 요청 오류",brief_error:"설정 확인 오류",generate_error:"생성 요청 오류",
+            task_error:"생성 작업 실패·취소",client_error:"앱 생성 오류"
+        };
+        function renderActivation(data) {
+            const report=data.activation || {}, r=report[el("act-range").value];
+            el("act-body").hidden=!r;
+            el("act-period").textContent = r ? r.start+" ~ "+r.end+" 가입자 · 진행 단계는 "+kst(report.as_of)+" KST까지 반영" :
+                "신규 가입자 집계를 불러오지 못했습니다. 다음 갱신에서 다시 확인합니다.";
+            for (const k of ["counts","stops","steps","os","usage"]) el("act-"+k).replaceChildren();
+            if (!r) return;
+            const counts=r.counts, total=Number(counts.signup)||0;
+            for (const k of ["signup","upload","task","complete"]) {
+                const card=addText(el("act-counts"),"div","","rate-card");
+                addText(card,"div",stageNames[k],"k");
+                addText(card,"div",fmtInt(counts[k])+"명","v");
+                addText(card,"div",k==="signup" ? "신규 계정" : total ? "가입자 중 "+fmtPct((counts[k]||0)/total) : "대상 없음","k");
+            }
+            for (const [k,n] of Object.entries(r.last).sort((a,b)=>b[1]-a[1])) {
+                const row=addText(el("act-stops"),"div","","act-line"+(k==="complete"?" done":""));
+                row.style.setProperty("--fill", (100*n/total)+"%");
+                addText(row,"span",k==="signup"?"가입 이후 기록 없음":k==="paywall"?"세션 기록 없이 결제 화면 조회":stageNames[k]||"기타");
+                addText(row,"b",n+"명");
+            }
+            if (!total) addText(el("act-stops"),"div","해당 기간에 신규 가입이 없습니다.","act-note");
+            const explain=["가장 멀리 진행한 단계로 한 번씩 집계합니다. 미완성 고객 중 가입 24시간 이내 "+r.under24h+"명은 아직 이용 중일 수 있습니다."];
+            if (r.purpose_only) explain.push("사진 접수 후 "+r.purpose_only+"명은 서버에 용도 단계까지만 남았습니다. 앱이 접수 시 기본으로 설정하는 값입니다.");
+            if (r.wall_after_upload) explain.push("사진 접수 후 결제 화면을 보고 작업 등록 기록이 없는 계정은 "+r.wall_after_upload+"명입니다.");
+            el("act-wait").textContent=explain.join(" ");
+            const tr=(id,values)=>{
+                const row=addText(el(id),"tr","");
+                for (const val of values) addText(row,"td",val);
+            };
+            for (const [key,label] of [["new","신규"],["existing","기존"],["internal","내부"],["unknown","미분류"]]) {
+                const v=r.usage[key];
+                tr("act-usage",[label,v.accounts==null?"—":v.accounts+"명",v.calls+"회","$"+Number(v.estimate_usd).toFixed(2)]);
+            }
+            el("act-price").textContent="선택 기간 중 완료 작업과 추가 보정 기준 · 회당 $"+report.unit_usd+" 추정. 스타일 카드 제작은 제외하며 실제 청구액과 차이가 있습니다.";
+            for (const [k,name] of Object.entries(stageNames)) {
+                const row=addText(el("act-steps"),"div","","act-line");
+                const incomplete = ["quality","brief","generate","state_error","session_error","upload_error","quality_error","brief_error","generate_error"].includes(k) && r.start<="2027-01-02";
+                addText(row,"span",name); addText(row,"b",incomplete && !counts[k] ? "기록 없음" : fmtInt(counts[k])+"명");
+            }
+
+            for (const g of r.groups) tr("act-os",[
+                ({ios:"iOS",android:"Android"})[g.platform]||"OS 미확인",g.signup,g.upload,g.task,g.complete
+            ].map((x,i)=>i?x:x+" · "+(g.country==="ZZ"?"국가 미확인":g.country)));
+            if (!total) tr("act-os",["대상 없음","—","—","—","—"]);
+        }
+        el("act-range").addEventListener("change",()=>{ if(lastData) renderActivation(lastData); });
+
+
         function render(data) {
             lastData = data;
+            showFreshness(data);
+            renderActivation(data);
             const totals = data.totals || {};
             const sources = data.sources || {};
             const hasIosDownloads = ["asc_analytics", "override"].includes(sources.ios_downloads);
@@ -1250,11 +1429,8 @@
                 + (sources.android_downloads_latest_day ? " · " + sources.android_downloads_latest_day + "까지" : "");
             document.getElementById("android-src").title = playFeed ? "수집 시각 " + playFeed : "";
 
-            document.getElementById("updated-at").textContent = data.updated_at || "—";
-            let srcLabel = "Local snapshot (임시)";
-            if (data._source === "live") {
-                srcLabel = data._cacheHit ? "Live API (캐시)" : "Live API (최신)";
-            }
+            document.getElementById("updated-at").textContent = kst(data.updated_at)+" KST";
+            const srcLabel = data.cache?.stale ? "이전 집계 · 자동 재확인" : (data.cache?.hit ? "운영 API · 캐시" : "운영 API · 새 집계");
             document.getElementById("data-source").textContent = srcLabel;
 
             renderCountryJourney(data);
@@ -1344,7 +1520,7 @@
 
         async function loadMetrics(opts) {
             const forceRefresh = !!(opts && opts.forceRefresh);
-            const usePlaceholder = !!(opts && opts.placeholder) && !forceRefresh && !liveSynced;
+
             const seq = ++loadSeq;
 
             // Always start Live first — Pages follows Live as source of truth.
@@ -1355,16 +1531,6 @@
             const timeout = setTimeout(function () { controller.abort(); }, 30000);
             const livePromise = fetchLive(forceRefresh, controller.signal);
             setLoadHint(forceRefresh ? "Live 강제 새로고침…" : "Live 동기화 중…");
-
-            // Avoid flashing a historical public snapshot on fast live responses.
-            const placeholderTimer = usePlaceholder ? setTimeout(function () {
-                if (seq !== loadSeq || liveSynced || !livePending) return;
-                fetchOne(SNAPSHOT_URL).then(function (snap) {
-                    if (seq !== loadSeq || liveSynced || !livePending || lastData) return;
-                    render(snap);
-                    setLoadHint("이전 자료 임시 표시 · Live 동기화 중…");
-                }).catch(function () { /* handled by the live error fallback */ });
-            }, 1500) : null;
 
             try {
                 const live = await livePromise;
@@ -1379,10 +1545,10 @@
                 const ttlHint = Number.isFinite(Number(cache.ttl_sec)) && Number(cache.ttl_sec) > 0
                     ? " · 서버 캐시 최대 " + Math.round(Number(cache.ttl_sec)) + "초" : "";
                 setLoadHint(cache.stale ? "서버에서 최신 자료 수집 중" + cacheHint : HINT_LIVE + cacheHint + ttlHint + firstLiveHint);
-                if (cache.stale && !(opts && opts.followUp)) {
+                if (cache.stale && (opts?.retry || 0) < 5) {
                     setTimeout(function () {
-                        if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({ followUp: true });
-                    }, 12000);
+                        if (seq === loadSeq && unlocked() && !livePending && !document.hidden) loadMetrics({ followUp: true, retry:(opts?.retry || 0)+1 });
+                    }, 2200);
                 }
             } catch (e) {
                 if (seq !== loadSeq) return;
@@ -1390,17 +1556,11 @@
                     showGate(); err.textContent = "다시 로그인해 주세요."; return;
                 }
                 if (!lastData) {
-                    try {
-                        const snap = await fetchOne(SNAPSHOT_URL);
-                        if (seq !== loadSeq) return;
-                        render(snap);
-                        setLoadHint("Live 실패 · 스냅샷 폴백 · 1분마다 재시도");
-                    } catch (_snapErr) {
-                        document.getElementById("notes").innerHTML =
-                            "<li>지표를 불러오지 못했습니다. Live API 또는 metrics.json을 확인하세요.</li>";
-                        setLoadHint("로드 실패");
-                    }
+                    setLoadHint("운영 자료 조회 실패 · 다시 시도합니다");
                 } else {
+                    el("freshness").classList.add("warn");
+                    el("freshness").querySelector("strong").textContent="갱신 실패 · 이전 집계 "+kst(lastData.updated_at)+" KST";
+                    el("data-source").textContent="이전 집계 유지";
                     setLoadHint("갱신 지연 · 마지막 데이터 유지 · 자동 재시도");
                     if (!(opts && opts.followUp)) {
                         setTimeout(function () {
@@ -1409,7 +1569,7 @@
                     }
                 }
             } finally {
-                clearTimeout(placeholderTimer);
+
                 clearTimeout(timeout);
                 if (liveController === controller) { liveController = null; livePending = false; document.getElementById("refresh").disabled = false; }
             }
@@ -1427,7 +1587,15 @@
             const timeout = setTimeout(() => controller.abort(), 30000);
             openedAt = performance.now();
             try {
-                const data = await fetchOne(LIVE_API, {login: value, signal: controller.signal});
+                let data = await fetchOne(LIVE_API, {login: value, signal: controller.signal});
+                if (data.cache?.stale) {
+                    err.textContent = "이전 집계가 있어 최신 자료를 먼저 확인하고 있습니다…";
+                    try {
+                        data = await fetchOne(LIVE_API, {login: value, signal: controller.signal});
+                    } catch (e) {
+                        if (e.status===401 || e.status===403) throw e;
+                    }
+                }
                 password = value;
                 field.value = "";
                 err.textContent = "";
